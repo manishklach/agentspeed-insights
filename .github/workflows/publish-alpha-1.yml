@@ -1,0 +1,67 @@
+name: Publish AgentSpeed alpha 1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-alpha-1.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: agentspeed-alpha-1
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'manishklach/agentspeed-insights' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_REPO: manishklach/agentspeed-insights
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TARGET: 577f235146ccc2fa38e928166eae6cc2b972edb5
+      RELEASE_TAG: v0.1.0-alpha.1
+    steps:
+      - name: Publish only the validated alpha snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "The alpha already exists; leaving it unchanged."
+            exit 0
+          fi
+          validated=false
+          for attempt in {1..18}; do
+            status="$(gh api "repos/$GH_REPO/actions/workflows/test.yml/runs?head_sha=$RELEASE_TARGET&event=push" --jq '.workflow_runs[0].conclusion // ""')"
+            case "$status" in
+              success) validated=true; break ;;
+              "") sleep 10 ;;
+              *) echo "Fixture regression suite concluded: $status" >&2; exit 1 ;;
+            esac
+          done
+          if [[ "$validated" != true ]]; then
+            echo "No successful fixture suite for the pinned commit; no release created." >&2
+            exit 1
+          fi
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/$GH_REPO/contents/docs/releases/$RELEASE_TAG.md?ref=$RELEASE_TARGET" > "$RUNNER_TEMP/alpha-notes.md"
+          test -s "$RUNNER_TEMP/alpha-notes.md"
+          python - "$RUNNER_TEMP/alpha-notes.md" <<'PY'
+          import os
+          from pathlib import Path
+          import posixpath
+          import re
+          import sys
+
+          path = Path(sys.argv[1])
+          text = path.read_text(encoding="utf-8")
+          text = text.replace("First alpha release candidate. This file is the release note source; it does not by itself create a GitHub tag or GitHub Release.\n\n", "")
+          base = f"https://github.com/{os.environ['GH_REPO']}/blob/{os.environ['RELEASE_TARGET']}/"
+          def absolute(match):
+              return "](" + base + posixpath.normpath("docs/releases/" + match.group(1)) + ")"
+          path.write_text(re.sub(r"\]\((\.{1,2}/[^)]+)\)", absolute, text), encoding="utf-8")
+          PY
+          gh release create "$RELEASE_TAG" --target "$RELEASE_TARGET" --prerelease \
+            --title 'AgentSpeed Insights v0.1.0-alpha.1: Verified task evidence' \
+            --notes-file "$RUNNER_TEMP/alpha-notes.md"
