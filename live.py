@@ -6,6 +6,7 @@ through stdin. The worker emits numeric diagnostics only for public inputs.
 import base64
 import json
 import sys
+from agent_trace import RunTrace
 from time import monotonic
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
@@ -28,7 +29,7 @@ def live(url):
     runs=[]
     with sync_playwright() as driver:
         with driver.chromium.launch(chromium_sandbox=True) as browser:
-            for _ in range(3):
+            for index in range(3):
                 with browser.new_context(viewport={"width":1365,"height":768}, locale="en-US",
                         timezone_id="UTC",service_workers="block",accept_downloads=False) as context:
                     page=context.new_page()
@@ -37,8 +38,11 @@ def live(url):
                     cdp.send("Emulation.setCPUThrottlingRate",{"rate":4})
                     initial={"html":None,"bytes":0,"wire":0,"denied":0}
                     start=monotonic()
+                    trace=RunTrace(index,start)
+                    trace.event("navigation-start", mode="brokered")
                     document=exchange(url,"document")
                     final_url=document[0]
+                    trace.event("document-received", redirected=final_url!=url, bodyBytes=len(document[-1]))
                     target_origin=origin(final_url)
                     url=final_url
                     def route_request(route):
@@ -62,8 +66,10 @@ def live(url):
                                 initial["html"]=body.decode("utf-8","replace")
                             initial["bytes"]+=len(body)
                             initial["wire"]=initial["wire"]+wire_bytes if initial["wire"] is not None and wire_bytes is not None else None
+                            trace.event("resource", resourceType=req.resource_type, decision="allowed", bodyBytes=len(body))
                             route.fulfill(status=200,headers=headers or {"Content-Type":media},body=body)
                         except (ValueError,KeyError):
+                            trace.event("resource", resourceType=req.resource_type, decision="blocked", sameOrigin=origin(req.url)==target_origin)
                             initial["denied"]+=1
                             route.abort()
                     context.route("**/*",route_request)
@@ -83,7 +89,9 @@ def live(url):
                             return r.width>0 && r.height>0 && e.contains(hit) && Boolean((e.innerText || e.getAttribute("aria-label") || e.labels?.[0]?.innerText || "").trim());
                         })"""):
                             action=now
-                        if len(sample["text"])>=80 or action is not None:
+                        usable=len(sample["text"])>=80 or action is not None
+                        trace.sample(sample,action is not None,usable,bool(usable and previous and sample==previous[0]))
+                        if usable:
                             if first is None: first=now
                             if previous and sample==previous[0]:
                                 ready,total_at_ready,wire_at_ready=previous[1:]
@@ -105,7 +113,7 @@ def live(url):
                     counters={m["name"]:m["value"] for m in cdp.send("Performance.getMetrics")["metrics"]}
                     for source,key in (("ScriptDuration","scriptMs"),("TaskDuration","taskMs")):
                         timings[key]=1000*counters[source] if source in counters else None
-                    runs.append(dict(labPerformance=timings,values=values,bodyBytesAtReady=total_at_ready,denied=initial["denied"],
+                    runs.append(dict(trace=trace.finish(page,ax),labPerformance=timings,values=values,bodyBytesAtReady=total_at_ready,denied=initial["denied"],
                                      checks=run["checks"],buttonCount=run["checks"]["controlCount"]))
             version=browser.version
     return report(runs,version)

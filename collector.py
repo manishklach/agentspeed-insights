@@ -1,4 +1,5 @@
 import re
+from agent_trace import RunTrace
 from time import monotonic
 from playwright.sync_api import sync_playwright
 from fixtures import PAGES
@@ -15,7 +16,7 @@ def collect(url: str) -> dict:
     runs = []
     with sync_playwright() as driver:
         with driver.chromium.launch(chromium_sandbox=True) as browser:
-            for _ in range(3):
+            for index in range(3):
                 context = browser.new_context(offline=True, accept_downloads=False,
                     service_workers="block", viewport={"width":1365,"height":768},
                     locale="en-US", timezone_id="UTC")
@@ -23,6 +24,8 @@ def collect(url: str) -> dict:
                     page = context.new_page()
                     page.route("**/*", lambda route: route.abort())
                     start = monotonic()
+                    trace=RunTrace(index,start)
+                    trace.event("navigation-start", mode="offline-fixture")
                     page.set_content(html, timeout=5000)
                     previous = None
                     first = ready = actionable = None
@@ -32,7 +35,9 @@ def collect(url: str) -> dict:
                         if actionable is None and page.get_by_role("button", name=re.compile(r".+")).count():
                             if page.evaluate(CHECKS)["hitTest"] == 1:
                                 actionable = stamp
-                        if len(sample["text"]) >= 80:
+                        usable=len(sample["text"]) >= 80
+                        trace.sample(sample,actionable is not None,usable,bool(usable and previous and previous[0]==sample))
+                        if usable:
                             if first is None:
                                 first = stamp
                             if previous and previous[0] == sample:
@@ -41,7 +46,7 @@ def collect(url: str) -> dict:
                         previous = (sample, stamp)
                         page.wait_for_timeout(250)
                     ax = context.new_cdp_session(page).send("Accessibility.getFullAXTree")["nodes"]
-                    runs.append(dict(first=first, ready=ready, actionable=actionable, sample=sample,
+                    runs.append(dict(trace=trace.finish(page,ax),first=first, ready=ready, actionable=actionable, sample=sample,
                         checks=page.evaluate(CHECKS), dom=page.content(), title=page.title(), main=page.locator("main").count(),
                         nodes=page.locator("*").count(), ax=ax))
                 finally:

@@ -165,12 +165,41 @@ function filterMetrics() {
 }
 el("metric-group").addEventListener("change",filterMetrics);
 
+function showTraces(auditId, report, runs) {
+  const rows = runs.filter(run => run.trace).map(run => ({
+    auditId, protocol: report.protocol, chromium: report.observation.chromium,
+    ...run.trace
+  }));
+  el("trace-panel").hidden = rows.length === 0;
+  if (!rows.length) return;
+  const selector = el("trace-run");
+  selector.replaceChildren();
+  for (const [index,row] of rows.entries())
+    selector.append(new Option("Run "+(row.runIndex+1)+" · "+row.outcome,index));
+  function timeline() {
+    const row = rows[Number(selector.value)];
+    el("trace-timeline").textContent = row.events.map(e =>
+      e.seq+"  +"+e.elapsedMs+" ms  "+e.kind+"  "+JSON.stringify(e.data)
+    ).join("\n")+"\nDropped events: "+JSON.stringify(row.droppedEvents);
+  }
+  selector.onchange = timeline;
+  timeline();
+  el("trace-export").onclick = () => {
+    const blob = new Blob([rows.map(row => JSON.stringify(row)).join("\n")+"\n"],{type:"application/x-ndjson"});
+    const href = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href=href; link.download="agentspeed-"+auditId+"-traces.jsonl"; link.click();
+    setTimeout(()=>URL.revokeObjectURL(href),1000);
+  };
+}
+
 async function showReport(auditId) {
   const path = "/v1/audits/"+auditId;
   const report = await api(path+"/report");
   active = auditId;
   showAgentReading(report);
   const runs = report.observation?.runs || [];
+  showTraces(auditId,report,runs);
   renderDiagnostics(runs);
   const restricted = runs.filter(run => run.denied > 0).length;
   el("access-summary").textContent = report.protocol.startsWith("fixture")

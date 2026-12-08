@@ -12,3 +12,5 @@
 !wire.py
 !rules.py
 !public_scoring.py
+
+!agent_trace.py

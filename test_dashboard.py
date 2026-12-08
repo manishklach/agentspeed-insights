@@ -20,7 +20,7 @@ class DashboardTest(unittest.TestCase):
     def exercise(self, public):
         origin = "http://127.0.0.1:8765"
         with tempfile.TemporaryDirectory() as folder:
-            for name in ("server.py","fixtures.py","public_worker.py","transport.py","wire.py","broker.py","supervisor.py","isolated.py","chromium-seccomp.json","collector.py","awps.py","structural.py","scoring.py","index.html","style.css","app.js"):
+            for name in ("server.py","agent_trace.py","fixtures.py","public_worker.py","transport.py","wire.py","broker.py","supervisor.py","isolated.py","chromium-seccomp.json","collector.py","awps.py","structural.py","scoring.py","index.html","style.css","app.js"):
                 copy(Path(__file__).parent/name,folder)
             server = subprocess.Popen([sys.executable,"server.py"],cwd=folder,env={**os.environ,"AGENTSPEED_PUBLIC":str(int(public))})
             try:
