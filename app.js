@@ -79,7 +79,7 @@ function showAgentReading(report) {
   add("Rendered page reader", "First usable content: "+measurement("APS-01", seconds)+
     ". Stable text and control signatures: "+measurement("APS-02", seconds)+".");
   add("Accessibility-tree reader", measurement("APS-04", n =>
-    n.toFixed(1)+" estimated role-and-name tokens per 100 rendered content tokens. Counts use the audit’s word-and-punctuation tokenizer."));
+    n.toFixed(1)+" estimated role-and-name tokens per 100 rendered content tokens. Counts use the audit word-and-punctuation tokenizer."));
 }
 
 async function showReport(auditId) {
