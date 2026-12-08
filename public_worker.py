@@ -1,6 +1,6 @@
 """Separate broker and renderer processes, with kernel egress policy per audit."""
 import base64
-from contextlib import contextmanager
+from contextlib import contextmanager, ExitStack
 import json
 import subprocess
 import threading
@@ -50,5 +50,11 @@ def gateway(url):
         proc.stdout.close()
 
 def audit(url):
-    with gateway(url) as read:
-        return execute(url,Broker(url,read))
+    with ExitStack() as stack:
+        readers={}
+        def pinned_reader(destination):
+            origin=Broker.origin_of(destination)
+            if origin not in readers:
+                readers[origin]=stack.enter_context(gateway(destination))
+            return readers[origin]
+        return execute(url,Broker(url,pinned_reader(url),alias_reader=pinned_reader))

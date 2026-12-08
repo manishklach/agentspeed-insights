@@ -36,7 +36,7 @@ def execute(url, broker=None):
                 if proc.wait(timeout=10)!=0: raise ValueError("Worker failed")
                 return message["report"]
             try:
-                final,media,body=broker.resource(message["request"])
+                final,media,body=broker.resource(message["request"],document=message.get("resourceType")=="document")
                 response=dict(url=final,media=media,wireBytes=getattr(broker.read,"wire_bytes",None),headers=getattr(broker.read,"headers",{}),body=base64.b64encode(body).decode("ascii"))
             except (ValueError,OSError) as exc:
                 if message.get("resourceType")=="document":

@@ -25,7 +25,6 @@ def live(url):
     def origin(value):
         parsed=urlsplit(value)
         return parsed.scheme, parsed.hostname, parsed.port or (443 if parsed.scheme=="https" else 80)
-    target_origin=origin(url)
     runs=[]
     with sync_playwright() as driver:
         with driver.chromium.launch(chromium_sandbox=True) as browser:
@@ -39,6 +38,8 @@ def live(url):
                     start=monotonic()
                     document=exchange(url,"document")
                     final_url=document[0]
+                    target_origin=origin(final_url)
+                    url=final_url
                     def route_request(route):
                         nonlocal document
                         req=route.request
