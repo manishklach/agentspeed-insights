@@ -310,11 +310,12 @@ async function showReport(auditId) {
   const pack = runs.find(run => run.taskAudit)?.taskAudit;
   el("task-pack").hidden = !pack;
   if (pack) {
-    el("pack-summary").textContent = pack.completed + " of " + pack.tasks.length + " tasks completed · " + pack.pack;
+    const tasks = pack.tasks ?? [{taskId:pack.task, steps:pack.steps, failure:pack.passed ? null : "Unverified"}];
+    el("pack-summary").textContent = (pack.completed ?? Number(pack.passed)) + " of " + tasks.length + " tasks completed · " + pack.pack;
     el("pack-scores").replaceChildren();
     for (const [key, title] of [["ATS","Task success"],["AE","Agent efficiency"]]) {
       const card = document.createElement("p");
-      card.textContent = title + " · " + (pack.scores[key].value ?? "Unavailable") + " (provisional)";
+      card.textContent = title + " · " + (pack.scores[key]?.value ?? "Unavailable") + " (provisional)";
       el("pack-scores").append(card);
     }
     el("pack-waterfall").replaceChildren();
@@ -327,16 +328,16 @@ async function showReport(auditId) {
       el("pack-waterfall").append(label,value);
     }
     el("pack-tasks").replaceChildren();
-    for (const task of pack.tasks) {
+    for (const task of tasks) {
       const details = document.createElement("details"), summary = document.createElement("summary"), list = document.createElement("ol");
       summary.textContent = task.taskId + " · " + (task.failure || "Verified");
       for (const step of task.steps) {
         const item = document.createElement("li");
-        item.textContent = step.action + " · " + step.tokens + " tokens"; list.append(item);
+        item.textContent = step.action + " · " + (step.tokens ?? step.inputTokens) + " tokens"; list.append(item);
       }
       details.append(summary,list); el("pack-tasks").append(details);
     }
-    el("pack-export").href = "/v1/task-audits/"+auditId+"/export";
+    el("pack-export").href = pack.tasks ? "/v1/task-audits/"+auditId+"/export" : path+"/export";
   }
   renderDiagnostics(runs);
   const restricted = runs.filter(run => run.denied > 0).length;
