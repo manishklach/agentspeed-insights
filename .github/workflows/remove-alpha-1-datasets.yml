@@ -1,0 +1,38 @@
+name: Remove benchmark downloads from alpha
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/remove-alpha-1-datasets.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: agentspeed-alpha-1-datasets
+  cancel-in-progress: false
+
+jobs:
+  remove:
+    if: github.repository == 'manishklach/agentspeed-insights' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_REPO: manishklach/agentspeed-insights
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: v0.1.0-alpha.1
+    steps:
+      - name: Remove the two dataset bundles without changing the release or tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          for asset in agentspeed-chromium-fixture.zip agentspeed-local-model-traces.zip; do
+            names="$(gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name')"
+            if grep -Fxq "$asset" <<< "$names"; then
+              gh release delete-asset "$RELEASE_TAG" "$asset" --yes
+            fi
+          done
+          names="$(gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name')"
+          if grep -Eq '^(agentspeed-chromium-fixture|agentspeed-local-model-traces)\.zip$' <<< "$names"; then
+            echo 'At least one dataset asset is still present.' >&2
+            exit 1
+          fi
