@@ -5,7 +5,7 @@ from fixtures import PAGES
 from structural import CHECKS
 
 SAMPLE = """() => ({
-    text: (document.querySelector('main') || document.body).innerText.trim(),
+    text: (document.querySelector('main') || document.body)?.innerText?.trim() || '',
     heading: [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(e=>e.innerText),
     buttons: [...document.querySelectorAll('button')].map(e=>e.innerText)
 })"""
@@ -47,6 +47,3 @@ def collect(url: str) -> dict:
                 finally:
                     context.close()
             return dict(url=url, rawHtml=html, chromium=browser.version, runs=runs)
-
-
-

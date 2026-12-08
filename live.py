@@ -7,6 +7,7 @@ import base64
 import json
 import sys
 from time import monotonic
+from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 from awps import dimensions, SPEC
 from collector import SAMPLE
@@ -21,6 +22,10 @@ def exchange(url,kind):
     return reply["url"],reply["media"],reply.get("headers",{}),reply.get("wireBytes"),base64.b64decode(reply["body"],validate=True)
 
 def live(url):
+    def origin(value):
+        parsed=urlsplit(value)
+        return parsed.scheme, parsed.hostname, parsed.port or (443 if parsed.scheme=="https" else 80)
+    target_origin=origin(url)
     runs=[]
     with sync_playwright() as driver:
         with driver.chromium.launch(chromium_sandbox=True) as browser:
@@ -34,6 +39,8 @@ def live(url):
                     def route_request(route):
                         req=route.request
                         try:
+                            if origin(req.url)!=target_origin:
+                                raise ValueError
                             if req.method!="GET" or req.resource_type not in ("document","stylesheet","script","image","font","xhr","fetch"):
                                 raise ValueError
                             if req.is_navigation_request() and (req.frame!=page.main_frame or initial["html"] is not None):

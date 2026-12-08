@@ -12,13 +12,24 @@ CHECKS = r"""() => {
   const blocks = all("script[type='application/ld+json']");
   const records = blocks.map(e=>{try{return {valid:true,item:JSON.parse(e.textContent)}}catch{return {valid:false}}});
   const entities = records.flatMap(r=>r.valid ? [].concat(r.item || []).flatMap(x=>x && x["@graph"] || [x]) : []).filter(x=>x && ["Product","Article","Organization","Event"].includes(x["@type"]));
-  const visibleText = document.body.innerText.replace(/\s+/g," ").toLowerCase();
+  const visibleText = (document.body?.innerText || "").replace(/\s+/g," ").toLowerCase();
   const comparable = entities.filter(x=>typeof x.name==="string" && x.name.trim());
   const fields = inputs.map(e=>Boolean(e.labels?.length || e.getAttribute("aria-label")?.trim() || e.getAttribute("aria-labelledby")?.split(/\s+/).some(id=>document.getElementById(id)?.textContent.trim())));
   const errors = all("[aria-invalid=true]").filter(visible);
   const modals = all("dialog[open],[role=dialog][aria-modal=true]").filter(visible);
   const buttons = all("a[href],button,summary,input:not([type=hidden]),select,textarea,[role=button],[role=link],[role=checkbox],[role=switch],[role=tab],[role=combobox],[role=radio],[role=slider],[role=textbox]").filter(visible).filter(e=>!e.matches(":disabled,[aria-disabled=true]"));
   const hit = buttons.map(e=>{const r=e.getBoundingClientRect();const x=r.x+r.width/2,y=r.y+r.height/2;return x<0||y<0||x>=innerWidth||y>=innerHeight ? null : e.contains(document.elementFromPoint(x,y))});
+  const landmarks = new Map();
+  const linkGroups = links.map(link => {
+    const landmark = link.closest("nav,main,aside");
+    if (!landmarks.has(landmark)) landmarks.set(landmark, new Map());
+    const groups = landmarks.get(landmark);
+    const label = link.innerText;
+    if (!groups.has(label)) groups.set(label, new Set());
+    const targets = groups.get(label);
+    targets.add(link.href);
+    return targets;
+  });
   return {
     controlCount:buttons.length,
     structuredCount:blocks.length,
@@ -27,7 +38,7 @@ CHECKS = r"""() => {
     linkCount:links.length,
     requiredSemantics:ratio(inputs.filter(e=>e.required || e.hasAttribute("aria-required")).map(e=>e.required || e.getAttribute("aria-required")==="true")),
     hitTest:ratio(hit.filter(v=>v!==null)),
-    uniqueLinks:ratio(links.map(e=>!links.some(other=>other!==e && other.closest("nav,main,aside")===e.closest("nav,main,aside") && other.innerText===e.innerText && other.href!==e.href))),
+    uniqueLinks:ratio(linkGroups.map(targets=>targets.size===1)),
     destinations:ratio(resolved.map(u=>u && ["https:","http:"].includes(u.protocol))),
     navigation:internal.size>=5 ? Number(Boolean(document.querySelector("nav,[role=navigation]"))) : null,
     structuredParse:ratio(records.map(r=>r.valid)),
@@ -39,5 +50,3 @@ CHECKS = r"""() => {
     dialogDismiss:ratio(modals.map(e=>Array.from(e.querySelectorAll("button")).some(b=>/cancel|close|dismiss/i.test(b.innerText || b.getAttribute("aria-label") || ""))))
   };
 }"""
-
-
