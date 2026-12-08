@@ -25,3 +25,28 @@ Expected smoke-test outcomes at five pairs: A **10/15**, B **15/15**; both contr
 Next: use a pinned Chromium adapter on an owned staged fixture, then a separately labeled model profile with measured token usage where available. Validate whether APS and AWS predict held-out task outcomes before treating either score as a benchmark.
 
 The [JSON Schema](../schemas/verified-benchmark-v1.schema.json) describes each JSONL line. Cross-record requirements such as uniqueness, schedule completeness, event timing and verifier agreement are enforced by replay.
+
+## Chromium and optional model profile
+
+Install the repo's pinned dependencies and browser:
+
+```sh
+python -m pip install -r requirements.txt
+python -m playwright install chromium
+python verified_browser.py run --trace chromium-fixture.jsonl
+python verified_browser.py replay chromium-fixture.jsonl
+```
+
+This profile opens a fresh offline Chromium context for each attempt. The browser route serves only the bundled fixture at a synthetic hostname; it cannot follow public links. The scripted reader parses visible DOM observations. A separate lab pass captures existing fixture APS/AWS diagnostics before the paired trials. The report puts those values beside verified outcomes and per-task percentage-point differences, not into a combined score.
+
+Add `--model EXACT-DATED-SNAPSHOT` and supply `OPENAI_API_KEY` in your local environment to run the optional OpenAI Responses reader. The runner sends only the synthetic task and visible fixture observations to the API with storage disabled in the request. This option makes billable API requests; begin with `--pairs 1`. User URLs, account content, and provider credentials are not placed in the benchmark trace. The model only selects an observed link index or submits a typed answer and citation; it has no direct browser or network access. The exported manifest records the browser, model, reader protocol, budgets and lab inputs. Token counts come from the API response and remain unavailable when not completely reported. The offline scripted Chromium and model profiles are not interchangeable baselines.
+
+The Chromium export extends the fixture trace with `browserSchema`, environment/lab metadata, and per-attempt model-call timing and usage. Replay validates the profile signature and verifies the same attempt schedule and answers without launching a browser or calling a model. The pinned Playwright browser is the default. A custom executable is recorded separately and those timings are not the pinned baseline. The sandbox is enabled by default.
+
+One matched site and three tasks are a smoke test. In particular, the existing lab APS/AWS can be unchanged for a link-label change that affects navigation. Do not infer prediction, tune weights, or claim model effectiveness from the demo. The next evidence gate is repeated runs across different controlled page templates and fixes, with entire templates held out and compared with simple timing/accessibility baselines.
+
+The runner also reports the raw experimental link-disambiguation check (AWS-03) on these fixture observations. This is a diagnostic, not a run of the brokered public protocol. The older five-metric fixture headline does not grade link wording; the raw check can surface the change even when the headline grades are tied.
+
+See the [archived Chromium smoke study](../benchmarks/verified-chromium-2026-12-08/README.md) for the actual scripted run, raw paired attempts, and replay command.
+
+The [Chromium JSON Schema](../schemas/verified-browser-v1.schema.json) validates the browser-profile JSONL envelope. The CLI replay additionally checks cross-record consistency and re-runs the outcome verifier.

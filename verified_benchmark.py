@@ -128,17 +128,18 @@ def _outcome(record):
     return "incorrect" if not checked["correct"] else ("ungrounded" if not checked["grounded"] else "success")
 
 
-def _attempt(task, pair, variant, budget):
-    session = Session(variant, budget)
+def _attempt(task, pair, variant, budget, session=None, reader=scripted_actor,
+             actor=ACTOR, profile=PROFILE):
+    session = session if session is not None else Session(variant, budget)
     answer = citation = terminal = None
     try:
-        answer, citation = scripted_actor(TASKS[task], session)
+        answer, citation = reader(TASKS[task], session)
     except _Stop as exc:
         terminal = str(exc)
     except Exception:
         terminal = "runner_error"
     record = dict(schema=SCHEMA, suite=SUITE, fixture=FIXTURE_VERSION, fixtureHash=fixture_hash(),
-                  actor=ACTOR, verifier=VERIFIER, profile=PROFILE, attemptId=f"{task}:{pair}:{variant}",
+                  actor=actor, verifier=VERIFIER, profile=profile, attemptId=f"{task}:{pair}:{variant}",
                   task=task, pair=pair, variant=variant, budget=budget, events=session.events,
                   elapsedUs=session.spent(), answer=answer, citation=citation, terminal=terminal)
     record["verification"] = verify(task, answer, citation, {e["path"] for e in session.events})
@@ -161,12 +162,12 @@ def _nonnegative(value):
     return type(value) is int and value >= 0
 
 
-def summarize(manifest, records):
+def summarize(manifest, records, *, actor=ACTOR, profile=PROFILE):
     """Validate compatibility, replay verification, and retain every scheduled attempt."""
     pairs = manifest["pairs"]
     budget = manifest["budget"]
-    common = dict(schema=SCHEMA, suite=SUITE, fixtureHash=fixture_hash(), actor=ACTOR,
-                  verifier=VERIFIER, profile=PROFILE)
+    common = dict(schema=SCHEMA, suite=SUITE, fixtureHash=fixture_hash(), actor=actor,
+                  verifier=VERIFIER, profile=profile)
     if any(manifest.get(k) != v for k, v in common.items()):
         raise ValueError("Incompatible benchmark manifest")
     if not _nonnegative(pairs) or not 1 <= pairs <= MAX_PAIRS or set(budget) != {"actions", "wallMicroseconds"} or not all(
@@ -199,7 +200,7 @@ def summarize(manifest, records):
     if expected != seen:
         raise ValueError("Incomplete benchmark schedule; missing attempts cannot be scored as success")
     return dict(
-        suite=SUITE, actor=ACTOR, profile=PROFILE, pairs=pairs, budget=budget,
+        suite=SUITE, actor=actor, profile=profile, pairs=pairs, budget=budget,
         byVariant={v: _stats([r for (t, var), rs in groups.items() if var == v for r in rs]) for v in VARIANTS},
         byTask={t: {v: _stats(groups[t, v]) for v in VARIANTS} for t in TASKS},
     )

@@ -110,3 +110,5 @@ Declared AI share is the number of visible words under a publisher's `data-conte
 ### Run the verified-task fixture comparison
 
 Use **Run fixture comparison** in the dashboard, or run `python verified_benchmark.py run --trace verified-attempts.jsonl` without browser dependencies. This separate scripted fixture measures correct completions within budget on two page variants and exports replayable evidence. It does not measure model performance. See the [benchmark guide](docs/VERIFIED_BENCHMARK.md) for the tasks, expected controls, and replay command.
+
+For an isolated Chromium run of the same tasks, use `python verified_browser.py run --trace chromium-fixture.jsonl`. The [benchmark guide](docs/VERIFIED_BENCHMARK.md#chromium-and-optional-model-profile) explains the optional model profile, provider usage, and how to interpret the paired APS/AWS and task measurements.
