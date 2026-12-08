@@ -88,12 +88,51 @@ function showAgentReading(report) {
     n.toFixed(1)+" estimated role-and-name tokens per 100 rendered content tokens. Counts use the audit word-and-punctuation tokenizer."));
 }
 
+function renderDiagnostics(runs) {
+  const lab = el("lab-values");
+  lab.replaceChildren();
+  for (const [key, label] of [["fcpMs","First contentful paint"],["domReadyMs","DOM content loaded"],["scriptMs","Script execution"],["taskMs","Main-thread task time"]]) {
+    const values = runs.map(run => run.labPerformance?.[key]).filter(Number.isFinite).sort((a,b) => a-b);
+    const tile = document.createElement("article");
+    const number = document.createElement("strong");
+    number.textContent = values.length === 3 ? (values[1]/1000).toFixed(2)+" s" : "Unavailable";
+    tile.append(label, number);
+    if (values.length) tile.append("Observed range: "+values[0].toFixed(0)+"–"+values.at(-1).toFixed(0)+" ms");
+    lab.append(tile);
+  }
+  if (!runs.some(run => run.labPerformance)) {
+    lab.textContent = "This saved audit predates lab timing capture or uses the fixture protocol. Run a new public URL audit for browser timings.";
+  }
+  const list = el("check-list");
+  list.replaceChildren();
+  const checks = [
+    ["uniqueLinks","Distinguishable link destinations","Links sharing a label within one landmark should lead to the same destination."],
+    ["hitTest","Reachable control targets","A visible on-screen control should receive a hit at its center."],
+    ["inputLabels","Programmatic input labels","A reader needs a programmatic label to identify the purpose of a field."],
+    ["explicitState","Observable control state","A disclosure or toggle should expose its current state."],
+    ["structuredVisibleName","Structured and visible names","Recognized structured entities should agree with names visible on the page."]
+  ];
+  for (const [key,title,description] of checks) {
+    const values=runs.map(run=>run.checks?.[key]);
+    const observed=values.filter(Number.isFinite).sort((a,b)=>a-b);
+    const details=document.createElement("details");
+    const summary=document.createElement("summary");
+    const result=observed.length===3 ? Math.round(observed[1]*100)+"% passed" : "Insufficient applicable evidence";
+    summary.textContent=title+" · "+result;
+    const evidence=document.createElement("p");
+    evidence.textContent=description+" Pass rate by run: "+values.map(v=>Number.isFinite(v)?Math.round(v*100)+"%":"unmeasured").join(", ")+".";
+    details.append(summary,evidence);
+    list.append(details);
+  }
+}
+
 async function showReport(auditId) {
   const path = "/v1/audits/"+auditId;
   const report = await api(path+"/report");
   active = auditId;
   showAgentReading(report);
   const runs = report.observation?.runs || [];
+  renderDiagnostics(runs);
   const restricted = runs.filter(run => run.denied > 0).length;
   el("access-summary").textContent = report.protocol.startsWith("fixture")
     ? "Controlled fixture loaded locally."
@@ -109,6 +148,9 @@ async function showReport(auditId) {
     const name = document.createElement("b");
     name.textContent = (metric.label || metric.id) + " (" + metric.normalized.toFixed(0) + "/100)";
     item.append(name, document.createElement("br"), metric.remediation);
+    const evidence=document.createElement("small");
+    evidence.textContent="Run measurements: "+metric.values.map(v=>Number.isFinite(v)?v.toFixed(2):metric.status).join(" / ")+" "+metric.unit+" · Good endpoint: "+metric.good+" "+metric.unit;
+    item.append(evidence);
     el("priorities").append(item);
   }
   if (!findings.length) {
@@ -136,7 +178,16 @@ async function showReport(auditId) {
     } else {
       value.textContent = "Insufficient evidence";
     }
-    card.append(value, Math.round(score.coverage*100)+"% of applicable metric weight scored");
+    card.append(value);
+    const shownScore = parseInt(value.textContent,10);
+    if (Number.isFinite(shownScore)) {
+      const gauge=document.createElement("meter");
+      gauge.min=0; gauge.max=100; gauge.low=50; gauge.high=90; gauge.optimum=100;
+      gauge.value=shownScore;
+      gauge.setAttribute("aria-label",label+" score displayed");
+      card.append(gauge);
+    }
+    card.append(Math.round(score.coverage*100)+"% of applicable metric weight scored");
     if (score.value === null) {
       const note = document.createElement("p");
       const missing = applicable.filter(metric => metric.status === "unknown").map(metric => metric.label || metric.id);

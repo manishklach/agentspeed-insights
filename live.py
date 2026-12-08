@@ -33,6 +33,7 @@ def live(url):
                         timezone_id="UTC",service_workers="block",accept_downloads=False) as context:
                     page=context.new_page()
                     cdp=context.new_cdp_session(page)
+                    cdp.send("Performance.enable")
                     cdp.send("Emulation.setCPUThrottlingRate",{"rate":4})
                     initial={"html":None,"bytes":0,"wire":0,"denied":0}
                     start=monotonic()
@@ -95,7 +96,16 @@ def live(url):
                             checks=page.evaluate(CHECKS),main=page.locator("main,[role=main]").count(),title=page.title())
                     values=dimensions(run,initial["html"])
                     values["APS-05"]=wire_at_ready/1024 if wire_at_ready is not None else None
-                    runs.append(dict(values=values,bodyBytesAtReady=total_at_ready,denied=initial["denied"],
+                    timings=page.evaluate("""() => {
+                        const nav=performance.getEntriesByType("navigation")[0];
+                        const paint=performance.getEntriesByName("first-contentful-paint","paint")[0];
+                        return {fcpMs:paint?.startTime ?? null,
+                            domReadyMs:nav?.domContentLoadedEventEnd || null};
+                    }""")
+                    counters={m["name"]:m["value"] for m in cdp.send("Performance.getMetrics")["metrics"]}
+                    for source,key in (("ScriptDuration","scriptMs"),("TaskDuration","taskMs")):
+                        timings[key]=1000*counters[source] if source in counters else None
+                    runs.append(dict(labPerformance=timings,values=values,bodyBytesAtReady=total_at_ready,denied=initial["denied"],
                                      checks=run["checks"],buttonCount=run["checks"]["controlCount"]))
             version=browser.version
     return report(runs,version)

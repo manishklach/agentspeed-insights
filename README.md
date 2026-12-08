@@ -81,3 +81,9 @@ To include the optional live dashboard-to-export test, build both images first, 
 | Metric definitions and report generation | `structural.py`, `awps.py`, `public_scoring.py`, `rules.py` |
 
 See the [engineering specification](docs/SPEC.md), [implementation status](docs/IMPLEMENTATION_STATUS.md), [threat model](docs/THREAT_MODEL.md) and [worker qualification notes](docs/WORKER.md).
+
+### Desktop lab timings and agent diagnostics
+
+Public runs collect first contentful paint and DOM content loaded from the browser performance timeline. Script execution and main-thread task time are cumulative Chromium counters sampled at the end of capture. The report shows the median across three runs and the observed range. Intercepted navigation begins after the initial gateway fetch, so browser-clock timings and end-to-end agent readiness use different start points. These are local lab observations. Field Core Web Vitals, population percentiles and Lighthouse scores are outside this protocol.
+
+Expand agent diagnostics to inspect per-run pass rates for link disambiguation, control hit targets, programmatic input labels, state semantics and visible-name agreement. Priority improvements include the raw run values and the provisional good endpoint.

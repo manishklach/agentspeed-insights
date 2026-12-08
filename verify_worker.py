@@ -19,3 +19,4 @@ if __name__=="__main__":
     print(result["protocol"],result["scores"])
     assert len(result["observation"]["runs"])==3
     assert all(r["denied"]==0 for r in result["observation"]["runs"])
+    assert all(r["labPerformance"]["scriptMs"] is not None for r in result["observation"]["runs"])
