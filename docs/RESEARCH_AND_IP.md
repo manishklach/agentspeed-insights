@@ -1,0 +1,2 @@
+# Research programme
+Compare readiness predicates against known fixture reveal times. Vary render delay and poll cadence separately. Measure timing error and protocol sensitivity across host classes. For future token efficiency experiments hold useful text constant while varying repeated accessible structure. For friction attribution isolate one change per paired fixture and use independently verified task success. The present suite tests direction only. Prior art, holdout calibration and task reliability studies remain open.

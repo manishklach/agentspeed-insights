@@ -1,0 +1,111 @@
+"""Single-user local fixture dashboard and durable job store."""
+import json
+import sqlite3
+import threading
+import uuid
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlsplit, parse_qs
+from contextlib import contextmanager
+from collector import collect
+from fixtures import PAGES
+from scoring import VERSION, score
+
+ROOT = Path(__file__).resolve().parent
+HOST = "127.0.0.1:8765"
+slot = threading.BoundedSemaphore(1)
+
+@contextmanager
+def database():
+    db = sqlite3.connect(ROOT / "audits.sqlite")
+    try:
+        with db:
+            yield db
+    finally:
+        db.close()
+
+def run_job(uid, url):
+    try:
+        report = score(collect(url))
+        state = "completed"
+    except Exception:
+        report = {"error":"Browser collection failed"}
+        state = "failed"
+    try:
+        with database() as db:
+            db.execute("UPDATE audit SET state=?,report=? WHERE id=?", (state,json.dumps(report),uid))
+    finally:
+        slot.release()
+
+class Handler(BaseHTTPRequestHandler):
+    def send(self, status, data, mime="application/json", export=False):
+        body = json.dumps(data).encode() if mime=="application/json" else data
+        self.send_response(status)
+        self.send_header("Content-Type",mime)
+        self.send_header("Content-Length",str(len(body)))
+        self.send_header("Content-Security-Policy","default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'")
+        self.send_header("X-Content-Type-Options","nosniff")
+        if export:
+            self.send_header("Content-Disposition",'attachment; filename="agentspeed-report.json"')
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_POST(self):
+        if self.headers.get("Host")!=HOST or self.headers.get("Origin")!="http://"+HOST:
+            return self.send(403,{"error":"Local origin required"})
+        if self.path!="/v1/audits":
+            return self.send(404,{})
+        try:
+            length = int(self.headers["Content-Length"])
+            if not 0 < length <= 2048:
+                raise ValueError
+            url = json.loads(self.rfile.read(length))["url"]
+            if url not in PAGES:
+                return self.send(403,{"error":"Only registered fixture URLs are eligible"})
+        except (ValueError,TypeError,KeyError):
+            return self.send(400,{"error":"Invalid request"})
+        if not slot.acquire(False):
+            return self.send(429,{"error":"An audit is already running"})
+        uid = uuid.uuid4().hex
+        with database() as db:
+            db.execute("INSERT INTO audit VALUES(?,?,?,NULL)",(uid,url,"running"))
+        threading.Thread(target=run_job,args=(uid,url),daemon=True).start()
+        self.send(202,{"auditId":uid,"status":"running"})
+
+    def do_GET(self):
+        if self.headers.get("Host")!=HOST:
+            return self.send(403,{})
+        path = urlsplit(self.path).path
+        for route,file,mime in [("/","index.html","text/html"),("/app.js","app.js","text/javascript"),("/style.css","style.css","text/css")]:
+            if path==route:
+                return self.send(200,(ROOT/file).read_bytes(),mime)
+        if path=="/v1/protocols":
+            return self.send(200,{"protocol":VERSION,"urls":list(PAGES)})
+        with database() as db:
+            if path=="/v1/audits":
+                return self.send(200,[dict(id=i,url=u,status=s) for i,u,s in db.execute("SELECT id,url,state FROM audit ORDER BY rowid DESC LIMIT 100")])
+            if path=="/v1/compare":
+                ids=parse_qs(urlsplit(self.path).query)
+                reports=[]
+                for name in ("baseline","candidate"):
+                    row=db.execute("SELECT report FROM audit WHERE id=? AND state='completed'",(ids.get(name,[""])[0],)).fetchone()
+                    if not row: return self.send(404,{})
+                    reports.append(json.loads(row[0]))
+                if reports[0]["protocol"]!=reports[1]["protocol"] or reports[0]["observation"]["chromium"]!=reports[1]["observation"]["chromium"]:
+                    return self.send(409,{"error":"Incompatible observations"})
+                return self.send(200,{a["id"]:b["raw"]-a["raw"] if None not in (a["raw"],b["raw"]) else None for a,b in zip(reports[0]["metrics"],reports[1]["metrics"])})
+            parts=path.strip("/").split("/")
+            if len(parts) in (3,4) and parts[:2]==["v1","audits"]:
+                row=db.execute("SELECT state,report FROM audit WHERE id=?",(parts[2],)).fetchone()
+                if row:
+                    if len(parts)==3: return self.send(200,{"status":row[0]})
+                    if parts[3] in ("report","export") and row[0]=="completed":
+                        return self.send(200,json.loads(row[1]),export=parts[3]=="export")
+        self.send(404,{})
+
+if __name__=="__main__":
+    with database() as db:
+        db.execute("CREATE TABLE IF NOT EXISTS audit(id TEXT PRIMARY KEY,url TEXT NOT NULL,state TEXT NOT NULL,report TEXT)")
+        db.execute("UPDATE audit SET state='failed' WHERE state='running'")
+    print("AgentSpeed at http://"+HOST,flush=True)
+    ThreadingHTTPServer(("127.0.0.1",8765),Handler).serve_forever()

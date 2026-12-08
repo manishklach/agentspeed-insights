@@ -1,0 +1,3 @@
+# Implementation status
+The local fixture path supports URL selection, isolated browser contexts, three observations, pure scoring, SQLite history, progress, JSON export and comparison. P0–P3 are partial against SPEC.md. P4 public isolation, P5 calibration and P6 live agent benchmarking remain open. Next qualify the worker sandbox and egress boundary, implement the full registry and protocol and verify the failure lifecycle before accepting public inputs.
+Verified locally: seven browser/scoring regression tests passed in 16.129 seconds. The dashboard-to-export browser test passed in 5.059 seconds and observed a 403 for an unregistered destination. The semantic fixture measured APS 100 and AWS 100 under fixture-dom-0.1. These are synthetic fixture results.
