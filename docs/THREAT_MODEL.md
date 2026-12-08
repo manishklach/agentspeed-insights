@@ -1,0 +1,2 @@
+# Threat model
+The browser reads only developer-authored fixtures. Exact allowlisting precedes rendering. A fresh offline context blocks service workers and downloads. Local HTTP writes require a matching loopback Origin and Host. Store only fixture data. For public pages require sandboxed ephemeral workers, denied direct egress, DNS pinning at connect, filtered redirects and subresources, transfer and process budgets and independent escape tests. Request interception alone is insufficient.

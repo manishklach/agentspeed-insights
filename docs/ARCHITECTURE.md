@@ -1,0 +1,2 @@
+# Architecture
+A single-user fixture laboratory separates bundled HTML, Chromium collection, pure scoring and an HTTP presentation layer. The worker accepts an exact fixture key. HTTP requests cannot specify browser flags, paths, executable code or an outbound destination. Three fresh contexts capture each variant. The proposed public worker needs an independently isolated network namespace and connection-time destination enforcement.
