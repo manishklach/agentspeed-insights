@@ -9,6 +9,16 @@ AgentSpeed Insights measures how much work a browser-based agent must do to obta
 
 Both scores use provisional, deterministic weights. The application runs locally without an LLM account. The proposed Agent Web Performance Standard (AWPS) is a research specification. See the [innovation notes](docs/INNOVATION.md) for the hypotheses and their validation limits.
 
+## Benchmark evidence and technical notes
+
+Start with the [verified Chromium study](benchmarks/verified-chromium-2026-12-08/README.md): a clearer docs link improved task completion even though both fixture headline scores stayed at 100. The [dataset card](benchmarks/verified-chromium-2026-12-08/DATASET_CARD.md) documents the archived attempts and the deterministic packaging command. The [benchmark guide](docs/VERIFIED_BENCHMARK.md) explains how to run and replay experiments.
+
+- [Why perfect scores missed a failed task](docs/blog/01-perfect-scores-failed-task.md)
+- [From a browser trace to a replayable dataset](docs/blog/02-from-browser-trace-to-replayable-dataset.md)
+- [What zero completed tasks can tell us](docs/blog/03-what-zero-completions-tell-us.md)
+- [Local-model dataset](benchmarks/verified-local-model-2026-12-08/DATASET_CARD.md)
+- [v0.1.0-alpha.1 release notes](docs/releases/v0.1.0-alpha.1.md)
+
 ## First audit in fixture mode
 
 Use Python 3.11. The commands below use PowerShell from the project root.

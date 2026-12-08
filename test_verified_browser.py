@@ -13,6 +13,7 @@ class ModelSession(Session):
     def __init__(self, variant="B"):
         super().__init__(variant, {"actions":3,"wallMicroseconds":1000000})
         self.modelCalls = []
+        self.debug = {"actions":[]}
 
     def remaining_ms(self):
         return 1000
@@ -89,6 +90,12 @@ class BrowserProfileTests(unittest.TestCase):
         self.assertLess(lab["A"]["experimentalDiagnostics"]["AWS-03"]["median"],
                         lab["B"]["experimentalDiagnostics"]["AWS-03"]["median"])
         self.assertEqual(data["modelCalls"],0)
+        self.assertEqual(rows[0]["debug"]["observations"][0]["snapshot"]["path"], "/")
+        prior = rows[0]["debug"]["observations"][0]["snapshot"]["path"]
+        rows[0]["debug"]["observations"][0]["snapshot"]["path"] = "/pricing"
+        with self.assertRaisesRegex(ValueError,"Debug observation"):
+            browser_summary(manifest,rows)
+        rows[0]["debug"]["observations"][0]["snapshot"]["path"] = prior
         rows[0]["browserSignature"] = "wrong"
         with self.assertRaisesRegex(ValueError,"Chromium attempt"):
             browser_summary(manifest,rows)

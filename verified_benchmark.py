@@ -136,8 +136,10 @@ def _attempt(task, pair, variant, budget, session=None, reader=scripted_actor,
         answer, citation = reader(TASKS[task], session)
     except _Stop as exc:
         terminal = str(exc)
-    except Exception:
+    except Exception as exc:
         terminal = "runner_error"
+        if hasattr(session, "record_error"):
+            session.record_error(exc)
     record = dict(schema=SCHEMA, suite=SUITE, fixture=FIXTURE_VERSION, fixtureHash=fixture_hash(),
                   actor=actor, verifier=VERIFIER, profile=profile, attemptId=f"{task}:{pair}:{variant}",
                   task=task, pair=pair, variant=variant, budget=budget, events=session.events,

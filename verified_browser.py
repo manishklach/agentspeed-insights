@@ -1,11 +1,13 @@
 """Controlled Chromium and optional model benchmark. Synthetic fixtures only."""
 import argparse
+from hashlib import file_digest
 from dataclasses import asdict
 from importlib.metadata import version
 import json
 import os
 from pathlib import Path
 import re
+import subprocess
 from statistics import median
 from time import monotonic, sleep
 from urllib.error import URLError
@@ -21,7 +23,9 @@ from verified_fixture import HOME, PAGES, START_PATH, VARIANTS, Observation
 ORIGIN = "https://verified-fixture.invalid"
 PROFILE = "chromium-fixture.v1"
 MODEL_ACTOR = "openai-responses-json-reader.v1"
+LOCAL_ACTOR = "local-gguf-json-reader.v1"
 BROWSER_SCHEMA = "agentspeed.verified-browser.v1"
+DEBUG_SCHEMA = "agentspeed.fixture-debug.v1"
 PLAYWRIGHT_VERSION = "1.58.0"
 VIEWPORT = {"width": 1365, "height": 768}
 MODEL_ENDPOINT = "https://api.openai.com/v1/responses"
@@ -65,6 +69,18 @@ class ChromiumSession(Session):
         super().__init__(variant, budget)
         self.page = page
         self.modelCalls = []
+        self.debug = {"schema":DEBUG_SCHEMA, "observations":[], "actions":[], "errors":[]}
+        self.phase = "initialization"
+
+    def record_error(self, error):
+        # Class and phase are diagnostic, but exception text can contain credentials.
+        self.debug["errors"].append({"phase":self.phase,"class":type(error).__name__,"elapsedUs":self.spent()})
+
+    def follow(self, page, path):
+        self.debug["actions"].append({"kind":"follow-observed-link","from":page.path,
+                                      "label":next((label for label, dest in page.links if dest == path),None),
+                                      "path":path,"elapsedUs":self.spent()})
+        return super().follow(page,path)
 
     def remaining_ms(self):
         remaining = (self.budget["wallMicroseconds"] - self.spent()) // 1000
@@ -78,8 +94,11 @@ class ChromiumSession(Session):
             raise ValueError("Not a benchmark fixture path")
         if len(self.events) >= self.budget["actions"]:
             raise _Stop("budget_exhausted")
+        self.phase = "navigation"
+        self.debug["actions"].append({"kind":"navigate-fixture","path":path,"elapsedUs":self.spent()})
         try:
-            self.page.goto(ORIGIN + path, wait_until="domcontentloaded", timeout=self.remaining_ms())
+            response = self.page.goto(ORIGIN + path, wait_until="domcontentloaded", timeout=self.remaining_ms())
+            self.phase = "visible-observation"
             self.page.locator("main").wait_for(timeout=self.remaining_ms())
             heading = tuple(self.page.locator("h1:visible").all_inner_texts())
             paragraphs = tuple(self.page.locator("p:visible").all_inner_texts())
@@ -89,8 +108,13 @@ class ChromiumSession(Session):
         except BrowserTimeout as exc:
             raise _Stop("timeout") from exc
         observed = Observation(urlsplit(self.page.url).path, heading, paragraphs, links)
+        snapshot = asdict(observed)
         self.events.append({"kind":"observation","elapsedUs":self.spent(),"path":observed.path,
-                            "observationBytes":len(_json(asdict(observed)).encode())})
+                            "observationBytes":len(_json(snapshot).encode())})
+        self.debug["observations"].append({"snapshot":snapshot,"sequence":len(self.events)-1,
+                                           "status":response.status if response else None,
+                                           "elapsedUs":self.events[-1]["elapsedUs"]})
+        self.phase = "reader-decision"
         return observed
 
 
@@ -117,6 +141,8 @@ class OpenAIReader:
 
     def __call__(self, prompt, session):
         observed = []
+        session.debug["taskPrompt"] = prompt
+        session.debug["modelInputs"] = []
         page = session.read(START_PATH)
         while True:
             observed.append({"path":page.path,"headings":page.headings,"paragraphs":page.paragraphs,
@@ -127,6 +153,8 @@ class OpenAIReader:
             timeout = session.remaining_ms() / 1000
             call = {"elapsedUs":None,"inputTokens":None,"cachedInputTokens":None,"outputTokens":None}
             session.modelCalls.append(call)
+            session.debug["modelInputs"].append(json.loads(payload["input"]))
+            session.phase = "model-request"
             try:
                 response = self.request(payload, timeout)
             except TimeoutError as exc:
@@ -144,10 +172,17 @@ class OpenAIReader:
                 raise ValueError("Provider did not return a completed response from the requested model snapshot")
             chunks = [c["text"] for item in response["output"] if item.get("type") == "message"
                       for c in item.get("content",[]) if c.get("type") == "output_text"]
+            session.phase = "model-decision"
             step = json.loads("".join(chunks), parse_constant=_invalid_json_number)
             if not isinstance(step,dict):
                 return None,None
-            if step.get("action") == "answer":
+            action = step.get("action")
+            session.debug["actions"].append({"kind":"model-decision","decision":action if action in ("follow","answer") else "invalid",
+                                             "linkIndex":step.get("link") if type(step.get("link")) is int else None,
+                                             "linkValueType":type(step.get("link")).__name__,
+                                             "answerIsNull":step.get("answer") is None,
+                                             "elapsedUs":session.spent()})
+            if action == "answer":
                 answer, citation = step.get("answer"), step.get("citation")
                 return (answer,citation) if isinstance(answer,(dict,type(None))) and isinstance(citation,(dict,type(None))) else (None,None)
             link = step.get("link")
@@ -155,6 +190,30 @@ class OpenAIReader:
                 return None,None
             page = session.follow(page, page.links[link][1])
 
+
+
+class LocalGGUFReader(OpenAIReader):
+    """Use a trusted local CPU runner; no account or API key."""
+    def __init__(self, weights, model):
+        with Path(weights).open("rb") as file:
+            self.weights_hash = file_digest(file,"sha256").hexdigest()
+        self.weights = str(Path(weights).resolve())
+        self.script = Path(__file__).with_name("tools") / "local_model_runner.mjs"
+        self.runtime_hash = file_digest_from_path(self.script)
+        super().__init__(model,None,request=self._local_request)
+
+    def _local_request(self, payload, seconds):
+        try:
+            result = subprocess.run(["node",str(self.script),self.weights],input=_json(payload),
+                                    text=True,capture_output=True,timeout=seconds,check=True)
+        except subprocess.TimeoutExpired as exc:
+            raise TimeoutError("Local model deadline elapsed") from exc
+        return json.loads(result.stdout)
+
+
+def file_digest_from_path(path):
+    with Path(path).open("rb") as file:
+        return file_digest(file,"sha256").hexdigest()
 
 def score_fixture(browser, variant):
     """Existing fixture lab score, in contexts separate from the task trials."""
@@ -203,7 +262,8 @@ def run(pairs, reader=scripted_actor, model=None, *, wall_ms=45000, actions=12, 
         raise ValueError("Install the Playwright version pinned in requirements.txt")
     from playwright.sync_api import sync_playwright
     budget = {"wallMicroseconds":wall_ms*1000,"actions":actions}
-    actor = MODEL_ACTOR if model else ACTOR
+    local = isinstance(reader,LocalGGUFReader)
+    actor = LOCAL_ACTOR if local else (MODEL_ACTOR if model else ACTOR)
     records = []
     with sync_playwright() as driver, driver.chromium.launch(
             chromium_sandbox=True, executable_path=executable) as browser:
@@ -215,6 +275,10 @@ def run(pairs, reader=scripted_actor, model=None, *, wall_ms=45000, actions=12, 
                                                        for p in (START_PATH,*PAGES)} for v in VARIANTS}))
         if model:
             environment["modelProtocol"] = _digest([MODEL_ENDPOINT, MODEL_INSTRUCTIONS, 512])
+        if local:
+            environment.update(modelTransport="local-gguf-cpu",modelWeightsSHA256=reader.weights_hash,
+                               localRuntimeSHA256=reader.runtime_hash,
+                               modelProtocol=_digest([LOCAL_ACTOR,MODEL_INSTRUCTIONS,512,reader.runtime_hash]))
         manifest = dict(schema=SCHEMA,browserSchema=BROWSER_SCHEMA,suite=SUITE,fixtureHash=fixture_hash(),
                         actor=actor,verifier=VERIFIER,profile=PROFILE,pairs=pairs,budget=budget,
                         environment=environment,lab=lab)
@@ -225,22 +289,39 @@ def run(pairs, reader=scripted_actor, model=None, *, wall_ms=45000, actions=12, 
                     with new_context(browser,variant) as context:
                         session = ChromiumSession(variant,budget,context.new_page())
                         row = _attempt(task,pair,variant,budget,session,reader,actor,PROFILE)
-                        row.update(browserSchema=BROWSER_SCHEMA,browserSignature=signature,modelCalls=session.modelCalls)
+                        session.debug["terminal"] = {"outcome":row["outcome"],"elapsedUs":row["elapsedUs"]}
+                        row.update(browserSchema=BROWSER_SCHEMA,browserSignature=signature,
+                                   modelCalls=session.modelCalls,debug=session.debug)
                         records.append(row)
     return manifest,records
 
 
 def browser_summary(manifest, records):
     env = manifest["environment"]
-    actor = MODEL_ACTOR if env["model"] else ACTOR
+    local = env.get("modelTransport") == "local-gguf-cpu"
+    actor = LOCAL_ACTOR if local else (MODEL_ACTOR if env["model"] else ACTOR)
+    model_protocol = _digest([LOCAL_ACTOR,MODEL_INSTRUCTIONS,512,env["localRuntimeSHA256"]]) if local else _digest(
+        [MODEL_ENDPOINT,MODEL_INSTRUCTIONS,512])
     if (manifest.get("browserSchema") != BROWSER_SCHEMA or env["playwright"] != PLAYWRIGHT_VERSION
-            or (env["model"] and env.get("modelProtocol") != _digest([MODEL_ENDPOINT, MODEL_INSTRUCTIONS, 512]))):
+            or (env["model"] and env.get("modelProtocol") != model_protocol)):
         raise ValueError("Incompatible Chromium benchmark profile")
     signature = _digest([env,manifest["lab"]])
     for r in records:
         calls = r["modelCalls"]
         if r.get("browserSchema") != BROWSER_SCHEMA or r.get("browserSignature") != signature or (calls and not env["model"]):
             raise ValueError("Incompatible Chromium attempt")
+        debug = r.get("debug")
+        if debug is not None:
+            if (debug["schema"] != DEBUG_SCHEMA or debug["terminal"] !=
+                    {"outcome":r["outcome"],"elapsedUs":r["elapsedUs"]} or
+                    len(debug["observations"]) != len(r["events"])):
+                raise ValueError("Invalid fixture debug trace")
+            for i,(detail,event) in enumerate(zip(debug["observations"],r["events"])):
+                snap = detail["snapshot"]
+                if (detail["sequence"] != i or snap["path"] != event["path"]
+                        or detail["elapsedUs"] != event["elapsedUs"]
+                        or len(_json(snap).encode()) != event["observationBytes"]):
+                    raise ValueError("Debug observation differs from measurement")
         previous = 0
         if len(calls) > len(r["events"]):
             raise ValueError("More model decisions than browser observations")
@@ -272,7 +353,8 @@ def main():
     launch.add_argument("--pairs",type=int,default=5)
     launch.add_argument("--wall-ms",type=int,default=45000)
     launch.add_argument("--actions",type=int,default=12)
-    launch.add_argument("--model",help="Optional exact dated OpenAI model snapshot")
+    launch.add_argument("--model",help="Optional dated OpenAI snapshot or label for local weights")
+    launch.add_argument("--local-gguf",type=Path,help="Use local GGUF weights and the optional Node runner")
     launch.add_argument("--chromium-executable",help="Optional custom Chromium; recorded in the run profile")
     replay = commands.add_parser("replay")
     replay.add_argument("trace",type=Path)
@@ -283,12 +365,17 @@ def main():
                 manifest = json.loads(next(file,"{}"))["manifest"]
                 rows = [json.loads(line) for line in file]
         else:
-            if args.model and not re.search(r"-\d{4}-\d{2}-\d{2}$",args.model):
+            if args.local_gguf and not args.model:
+                raise ValueError("Label the exact local weights with --model")
+            if args.model and not args.local_gguf and not re.search(r"-\d{4}-\d{2}-\d{2}$",args.model):
                 raise ValueError("Use a dated model snapshot, not a moving alias")
             key = os.getenv("OPENAI_API_KEY")
-            if args.model and not key:
+            if args.model and not args.local_gguf and not key:
                 raise ValueError("OPENAI_API_KEY is required for the optional model profile")
-            reader = OpenAIReader(args.model,key) if args.model else scripted_actor
+            if args.local_gguf:
+                reader = LocalGGUFReader(args.local_gguf,args.model)
+            else:
+                reader = OpenAIReader(args.model,key) if args.model else scripted_actor
             manifest,rows = run(args.pairs,reader,args.model,wall_ms=args.wall_ms,actions=args.actions,
                                 executable=args.chromium_executable)
         summary = browser_summary(manifest,rows)

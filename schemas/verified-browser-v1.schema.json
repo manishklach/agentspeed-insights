@@ -33,7 +33,8 @@
             "actor": {
               "enum": [
                 "scripted-html-reader.v1",
-                "openai-responses-json-reader.v1"
+                "openai-responses-json-reader.v1",
+                "local-gguf-json-reader.v1"
               ]
             },
             "verifier": {
@@ -136,7 +137,8 @@
         "actor": {
           "enum": [
             "scripted-html-reader.v1",
-            "openai-responses-json-reader.v1"
+            "openai-responses-json-reader.v1",
+            "local-gguf-json-reader.v1"
           ]
         },
         "verifier": {
@@ -349,6 +351,43 @@
             ],
             "additionalProperties": false
           }
+        },
+        "debug": {
+          "type": "object",
+          "required": [
+            "schema",
+            "observations",
+            "actions",
+            "errors",
+            "terminal"
+          ],
+          "properties": {
+            "schema": {
+              "const": "agentspeed.fixture-debug.v1"
+            },
+            "observations": {
+              "type": "array"
+            },
+            "actions": {
+              "type": "array"
+            },
+            "errors": {
+              "type": "array"
+            },
+            "terminal": {
+              "type": "object"
+            },
+            "taskPrompt": {
+              "type": "string"
+            },
+            "modelInputs": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false

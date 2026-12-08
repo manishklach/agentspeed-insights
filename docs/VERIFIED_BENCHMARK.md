@@ -50,3 +50,17 @@ The runner also reports the raw experimental link-disambiguation check (AWS-03) 
 See the [archived Chromium smoke study](../benchmarks/verified-chromium-2026-12-08/README.md) for the actual scripted run, raw paired attempts, and replay command.
 
 The [Chromium JSON Schema](../schemas/verified-browser-v1.schema.json) validates the browser-profile JSONL envelope. The CLI replay additionally checks cross-record consistency and re-runs the outcome verifier.
+
+New Chromium runs retain a fixture-only debug timeline per attempt: exactly what the reader saw (headings, paragraphs, and links), navigation and selection events, HTTP status for fulfilled fixture documents, model decision timing and provider-reported token counts, verification outputs, terminal outcome, and error class/phase if available. The debug timeline keeps no provider credentials, request headers, hidden reasoning, or arbitrary exception strings. Do not enable this fixture-only retention for third-party pages. Older compact archives still replay. A publishable bundle should have a dataset card, checksums, schema, and replayed summary, and be reviewed before release.
+
+### Local model without an API key
+
+Install optional Node dependency `node-llama-cpp@3.22.4` alongside the repo, obtain trusted GGUF weights separately, and run:
+
+```sh
+npm install --no-save node-llama-cpp@3.22.4
+python verified_browser.py run --pairs 1 --actions 5 --model qwen2.5-0.5b-instruct-q4_k_m --local-gguf /path/to/model.gguf --trace local-model.jsonl
+python verified_browser.py replay local-model.jsonl
+```
+
+This CPU reference adapter starts a new local model process for each decision. Timing includes that setup, so do not compare it with warmed or hosted model measurements. The trace records hashes of the weights and runner, plus token counts emitted by the local runtime. Those counts are not billing. The weights are not included in the repository or dataset bundles. The benchmark separately records which synthetic observations and action instructions were available to the model; no account or model API is used in this mode.
