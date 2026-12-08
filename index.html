@@ -25,6 +25,10 @@
     <section class="panel"><h2 id="agent-checks">Agent diagnostics</h2><div id="check-list"></div></section></div>
     <section class="panel"><h2>Content delivery</h2><dl id="agent-reading"></dl></section>
     <section class="panel"><h2 id="measurements">Measurement details</h2><p id="limitations"></p><label for="metric-group">Show metrics</label><select id="metric-group"><option value="all">All metrics</option><option value="aps">Agent PageSpeed</option><option value="aws">Agent Webpage</option></select><div class="table-wrap"><table id="measurements-table"><thead><tr><th>Metric</th><th>Median</th><th>Score</th><th>Recommendation</th></tr></thead><tbody></tbody></table></div><details><summary>Browser observations and per-run measurements</summary><pre id="raw"></pre></details></section>
+    <section class="panel" id="task-pack" hidden><h2>Agent task performance</h2>
+      <p id="pack-summary"></p><div class="metric-grid" id="pack-scores"></div>
+      <h3>Token waterfall</h3><dl id="pack-waterfall"></dl>
+      <h3>Task journeys</h3><div id="pack-tasks"></div><a id="pack-export">Download task audit</a></section>
     <section class="panel" id="docs-task" hidden><h2>Documentation task trial</h2>
       <p id="task-completion"></p><details><summary>Inspect steps and verification evidence</summary><pre id="task-evidence"></pre></details>
     </section>

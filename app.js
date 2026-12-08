@@ -227,6 +227,37 @@ async function showReport(auditId) {
   showAgentReading(report);
   const runs = report.observation?.runs || [];
   showTraces(auditId,report,runs);
+  const pack = runs.find(run => run.taskAudit)?.taskAudit;
+  el("task-pack").hidden = !pack;
+  if (pack) {
+    el("pack-summary").textContent = pack.completed + " of " + pack.tasks.length + " tasks completed · " + pack.pack;
+    el("pack-scores").replaceChildren();
+    for (const [key, title] of [["ATS","Task success"],["AE","Agent efficiency"]]) {
+      const card = document.createElement("p");
+      card.textContent = title + " · " + (pack.scores[key].value ?? "Unavailable") + " (provisional)";
+      el("pack-scores").append(card);
+    }
+    el("pack-waterfall").replaceChildren();
+    for (const [bucket,count] of Object.entries(pack.tokenWaterfall)) {
+      const label = document.createElement("dt"), value = document.createElement("dd");
+      const meter = document.createElement("meter");
+      meter.max = Math.max(1, Object.values(pack.tokenWaterfall).reduce((sum,n) => sum+n,0));
+      meter.value = count; meter.setAttribute("aria-label",bucket + " share");
+      label.textContent = bucket; value.append(meter, " " + count + " tokens");
+      el("pack-waterfall").append(label,value);
+    }
+    el("pack-tasks").replaceChildren();
+    for (const task of pack.tasks) {
+      const details = document.createElement("details"), summary = document.createElement("summary"), list = document.createElement("ol");
+      summary.textContent = task.taskId + " · " + (task.failure || "Verified");
+      for (const step of task.steps) {
+        const item = document.createElement("li");
+        item.textContent = step.action + " · " + step.tokens + " tokens"; list.append(item);
+      }
+      details.append(summary,list); el("pack-tasks").append(details);
+    }
+    el("pack-export").href = "/v1/task-audits/"+auditId+"/export";
+  }
   renderDiagnostics(runs);
   const restricted = runs.filter(run => run.denied > 0).length;
   el("access-summary").textContent = report.protocol.startsWith("fixture")

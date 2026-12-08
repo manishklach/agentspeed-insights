@@ -1,3 +1,4 @@
+from task_pack import run_pack
 from agent_trace import RunTrace, run_docs_task
 from time import monotonic
 from playwright.sync_api import sync_playwright
@@ -65,6 +66,10 @@ def collect(url: str) -> dict:
                         nodes=page.locator("*").count(), ax=ax))
                     if url in DOCS_FIXTURES:
                         runs[-1]["taskTrial"] = run_docs_task(page)
+                    if index == 0:
+                        pack = run_pack(page, url)
+                        if pack:
+                            runs[-1]["taskAudit"] = pack
                 finally:
                     context.close()
             return dict(url=url, rawHtml=html, chromium=browser.version, runs=runs)

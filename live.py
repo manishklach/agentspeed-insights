@@ -6,6 +6,7 @@ through stdin. The worker emits numeric diagnostics only for public inputs.
 import base64
 import json
 import sys
+from task_pack import run_pack
 from agent_trace import RunTrace
 from time import monotonic
 from urllib.parse import urlsplit
@@ -111,5 +112,9 @@ def live(url):
                         timings[key]=1000*counters[source] if source in counters else None
                     runs.append(dict(trace=trace.finish(page,ax),labPerformance=timings,values=values,bodyBytesAtReady=total_at_ready,denied=initial["denied"],
                                      checks=run["checks"],buttonCount=run["checks"]["controlCount"]))
+                    if index == 0 and final_url == url:
+                        pack = run_pack(page, url)
+                        if pack:
+                            runs[-1]["taskAudit"] = pack
             version=browser.version
     return report(runs,version)

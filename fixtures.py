@@ -32,3 +32,19 @@ for url, (section, command) in DOCS_FIXTURES.items():
     PAGES[url] = page(f"<main><h1>Installation guide</h1><section><h2>{section}</h2>"
                       f"<p>Install this version of the observatory SDK with the following command.</p>"
                       f"<code>{command}</code></section></main>")
+
+CORE_URL = ORIGIN + "task-lab"
+PAGES[CORE_URL] = page("""<main><h1>Observatory help</h1>
+<nav><a href="#support">Support</a> <a href="#privacy">Privacy</a></nav>
+<dl><dt>Opening time</dt><dd id="hours">09:00</dd>
+<dt>Refund window</dt><dd id="refund">30 days</dd>
+<dt>Support email</dt><dd id="email">help@example.invalid</dd>
+<dt>Basic price</dt><dd id="basic">10</dd><dt>Pro price</dt><dd id="pro">20</dd></dl>
+<section id="support"><h2>Support</h2></section><section id="privacy"><h2>Privacy</h2></section>
+<details><summary>Installation help</summary><p id="install">Install the SDK</p></details>
+<label>Search docs <input id="query"></label><button id="search">Search</button>
+<p id="response" aria-live="polite"></p></main><script>
+document.querySelector('#search').onclick = () => {
+document.querySelector('#response').textContent = document.querySelector('#query').value === 'install'
+? 'Installation guide' : 'No results. Try install'; };
+</script>""")

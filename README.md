@@ -90,3 +90,11 @@ Expand agent diagnostics to inspect per-run pass rates for link disambiguation, 
 See [reader execution traces](docs/TRACES.md) for per-run event timelines, JSONL benchmark exports and offline score replay.
 
 See [AgentSite and representation discovery](docs/AGENTSITE.md) for the rationale behind the unscored Markdown-alternate diagnostic.
+
+### Run a v2 task audit
+
+In the local dashboard, analyze `https://fixtures.invalid/task-lab` for the eight-task offline pack. Open **Agent task performance** for provisional task success and efficiency, token counts, and the step sequence for each task. Download the task audit to inspect the verifier evidence and metric weights. The pack runs once after the first cold page measurement. The time metric currently starts at the first task action on the loaded page.
+
+With the qualified public worker enabled, `https://example.com/` also runs a read-only document-title task with an independently authored expected answer. Single-task public packs withhold headline scores. Other URLs retain their existing page audit. The waterfall counts observations returned to the scripted reader, so content the reader never requested contributes zero tokens. The dollar estimate uses illustrative rates recorded in the export.
+
+API clients can submit `POST /v1/task-audits` with the local Origin header and a JSON body containing `url` and `taskPack` (`core-fixture.v0.1` or `example-title.v0.1`). Poll `/v1/task-audits/{id}` and fetch `/report`, `/export`, or `/tasks/{taskId}` under that job.
