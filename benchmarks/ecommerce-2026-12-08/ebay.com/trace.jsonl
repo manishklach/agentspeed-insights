@@ -1,0 +1,3 @@
+{"stream": "gateway", "elapsedSeconds": 4.531, "host": "www.ebay.com", "resource": "robots", "status": 200, "media": "text/plain", "decodedBytes": 24164, "wireBytes": 24833}
+{"stream": "gateway", "elapsedSeconds": 5.375, "host": "www.ebay.com", "resource": "homepage", "status": 403, "media": "text/html", "decodedBytes": 1740, "wireBytes": 3445}
+{"stream": "terminal", "status": "stopped", "reason": "The site returned HTTP 403", "durationSeconds": 6.609}

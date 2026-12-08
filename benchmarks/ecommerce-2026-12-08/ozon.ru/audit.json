@@ -1,0 +1,65 @@
+{
+  "url": "https://www.ozon.ru/",
+  "startedUtc": "2026-12-08T08:36:03.407235+00:00",
+  "workerImage": "sha256:ef46eef9c062c9c53d757a84089b456eb88ebd8fd872bdbb15778e2af5f39dd4",
+  "status": "stopped",
+  "errorType": "Blocked",
+  "error": "Robots policy redirect limit reached",
+  "durationSeconds": 10.938,
+  "gatewayEvents": [
+    {
+      "elapsedSeconds": 4.891,
+      "host": "www.ozon.ru",
+      "resource": "robots",
+      "status": 307,
+      "media": "text/html",
+      "decodedBytes": 164,
+      "wireBytes": 679
+    },
+    {
+      "elapsedSeconds": 5.703,
+      "host": "www.ozon.ru",
+      "resource": "robots",
+      "status": 307,
+      "media": "text/html",
+      "decodedBytes": 164,
+      "wireBytes": 679
+    },
+    {
+      "elapsedSeconds": 6.5,
+      "host": "www.ozon.ru",
+      "resource": "robots",
+      "status": 307,
+      "media": "text/html",
+      "decodedBytes": 164,
+      "wireBytes": 679
+    },
+    {
+      "elapsedSeconds": 7.375,
+      "host": "www.ozon.ru",
+      "resource": "robots",
+      "status": 307,
+      "media": "text/html",
+      "decodedBytes": 164,
+      "wireBytes": 679
+    },
+    {
+      "elapsedSeconds": 8.297,
+      "host": "www.ozon.ru",
+      "resource": "robots",
+      "status": 307,
+      "media": "text/html",
+      "decodedBytes": 164,
+      "wireBytes": 679
+    },
+    {
+      "elapsedSeconds": 9.157,
+      "host": "www.ozon.ru",
+      "resource": "robots",
+      "status": 307,
+      "media": "text/html",
+      "decodedBytes": 164,
+      "wireBytes": 679
+    }
+  ]
+}

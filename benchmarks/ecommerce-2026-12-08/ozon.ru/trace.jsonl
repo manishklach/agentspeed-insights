@@ -1,0 +1,7 @@
+{"stream": "gateway", "elapsedSeconds": 4.891, "host": "www.ozon.ru", "resource": "robots", "status": 307, "media": "text/html", "decodedBytes": 164, "wireBytes": 679}
+{"stream": "gateway", "elapsedSeconds": 5.703, "host": "www.ozon.ru", "resource": "robots", "status": 307, "media": "text/html", "decodedBytes": 164, "wireBytes": 679}
+{"stream": "gateway", "elapsedSeconds": 6.5, "host": "www.ozon.ru", "resource": "robots", "status": 307, "media": "text/html", "decodedBytes": 164, "wireBytes": 679}
+{"stream": "gateway", "elapsedSeconds": 7.375, "host": "www.ozon.ru", "resource": "robots", "status": 307, "media": "text/html", "decodedBytes": 164, "wireBytes": 679}
+{"stream": "gateway", "elapsedSeconds": 8.297, "host": "www.ozon.ru", "resource": "robots", "status": 307, "media": "text/html", "decodedBytes": 164, "wireBytes": 679}
+{"stream": "gateway", "elapsedSeconds": 9.157, "host": "www.ozon.ru", "resource": "robots", "status": 307, "media": "text/html", "decodedBytes": 164, "wireBytes": 679}
+{"stream": "terminal", "status": "stopped", "reason": "Robots policy redirect limit reached", "durationSeconds": 10.938}
