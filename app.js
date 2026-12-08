@@ -48,11 +48,32 @@ async function showReport(auditId) {
   for (const [key,label] of [["aps","Agent PageSpeed"],["aws","Agent Webpage"]]) {
     const card = document.createElement("article");
     const value = document.createElement("strong");
-    value.textContent = report.scores[key].value ?? "Unavailable";
-    card.append(label,value,Math.round(report.scores[key].coverage*100)+"% coverage");
-    for (const reason of report.scores[key].reasons || []) {
-      const note=document.createElement("p");
-      note.textContent=reason;
+    const score = report.scores[key];
+    const applicable = report.metrics.filter(metric => metric.kind === key && metric.status !== "na");
+    const measured = applicable.filter(metric => Number.isFinite(metric.normalized));
+    const weight = measured.reduce((sum, metric) => sum + metric.weight, 0);
+    card.append(label);
+    if (score.value !== null) {
+      value.textContent = score.value + " / 100";
+    } else if (weight && score.coverage >= 0.8 && score.reasons?.length === 1 &&
+               score.reasons[0] === "Resource collection incomplete") {
+      const observed = measured.reduce((sum, metric) => sum + metric.weight * metric.normalized, 0) / weight;
+      card.append(document.createElement("br"), "Captured page only");
+      value.textContent = Math.round(observed) + " / 100";
+    } else {
+      value.textContent = "Insufficient evidence";
+    }
+    card.append(value, Math.round(score.coverage*100)+"% of applicable metric weight scored");
+    if (score.value === null) {
+      const note = document.createElement("p");
+      const missing = applicable.filter(metric => metric.status === "unknown").map(metric => metric.label || metric.id);
+      const reasons = (score.reasons || []).map(reason => {
+        if (reason === "Coverage below 80%") return "A headline score requires 80% metric coverage.";
+        if (reason === "Resource collection incomplete") return "Resource restrictions limited the capture. Full-page score withheld.";
+        return reason;
+      });
+      if (missing.length) reasons.push("Missing measurements include " + missing.join(", ").toLowerCase() + ".");
+      note.textContent = reasons.join(" ");
       card.append(note);
     }
     el("scores").append(card);
