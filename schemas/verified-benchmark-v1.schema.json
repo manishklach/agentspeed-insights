@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentSpeed Verified Benchmark JSONL line",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "manifest"
+      ],
+      "properties": {
+        "manifest": {
+          "type": "object",
+          "required": [
+            "schema",
+            "suite",
+            "actor",
+            "verifier",
+            "profile",
+            "fixtureHash",
+            "pairs",
+            "budget"
+          ],
+          "properties": {
+            "schema": {
+              "const": "agentspeed.verified-attempt.v1"
+            },
+            "suite": {
+              "const": "verified-tasks.v0.1"
+            },
+            "actor": {
+              "const": "scripted-html-reader.v1"
+            },
+            "verifier": {
+              "const": "typed-fixture-verifier.v1"
+            },
+            "profile": {
+              "const": "in-memory-html-no-browser.v1"
+            },
+            "fixtureHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pairs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "budget": {
+              "type": "object",
+              "required": [
+                "wallMicroseconds",
+                "actions"
+              ],
+              "properties": {
+                "wallMicroseconds": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "actions": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema",
+        "suite",
+        "actor",
+        "verifier",
+        "profile",
+        "fixtureHash",
+        "fixture",
+        "attemptId",
+        "task",
+        "pair",
+        "variant",
+        "budget",
+        "events",
+        "elapsedUs",
+        "answer",
+        "citation",
+        "terminal",
+        "verification",
+        "outcome"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agentspeed.verified-attempt.v1"
+        },
+        "suite": {
+          "const": "verified-tasks.v0.1"
+        },
+        "actor": {
+          "const": "scripted-html-reader.v1"
+        },
+        "verifier": {
+          "const": "typed-fixture-verifier.v1"
+        },
+        "profile": {
+          "const": "in-memory-html-no-browser.v1"
+        },
+        "fixtureHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "fixture": {
+          "const": "docs-and-pricing.v1"
+        },
+        "attemptId": {
+          "type": "string"
+        },
+        "task": {
+          "enum": [
+            "pro-monthly-price",
+            "current-refund-policy",
+            "csv-export-docs"
+          ]
+        },
+        "pair": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "variant": {
+          "enum": [
+            "A",
+            "B"
+          ]
+        },
+        "budget": {
+          "type": "object",
+          "required": [
+            "wallMicroseconds",
+            "actions"
+          ],
+          "properties": {
+            "wallMicroseconds": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "actions": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "path",
+              "elapsedUs",
+              "observationBytes"
+            ],
+            "properties": {
+              "kind": {
+                "const": "observation"
+              },
+              "path": {
+                "enum": [
+                  "/",
+                  "/pricing",
+                  "/refunds",
+                  "/docs/import/csv",
+                  "/docs/export/csv"
+                ]
+              },
+              "elapsedUs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "observationBytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "elapsedUs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "answer": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "citation": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "path",
+                "text"
+              ],
+              "properties": {
+                "path": {
+                  "enum": [
+                    "/",
+                    "/pricing",
+                    "/refunds",
+                    "/docs/import/csv",
+                    "/docs/export/csv"
+                  ]
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "terminal": {
+          "enum": [
+            null,
+            "timeout",
+            "budget_exhausted",
+            "access_blocked",
+            "oracle_unavailable",
+            "runner_error"
+          ]
+        },
+        "verification": {
+          "type": "object",
+          "required": [
+            "correct",
+            "grounded"
+          ],
+          "properties": {
+            "correct": {
+              "type": "boolean"
+            },
+            "grounded": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "outcome": {
+          "enum": [
+            "success",
+            "incorrect",
+            "ungrounded",
+            "timeout",
+            "budget_exhausted",
+            "access_blocked",
+            "oracle_unavailable",
+            "runner_error"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

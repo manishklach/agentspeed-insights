@@ -438,3 +438,57 @@ const saved = new URLSearchParams(location.search).get("audit");
 if (saved && /^[a-f0-9]{32}$/.test(saved)) {
   showReport(saved).catch(error => { el("status").textContent=error.message; });
 }
+
+el("verified-run").addEventListener("click", async event => {
+  const button = event.currentTarget;
+  const status = el("verified-status");
+  const results = el("verified-results");
+  const traces = el("verified-traces");
+  button.disabled = true;
+  results.hidden = traces.hidden = true;
+  status.textContent = "Running the scripted fixture...";
+  try {
+    const {summary, attempts} = await api("/v1/verified-benchmark/demo");
+    const labels = {
+      "pro-monthly-price":"Find the monthly Pro price",
+      "current-refund-policy":"Read the current refund policy",
+      "csv-export-docs":"Reach the CSV export documentation"
+    };
+    const table = document.createElement("table");
+    const header = table.createTHead().insertRow();
+    for (const label of ["Task", "A: Read more", "B: CSV export documentation"]) {
+      const cell = document.createElement("th");
+      cell.scope = "col";
+      cell.textContent = label;
+      header.append(cell);
+    }
+    const body = table.createTBody();
+    for (const [task, group] of [["Overall",summary.byVariant], ...Object.entries(summary.byTask)]) {
+      const row = body.insertRow();
+      const label = document.createElement("th");
+      label.scope = "row";
+      label.textContent = labels[task] || task;
+      row.append(label);
+      for (const variant of ["A","B"]) {
+        const {verifiedWithinBudget, scheduled, eligible, outcomes} = group[variant];
+        const cell = row.insertCell();
+        cell.textContent = verifiedWithinBudget + "/" + scheduled + " verified within budget";
+        const reasons = Object.entries(outcomes).filter(([key,count]) => key !== "success" && count > 0);
+        if (reasons.length || eligible !== scheduled) {
+          const note = document.createElement("small");
+          note.textContent = " (" + reasons.map(([key,count]) => count + " " + key.replaceAll("_"," ")).join(", ") +
+            (eligible !== scheduled ? "; " + eligible + " eligible" : "") + ")";
+          cell.append(note);
+        }
+      }
+    }
+    results.replaceChildren(table);
+    el("verified-trace-data").textContent = JSON.stringify(attempts,null,2);
+    results.hidden = traces.hidden = false;
+    status.textContent = summary.pairs + " matched pairs per task. Only the export link label changed.";
+  } catch (error) {
+    status.textContent = "Benchmark unavailable: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+});

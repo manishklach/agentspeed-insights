@@ -117,6 +117,9 @@ class Handler(BaseHTTPRequestHandler):
         for route,file,mime in [("/","index.html","text/html"),("/app.js","app.js","text/javascript"),("/style.css","style.css","text/css")]:
             if path==route:
                 return self.send(200,(ROOT/file).read_bytes(),mime)
+        if path=="/v1/verified-benchmark/demo":
+            from verified_benchmark import demo
+            return self.send(200,demo())
         if path=="/v1/protocols":
             return self.send(200,{"protocol":VERSION,"urls":list(PAGES),"public":PUBLIC})
         with database() as db:

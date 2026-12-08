@@ -16,6 +16,14 @@
 <main class="wrap">
   <p id="status" role="status"></p>
   <section id="access" class="access" hidden><h2>Page access</h2><p id="access-summary"></p></section>
+  <section class="panel" id="verified-benchmark">
+    <h2>Verified task benchmark</h2>
+    <p>Try two versions of a synthetic site. This demo uses a scripted HTML reader, not an AI model or live browser.</p>
+    <button type="button" id="verified-run">Run fixture comparison</button>
+    <p id="verified-status" role="status"></p>
+    <div id="verified-results" hidden></div>
+    <details id="verified-traces" hidden><summary>Inspect verification traces</summary><pre id="verified-trace-data"></pre></details>
+  </section>
   <section id="result" hidden>
     <div class="heading"><div><h2>Website readiness</h2><p id="version"></p></div><a id="download" class="export">Download JSON report</a></div>
     <section class="panel" id="verdict-panel" hidden><h2>Agent verdict</h2><p id="verdict-rating"></p><p id="verdict-reason"></p></section>
