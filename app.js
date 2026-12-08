@@ -57,10 +57,36 @@ el("compare").onclick = async () => {
 
 
 
+function showAgentReading(report) {
+  const panel = el("agent-reading");
+  panel.replaceChildren();
+  const metrics = new Map(report.metrics.map(metric => [metric.id, metric]));
+  function measurement(id, format) {
+    const metric = metrics.get(id);
+    const value = metric?.raw ?? report.awpsDiagnostics?.metrics?.[id]?.median;
+    return Number.isFinite(value) ? format(value) : "Measurement unavailable";
+  }
+  function add(title, description) {
+    const term = document.createElement("dt");
+    const detail = document.createElement("dd");
+    term.textContent = title;
+    detail.textContent = description;
+    panel.append(term, detail);
+  }
+  add("Initial HTML reader", measurement("APS-06", n =>
+    (100*n).toFixed(1)+"% token overlap with the rendered main text (or body text when no main element exists)."));
+  const seconds = n => (n/1000).toFixed(2)+" s";
+  add("Rendered page reader", "First usable content: "+measurement("APS-01", seconds)+
+    ". Stable text and control signatures: "+measurement("APS-02", seconds)+".");
+  add("Accessibility-tree reader", measurement("APS-04", n =>
+    n.toFixed(1)+" estimated role-and-name tokens per 100 rendered content tokens. Counts use the audit�s word-and-punctuation tokenizer."));
+}
+
 async function showReport(auditId) {
   const path = "/v1/audits/"+auditId;
   const report = await api(path+"/report");
   active = auditId;
+  showAgentReading(report);
   el("version").textContent = report.protocol+" · DOM profile · provisional scores";
   el("scores").replaceChildren();
   for (const [key,label] of [["aps","Agent PageSpeed"],["aws","Agent Webpage"]]) {
