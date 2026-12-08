@@ -2,13 +2,24 @@
 import time
 from urllib.parse import urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
-from transport import fetch
+from typing import NamedTuple
+
+
+class Response(NamedTuple):
+    status: int
+    media: str
+    location: str | None
+    body: bytes
+    headers: dict | None = None
+    wire_bytes: int | None = None
 
 class Blocked(ValueError):
     pass
 
 class Broker:
-    def __init__(self, start, reader=fetch, alias_reader=None):
+    def __init__(self, start, reader, alias_reader=None):
+        self.entry_url=start
+        self.entry_reader=reader
         self.start=start
         self.origin=self.origin_of(start)
         self.read=reader
@@ -29,10 +40,10 @@ class Broker:
         if reader is None and self.origin_of(url)!=self.origin:
             raise Blocked("Cross-origin resource")
         self.count+=1
-        status,media,location,body=(reader or self.read)(url,self.remaining)
-        self.remaining-=len(body)
+        response=Response(*(reader or self.read)(url,self.remaining))
+        self.remaining-=len(response.body)
         if self.remaining<0: raise Blocked("Transfer budget exceeded")
-        return status,media,location,body
+        return response
 
     def load_policy(self):
         policy_url=urljoin(self.start,"/robots.txt")
@@ -42,7 +53,8 @@ class Broker:
                 if not self.alias_reader or not self.is_www_alias(policy_url):
                     raise Blocked("Robots policy redirected outside the permitted origins")
                 policy_reader=self.alias_reader(policy_url)
-            status,_,location,body=self.bounded(policy_url,policy_reader)
+            response=self.bounded(policy_url,policy_reader)
+            status,location,body=response.status,response.location,response.body
             if status not in (301,302,303,307,308):
                 break
             if not location:
@@ -68,11 +80,19 @@ class Broker:
 
     def resource(self,url,method="GET",*,document=False):
         if method!="GET": raise Blocked("Read-only collection")
+        if document and url==self.entry_url:
+            self.start=self.entry_url
+            self.read=self.entry_reader
+            self.origin=self.origin_of(self.start)
+            self.robots=None
         if self.robots is None: self.load_policy()
+        wire_bytes=0
         entry_document=document and url in (self.start,self.start.rstrip("/")+"/")
         for _ in range(6):
             if not self.robots.can_fetch("AgentSpeed",url): raise Blocked("Robots restriction")
-            status,media,location,body=self.bounded(url)
+            response=self.bounded(url)
+            status,location=response.status,response.location
+            wire_bytes=wire_bytes+response.wire_bytes if wire_bytes is not None and response.wire_bytes is not None else None
             if status in (301,302,303,307,308):
                 if not location: raise Blocked("Incomplete redirect")
                 url=urljoin(url,location)
@@ -83,5 +103,5 @@ class Broker:
                     self.load_policy()
                 continue
             if status!=200: raise Blocked(f"The site returned HTTP {status}")
-            return url,media.split(";")[0].lower(),body
+            return url,response._replace(wire_bytes=wire_bytes)
         raise Blocked("Redirect budget exhausted")

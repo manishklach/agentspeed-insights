@@ -18,7 +18,7 @@ class BrokerTests(unittest.TestCase):
         with self.assertRaises(Blocked): Broker(URL,read).resource(URL)
 
     def test_write_method(self):
-        with self.assertRaises(Blocked): Broker(URL).resource(URL,"POST")
+        with self.assertRaises(Blocked): Broker(URL,lambda *_:self.fail("Unexpected read")).resource(URL,"POST")
 
     def test_redirect_cap(self):
         def read(url,limit):

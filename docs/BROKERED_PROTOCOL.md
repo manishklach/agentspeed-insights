@@ -1,13 +1,9 @@
-# Brokered measurement protocol
+# Public measurement protocol
 
-The experimental brokered collector renders three fresh contexts in a network-disabled Linux container. A bounded parent process supplies approved same-origin responses over pipes. The report includes only numeric measurements from public content. The transport has no ambient cookies, proxy settings or credentials, and performs TLS verification with the original hostname. Unsupported resources and incomplete collection reduce confidence. Brokered results currently use a distinct protocol identity from fixture-dom-0.1.
+The current public protocol is brokered-dom-experimental-0.3. Every run starts with the submitted URL, checks robots policy, follows eligible document redirects and opens a fresh Chromium context. Approved HTTPS www aliases have separate pinned gateways. All requests across the job share a 20 MiB body budget, 300-request limit and 120-second deadline. HTML responses are capped at 6 MiB, other responses at 2 MiB.
 
-## Outstanding public release gates
+Readiness uses 250 ms polling over a 20-second observation window with 4x CPU slowdown. Two qualifying samples need at least 0.95 Jaccard overlap of case-folded whitespace-delimited text tokens and identical ordered heading and button signatures. APS timings begin before the initial broker fetch. Browser navigation and paint timings use the browser clock. The network is unshaped.
 
-* Preserve target response security headers and cache semantics through the browser bridge, and prove redirect semantics.
-* Qualify an independent outbound filter for the networked broker itself. The renderer's network namespace denies direct outbound traffic.
-* Verify all AWS atomic checks and evidence associations, readiness censoring, per-run request and byte cutoffs and real encoded transfer accounting.
-* Authenticate hosted clients, scope report access and quotas, enforce expiry, and verify credit-only hosting before publishing.
+Reported transfer values include HTTP response bytes from completed resource fetches and their redirect chain. An injected reader that cannot measure bytes yields an unknown transfer value. The local runner retains shared audit-wide budgets and rechecks the original entry origin for each run.
 
-The development worker and broker are callable independently. The dashboard remains restricted to its fixture allowlist.
-The local IPv4 gateway, selected security header forwarding, HTTP response byte accounting and public dashboard qualification now ship under experimental protocol 0.2. See LOCAL_PUBLIC.md and IMPLEMENTATION_STATUS.md for current results. Hosted use, cross-origin collection and full atomic-check fidelity remain open.
+The worker forwards selected security headers. It does not implement general cross-origin browsing, complete subresource redirect handling, authenticated sessions or response-cache emulation. See LOCAL_PUBLIC.md for running the worker and SCORING_METHODOLOGY.md for interpretation.

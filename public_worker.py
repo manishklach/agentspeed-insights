@@ -18,7 +18,7 @@ def gateway(url):
     cmd=["docker","run","--rm","-i","--name",name,"--cap-drop","ALL",
          "--cap-add","NET_ADMIN","--cap-add","SETUID","--cap-add","SETGID",
          "--security-opt","no-new-privileges","--read-only","--memory","96m","--pids-limit","16",
-         "agentspeed-gateway:dev",address,str(target.port)]
+         "agentspeed-gateway:dev",address,str(target.port),target.host]
     proc=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.PIPE)
     def stop():
         subprocess.run(["docker","rm","-f",name],capture_output=True,timeout=15)
@@ -35,10 +35,8 @@ def gateway(url):
             proc.stdin.flush()
             result=json.loads(proc.stdout.readline(9_000_000))
             if "error" in result: raise ValueError(result["error"])
-            read.wire_bytes=result["wireBytes"]
-            read.headers=result["headers"]
-            return result["status"],result["media"],result["location"],base64.b64decode(result["body"],validate=True)
-        read.headers={}
+            return (result["status"],result["media"],result["location"],
+                    base64.b64decode(result["body"],validate=True),result["headers"],result["wireBytes"])
         yield read
     finally:
         timer.cancel()

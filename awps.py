@@ -51,12 +51,12 @@ def dimensions(run, initial):
         "APS-04":100*len(tokens(canonical))/len(useful) if useful else None,
         "APS-05":None, "APS-06":sum(overlap.values())/len(useful) if useful else None,
         "APS-07":None,
-        "AWS-01":mean([bool(run["title"].strip()), bool(run["main"]), bool(headings) and all(headings) and all(b<=a+1 for a,b in zip(levels,levels[1:])),len(run["sample"]["text"])>=80 or any(buttons)]),
+        "AWS-01":mean([bool(run["title"].strip()), bool(run["main"]), bool(headings) and all(headings) and len(levels)==len(headings) and all(b<=a+1 for a,b in zip(levels,levels[1:])),len(run["sample"]["text"])>=80 or any(buttons)]),
         "AWS-02":applicable([checks["destinations"],checks["navigation"]]),
         "AWS-03":applicable([applicable([bool(x) for x in links]), applicable([bool(x) and x.casefold() not in generic for x in links]),checks.get("uniqueLinks")]),
         "AWS-04":applicable([applicable([bool(x) for x in buttons]),checks.get("hitTest")]),
         "AWS-05":applicable([checks["structuredParse"],checks["structuredIdentity"],checks["structuredVisibleName"]]),
-        "AWS-06":applicable([checks["inputLabels"],checks["explicitState"],checks.get("requiredSemantics"),checks["errorGuidance"]]),
+        "AWS-06":applicable([checks["inputLabels"],checks["explicitState"],checks["errorGuidance"]]),
         "AWS-07":applicable([checks["errorGuidance"],checks["dialogDismiss"],checks.get("uniqueLinks")]),
     }
 

@@ -1,5 +1,6 @@
 const el = id => document.getElementById(id);
 let active;
+let activeMetrics = [];
 async function api(path, options) {
   const response = await fetch(path, options);
   const body = await response.json();
@@ -10,7 +11,7 @@ api("/v1/protocols").then(({urls,public:enabled}) => {
   for (const url of urls) el("fixtures").append(new Option(url,url));
   if (!new URLSearchParams(location.search).has("audit")) el("url").value = enabled ? "https://example.com/" : urls[0];
   if (enabled) document.querySelector("label[for=url]").textContent="Webpage URL";
-});
+}).catch(() => { el("status").textContent="Unable to load audit settings. Check the local server and reload."; });
 const urlInput = el("url");
 urlInput.addEventListener("input", () => {
   urlInput.setCustomValidity("");
@@ -56,7 +57,22 @@ document.querySelector("form").onsubmit = async event => {
   finally { button.disabled=false; }
 };
 el("compare").onclick = async () => {
-  try { el("delta").textContent=JSON.stringify(await api("/v1/compare?baseline="+el("baseline").value+"&candidate="+active),null,2); }
+  try {
+    const deltas = await api("/v1/compare?baseline="+el("baseline").value+"&candidate="+active);
+    const table = document.createElement("table");
+    const head = table.createTHead().insertRow();
+    for (const label of ["Metric","Candidate minus baseline"]) {
+      const th=document.createElement("th"); th.textContent=label; head.append(th);
+    }
+    const body=table.createTBody();
+    for (const metric of activeMetrics) {
+      const row=body.insertRow();
+      row.insertCell().textContent=metric.label || metric.id;
+      const delta=deltas[metric.id];
+      row.insertCell().textContent=Number.isFinite(delta) ? delta.toFixed(2)+" "+metric.unit : "Unavailable";
+    }
+    el("delta").replaceChildren(table);
+  }
   catch(error) { el("delta").textContent=error.message; }
 };
 
@@ -81,6 +97,9 @@ function showAgentReading(report) {
   }
   add("Initial HTML reader", measurement("APS-06", n =>
     (100*n).toFixed(1)+"% token overlap with the rendered main text (or body text when no main element exists)."));
+  const declarations = report.observation?.runs?.map(run => run.checks?.markdownAlternates) || [];
+  if (declarations.length && declarations.every(Number.isInteger))
+    add("Declared Markdown alternatives",declarations.join(" / ")+" link declarations across runs. Destination content was not fetched.");
   const seconds = n => (n/1000).toFixed(2)+" s";
   add("Rendered page reader", "First usable content: "+measurement("APS-01", seconds)+
     ". Stable text and control signatures: "+measurement("APS-02", seconds)+".");
@@ -160,7 +179,7 @@ function scoreRing(score) {
 }
 
 function filterMetrics() {
-  for (const row of document.querySelectorAll("tbody tr"))
+  for (const row of document.querySelectorAll("#measurements-table tbody tr"))
     row.hidden = el("metric-group").value !== "all" && row.dataset.kind !== el("metric-group").value;
 }
 el("metric-group").addEventListener("change",filterMetrics);
@@ -197,6 +216,7 @@ async function showReport(auditId) {
   const path = "/v1/audits/"+auditId;
   const report = await api(path+"/report");
   active = auditId;
+  activeMetrics = report.metrics;
   showAgentReading(report);
   const runs = report.observation?.runs || [];
   showTraces(auditId,report,runs);
@@ -251,7 +271,16 @@ async function showReport(auditId) {
     caption.textContent = scope;
     const coverage = document.createElement("small");
     coverage.textContent = Math.round(score.coverage*100)+"% metric coverage";
-    card.append(scoreRing(displayed),title,caption,coverage);
+    const indicator=scoreRing(displayed);
+    if (score.value === null && displayed !== null) {
+      indicator.classList.add("partial");
+      indicator.setAttribute("aria-label","Captured-page estimate "+displayed+" out of 100");
+      scope="Captured-page estimate";
+      caption.textContent=scope;
+    } else if (Number.isFinite(displayed)) {
+      caption.textContent=displayed>=90 ? "Good" : displayed>=50 ? "Needs improvement" : "Poor";
+    }
+    card.append(indicator,title,caption,coverage);
     if (score.value === null) {
       const note = document.createElement("p");
       const missing = applicable.filter(metric => metric.status === "unknown").map(metric => metric.label || metric.id);
@@ -266,7 +295,7 @@ async function showReport(auditId) {
     }
     el("scores").append(card);
   }
-  const table = document.querySelector("tbody");
+  const table = document.querySelector("#measurements-table tbody");
   table.replaceChildren();
   for (const metric of report.metrics) {
     const row = table.insertRow();

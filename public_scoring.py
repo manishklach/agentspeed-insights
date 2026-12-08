@@ -3,7 +3,7 @@ from statistics import median
 from awps import SPEC
 from rules import RULES
 
-VERSION = "brokered-dom-experimental-0.2"
+VERSION = "brokered-dom-experimental-0.3"
 UNITS = {"APS-01":"ms","APS-02":"ms","APS-03":"ms","APS-04":"tokens/100",
          "APS-05":"KiB","APS-06":"ratio","APS-07":"ms"}
 DENOMINATORS = {"AWS-03":"linkCount","AWS-04":"controlCount","AWS-05":"structuredCount",

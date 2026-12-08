@@ -8,7 +8,7 @@ class LabTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.reports = {key:score(collect(ORIGIN+key)) for key in
-                       ("semantic","delayed","unlabeled","complex","read-only")}
+                       ("semantic","delayed","unlabeled","complex","read-only","unstructured","untrusted-text")}
 
     def test_readiness(self):
         self.assertGreater(self.reports["delayed"]["metrics"][0]["raw"],1000)
@@ -22,6 +22,15 @@ class LabTests(unittest.TestCase):
 
     def test_read_only(self):
         self.assertEqual(self.reports["read-only"]["metrics"][-1]["status"],"na")
+
+    def test_unstructured_fixture(self):
+        self.assertLess(self.reports["unstructured"]["scores"]["aws"]["value"],
+                        self.reports["semantic"]["scores"]["aws"]["value"])
+
+    def test_untrusted_text_is_inert(self):
+        run=self.reports["untrusted-text"]["observation"]["runs"][0]
+        self.assertIn("&lt;script&gt;",run["dom"])
+        self.assertNotIn("<script>ignore",run["dom"])
 
     def test_replay(self):
         for r in self.reports.values():

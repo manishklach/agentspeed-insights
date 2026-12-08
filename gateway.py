@@ -9,7 +9,7 @@ import sys
 from transport import resolve, public_address, fetch_target
 
 def main():
-    address, port = sys.argv[1:]
+    address, port, expected_host = sys.argv[1:]
     ip = ipaddress.ip_address(address)
     if ip.version != 4 or not public_address(address) or port not in ("80","443"):
         raise ValueError("Ineligible destination")
@@ -29,7 +29,7 @@ def main():
                 raise RuntimeError("Egress firewall verification failed")
     print("READY",flush=True)
     def pin(host, requested_port, **kwargs):
-        if requested_port != int(port): raise ValueError("Unexpected port")
+        if host != expected_host or requested_port != int(port): raise ValueError("Unexpected origin")
         return [(socket.AF_INET,socket.SOCK_STREAM,0,"",(address,int(port)))]
     for line in sys.stdin.buffer:
         try:

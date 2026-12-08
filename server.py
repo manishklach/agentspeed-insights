@@ -14,13 +14,14 @@ from fixtures import PAGES
 from scoring import VERSION, score
 
 ROOT = Path(__file__).resolve().parent
-HOST = "127.0.0.1:8765"
+PORT = int(os.environ.get("AGENTSPEED_PORT", "8765"))
+HOST = f"127.0.0.1:{PORT}"
 PUBLIC = os.environ.get("AGENTSPEED_PUBLIC") == "1"
 slot = threading.BoundedSemaphore(1)
 
 @contextmanager
 def database():
-    db = sqlite3.connect(ROOT / "audits.sqlite")
+    db = sqlite3.connect(ROOT / "audits.sqlite", timeout=15)
     try:
         with db:
             yield db
@@ -86,13 +87,22 @@ class Handler(BaseHTTPRequestHandler):
         if not slot.acquire(False):
             return self.send(429,{"error":"An audit is already running"})
         uid = uuid.uuid4().hex
-        with database() as db:
-            db.execute("INSERT INTO audit VALUES(?,?,?,NULL)",(uid,urlsplit(url)._replace(query="",fragment="").geturl(),"running"))
-        threading.Thread(target=run_job,args=(uid,url),daemon=True).start()
+        try:
+            with database() as db:
+                db.execute("INSERT INTO audit VALUES(?,?,?,NULL)",(uid,urlsplit(url)._replace(query="",fragment="").geturl(),"running"))
+            threading.Thread(target=run_job,args=(uid,url),daemon=True).start()
+        except (sqlite3.Error, RuntimeError):
+            slot.release()
+            try:
+                with database() as db:
+                    db.execute("UPDATE audit SET state='failed' WHERE id=?",(uid,))
+            except sqlite3.Error:
+                pass
+            return self.send(503,{"error":"Unable to start audit"})
         self.send(202,{"auditId":uid,"status":"running"})
 
     def do_GET(self):
-        if self.headers.get("Host")!=HOST:
+        if self.headers.get("Host")!=HOST or self.headers.get("Origin") not in (None,"http://"+HOST):
             return self.send(403,{})
         path = urlsplit(self.path).path
         for route,file,mime in [("/","index.html","text/html"),("/app.js","app.js","text/javascript"),("/style.css","style.css","text/css")]:
@@ -124,9 +134,12 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__=="__main__":
     with database() as db:
+        db.execute("PRAGMA journal_mode=WAL")
         db.execute("CREATE TABLE IF NOT EXISTS audit(id TEXT PRIMARY KEY,url TEXT NOT NULL,state TEXT NOT NULL,report TEXT)")
         db.execute("UPDATE audit SET state='failed' WHERE state='running'")
-    print("AgentSpeed at http://"+HOST,flush=True)
-    ThreadingHTTPServer(("127.0.0.1",8765),Handler).serve_forever()
+    with ThreadingHTTPServer(("127.0.0.1",PORT),Handler) as server:
+        HOST=f"127.0.0.1:{server.server_port}"
+        print("AgentSpeed at http://"+HOST,flush=True)
+        server.serve_forever()
 
 

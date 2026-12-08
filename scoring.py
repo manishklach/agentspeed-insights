@@ -1,7 +1,7 @@
 from statistics import median
 from awps import diagnostics
 
-VERSION = "fixture-dom-0.1"
+VERSION = "fixture-dom-0.2"
 REGISTRY = {
     "usable": ("aps", 15, 500, 5000, "ms", "Render the main text earlier."),
     "stable": ("aps", 20, 1000, 8000, "ms", "Reduce delayed replacement of main content."),

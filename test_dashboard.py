@@ -22,15 +22,11 @@ class DashboardTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             for name in ("server.py","agent_trace.py","fixtures.py","public_worker.py","transport.py","wire.py","broker.py","supervisor.py","isolated.py","chromium-seccomp.json","collector.py","awps.py","structural.py","scoring.py","index.html","style.css","app.js"):
                 copy(Path(__file__).parent/name,folder)
-            server = subprocess.Popen([sys.executable,"server.py"],cwd=folder,env={**os.environ,"AGENTSPEED_PUBLIC":str(int(public))})
+            server = subprocess.Popen([sys.executable,"server.py"],cwd=folder,stdout=subprocess.PIPE,text=True,
+                env={**os.environ,"AGENTSPEED_PORT":"0","AGENTSPEED_PUBLIC":str(int(public))})
             try:
-                for _ in range(50):
-                    self.assertIsNone(server.poll(),"Test requires port 8765")
-                    try:
-                        with urlopen(origin,timeout=.5):
-                            break
-                    except OSError:
-                        time.sleep(.1)
+                origin=server.stdout.readline().strip().removeprefix("AgentSpeed at ")
+                self.assertTrue(origin.startswith("http://127.0.0.1:"))
                 with sync_playwright() as driver:
                     with driver.chromium.launch(chromium_sandbox=True) as browser:
                         page=browser.new_page()
@@ -40,6 +36,12 @@ class DashboardTest(unittest.TestCase):
                         link=page.locator("#download").get_attribute("href")
                         report=page.request.get(origin+link)
                         self.assertEqual(report.status,200)
+                        uid=link.split("/")[3]
+                        compared=page.request.get(origin+f"/v1/compare?baseline={uid}&candidate={uid}")
+                        self.assertEqual(compared.status,200)
+                        self.assertTrue(all(v in (0,None) for v in compared.json().values()))
+                        forbidden=page.request.get(origin+link,headers={"Origin":"https://example.org"})
+                        self.assertEqual(forbidden.status,403)
                         self.assertEqual(len(report.json()["observation"]["runs"]),3)
                         if public:
                             data=report.json()
@@ -53,6 +55,7 @@ class DashboardTest(unittest.TestCase):
             finally:
                 server.terminate()
                 server.wait(timeout=10)
+                server.stdout.close()
 
 
 

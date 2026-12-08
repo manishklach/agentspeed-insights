@@ -11,7 +11,7 @@ from time import monotonic
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 from awps import dimensions, SPEC
-from collector import SAMPLE
+from collector import SAMPLE, ACTIONABLE, stable_sample
 from structural import CHECKS
 from statistics import median
 from public_scoring import report
@@ -44,7 +44,6 @@ def live(url):
                     final_url=document[0]
                     trace.event("document-received", redirected=final_url!=url, bodyBytes=len(document[-1]))
                     target_origin=origin(final_url)
-                    url=final_url
                     def route_request(route):
                         nonlocal document
                         req=route.request
@@ -83,17 +82,14 @@ def live(url):
                         if page.locator("*").count()>100000: raise ValueError("DOM budget")
                         sample=page.evaluate(SAMPLE)
                         now=(monotonic()-start)*1000
-                        if action is None and page.evaluate("""() => Array.from(document.querySelectorAll("a[href],button,input,select,textarea,summary,[role=button]")).some(e=>{
-                            if(e.closest("[inert],[aria-hidden=true]") || e.matches(":disabled,[aria-disabled=true]")) return false;
-                            const r=e.getBoundingClientRect(), hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
-                            return r.width>0 && r.height>0 && e.contains(hit) && Boolean((e.innerText || e.getAttribute("aria-label") || e.labels?.[0]?.innerText || "").trim());
-                        })"""):
+                        if action is None and page.evaluate(ACTIONABLE):
                             action=now
                         usable=len(sample["text"])>=80 or action is not None
-                        trace.sample(sample,action is not None,usable,bool(usable and previous and sample==previous[0]))
+                        stable=bool(usable and previous and stable_sample(previous[0],sample))
+                        trace.sample(sample,action is not None,usable,stable)
                         if usable:
                             if first is None: first=now
-                            if previous and sample==previous[0]:
+                            if stable:
                                 ready,total_at_ready,wire_at_ready=previous[1:]
                                 break
                             previous=(sample,now,initial["bytes"],initial["wire"])

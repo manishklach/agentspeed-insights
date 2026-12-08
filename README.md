@@ -44,7 +44,7 @@ Enter an eligible HTTP(S) URL, such as `https://example.com/`. The local API acc
 - **Headline scores** require sufficient coverage, critical observations and an eligible capture. On pages that depend on third-party resources, the dashboard can show a separately labeled captured-page estimate. The export retains the withheld headline as `null`.
 - **Comparison** reports candidate minus baseline in the original measurement units. The API checks the protocol and Chromium version. For timing comparisons, also keep the host and network conditions consistent.
 
-The public protocol is `brokered-dom-experimental-0.2`. The fixture protocol is `fixture-dom-0.1`. The public worker uses same-origin GET requests and performs no scripted interaction with production controls. Cross-origin dependencies, access restrictions and unsupported response encodings can limit an audit. The single-user server binds to loopback. Multi-tenant hosting and corpus calibration remain open engineering work.
+The public protocol is `brokered-dom-experimental-0.3`. The public registry has 14 identifiers. The five-metric fixture protocol is `fixture-dom-0.2`. The public worker uses same-origin GET requests and performs no scripted interaction with production controls. Cross-origin dependencies, access restrictions and unsupported response encodings can limit an audit. The single-user server binds to loopback. Multi-tenant hosting and corpus calibration remain open engineering work.
 
 ## Local API
 
@@ -62,7 +62,7 @@ Submissions require the dashboard's loopback Host and Origin. The API returns 40
 
 ## Verification
 
-Run the suite with port 8765 available for the dashboard tests.
+Dashboard tests start an isolated server on an available loopback port.
 
 ```powershell
 python -m unittest -v
@@ -88,3 +88,5 @@ Public runs collect first contentful paint and DOM content loaded from the brows
 
 Expand agent diagnostics to inspect per-run pass rates for link disambiguation, control hit targets, programmatic input labels, state semantics and visible-name agreement. Priority improvements include the raw run values and the provisional good endpoint.
 See [reader execution traces](docs/TRACES.md) for per-run event timelines, JSONL benchmark exports and offline score replay.
+
+See [AgentSite and representation discovery](docs/AGENTSITE.md) for the rationale behind the unscored Markdown-alternate diagnostic.

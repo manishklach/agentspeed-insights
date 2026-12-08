@@ -31,12 +31,13 @@ CHECKS = r"""() => {
     return targets;
   });
   return {
+    markdownAlternates:all('link[rel~="alternate" i][type="text/markdown" i][href]').filter(e=>e.getAttribute("href").trim()).length,
     controlCount:buttons.length,
     structuredCount:blocks.length,
     stateCount:inputs.length+disclosures.length+errors.length,
     recoveryCount:errors.length+modals.length+links.length,
     linkCount:links.length,
-    requiredSemantics:ratio(inputs.filter(e=>e.required || e.hasAttribute("aria-required")).map(e=>e.required || e.getAttribute("aria-required")==="true")),
+    requiredSemantics:ratio(inputs.filter(e=>e.required || e.getAttribute("aria-required")==="true").map(e=>e.required || e.getAttribute("aria-required")==="true")),
     hitTest:ratio(hit.filter(v=>v!==null)),
     uniqueLinks:ratio(linkGroups.map(targets=>targets.size===1)),
     destinations:ratio(resolved.map(u=>u && ["https:","http:"].includes(u.protocol))),

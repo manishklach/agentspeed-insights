@@ -24,7 +24,7 @@
     <div class="columns"><section class="panel"><h2 id="opportunities">Priority improvements</h2><ol id="priorities"></ol></section>
     <section class="panel"><h2 id="agent-checks">Agent diagnostics</h2><div id="check-list"></div></section></div>
     <section class="panel"><h2>Content delivery</h2><dl id="agent-reading"></dl></section>
-    <section class="panel"><h2 id="measurements">Measurement details</h2><p id="limitations"></p><label for="metric-group">Show metrics</label><select id="metric-group"><option value="all">All metrics</option><option value="aps">Agent PageSpeed</option><option value="aws">Agent Webpage</option></select><div class="table-wrap"><table><thead><tr><th>Metric</th><th>Median</th><th>Score</th><th>Recommendation</th></tr></thead><tbody></tbody></table></div><details><summary>Browser observations and per-run measurements</summary><pre id="raw"></pre></details></section>
+    <section class="panel"><h2 id="measurements">Measurement details</h2><p id="limitations"></p><label for="metric-group">Show metrics</label><select id="metric-group"><option value="all">All metrics</option><option value="aps">Agent PageSpeed</option><option value="aws">Agent Webpage</option></select><div class="table-wrap"><table id="measurements-table"><thead><tr><th>Metric</th><th>Median</th><th>Score</th><th>Recommendation</th></tr></thead><tbody></tbody></table></div><details><summary>Browser observations and per-run measurements</summary><pre id="raw"></pre></details></section>
     <section class="panel" id="trace-panel" hidden>
       <h2>Reader execution trace</h2>
       <p>The deterministic reader selects a level-one heading from the accessibility tree and checks its answer against the visible HTML heading.</p>
@@ -32,7 +32,7 @@
       <button type="button" id="trace-export">Download traces (JSONL)</button>
       <details><summary>Inspect event timeline</summary><pre id="trace-timeline"></pre></details>
     </section>
-    <section class="panel"><h2>Compare with baseline</h2><select id="baseline" aria-label="Baseline audit"></select><button id="compare">Compare</button><pre id="delta"></pre></section>
+    <section class="panel"><h2>Compare with baseline</h2><select id="baseline" aria-label="Baseline audit"></select><button id="compare">Compare</button><div id="delta" class="table-wrap"></div></section>
   </section>
 </main>
 <script src="/app.js"></script>

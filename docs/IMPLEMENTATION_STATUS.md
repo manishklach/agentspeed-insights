@@ -1,4 +1,13 @@
 # Implementation status
-The local fixture path supports URL selection, isolated browser contexts, three observations, pure scoring, SQLite history, progress, JSON export and comparison. P0–P3 are partial against SPEC.md. P4 public isolation, P5 calibration and P6 live agent benchmarking remain open. Next qualify the worker sandbox and egress boundary, implement the full registry and protocol and verify the failure lifecycle before accepting public inputs.
-Verified locally: seven browser/scoring regression tests passed in 16.129 seconds. The dashboard-to-export browser test passed in 5.059 seconds and observed a 403 for an unregistered destination. The semantic fixture measured APS 100 and AWS 100 under fixture-dom-0.1. These are synthetic fixture results.
-Local public URL milestone: 21 tests passed, including the dashboard-to-export public scan of example.com. The three-run result was APS 87 and AWS 87, each with full applicable-weight coverage under brokered-dom-experimental-0.2. The separate runtime isolation probe passed. See LOCAL_PUBLIC.md for the current setup. Earlier fixture-only limitations describe prior checkpoints.
+
+The local dashboard supports offline fixtures and opt-in public URL collection, metric breakdowns, comparisons between compatible audits, JSON exports and reader-trace JSONL. Local qualification includes real public URL smoke tests and worker isolation checks. Hosted deployment remains a separate milestone.
+
+| Phase | Available | Outstanding |
+| --- | --- | --- |
+| Foundation | Python 3.11, SQLite, vanilla JS, versioned protocols, fixture CI | Dependency security scanning and release packaging |
+| Instrumentation | HTML/DOM/AX observations, readiness samples, public gateway transfers, desktop lab timing and trace events | Network shaping, screenshot-based profile, stronger coverage of custom controls |
+| Scoring | Five fixture headline metrics and fourteen public metric identifiers with explicit applicability | Full atomic-check coverage, task-predictive calibration, held-out validation |
+| Local product | Dashboard, single concurrent job, saved reports, comparisons, trace export | Cancellation, idempotent submissions and richer interrupted-job diagnostics |
+| Hardening | Per-job renderer isolation, gateway IP/host pinning, bounded resources, loopback API | Multi-user authentication, retention policy and service operations |
+
+Run the suite with `python -m unittest -v`. Set `AGENTSPEED_TEST_PUBLIC=1` after building both Docker images to include the live dashboard smoke test. Dashboard tests bind a temporary loopback port. Verify the current machine separately with `python verify_isolation.py` and `python verify_worker.py`. Historical run counts in commit history describe those individual executions.
