@@ -189,6 +189,37 @@ function filterMetrics() {
 }
 el("metric-group").addEventListener("change",filterMetrics);
 
+function showVerdict(runs) {
+  const panel = el("verdict-panel");
+  panel.hidden = !runs.length;
+  if (panel.hidden) return;
+  const products = runs.map(r => r.productEvidence).filter(e => e?.facts?.length);
+  let rating, reason;
+  if (products.length) {
+    const finished = products.filter(e => e.complete).length;
+    const missing = [...new Set(products.flatMap(e => e.facts.filter(f => !f.passed).map(f => f.label.toLowerCase())))];
+    const observed = products.map(e => e.firstEvidenceMs).filter(Number.isFinite).sort((a,b) => a-b);
+    rating = finished === runs.length ? "Pass for the product lookup." :
+      finished ? "Unreliable for the product lookup." : "Failed the product lookup.";
+    reason = "The reader verified every required fact in " + finished + " of " + runs.length + " runs.";
+    if (missing.length) reason += " I would withhold answers about " + missing.join(", ") + " wherever verification failed.";
+    if (observed.length === runs.length) {
+      const mid = Math.floor(observed.length/2);
+      const median = (observed[mid] + observed[Math.floor((observed.length-1)/2)])/2;
+      reason += " Median wait for the first verified fact was " + (median/1000).toFixed(2) + " s.";
+    }
+  } else {
+    const traces = runs.map(r => r.trace).filter(Boolean);
+    const verified = traces.filter(t => t.outcome === "passed").length;
+    rating = "Insufficient evidence to rate product understanding.";
+    reason = traces.length ? "The reader verified the main heading in " + verified + " of " + traces.length +
+      " runs. That check alone cannot establish whether I could quote the right price or stock level." :
+      "This capture contains no verified product facts.";
+  }
+  el("verdict-rating").textContent = rating;
+  el("verdict-reason").textContent = reason;
+}
+
 function showEvidence(runs) {
   const observations = runs.map(run => run.productEvidence).filter(Boolean);
   el("evidence-panel").hidden = !observations.length;
@@ -273,6 +304,7 @@ async function showReport(auditId) {
   activeMetrics = report.metrics;
   showAgentReading(report);
   const runs = report.observation?.runs || [];
+  showVerdict(runs);
   showEvidence(runs);
   showTraces(auditId,report,runs);
   const pack = runs.find(run => run.taskAudit)?.taskAudit;

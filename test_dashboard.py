@@ -65,6 +65,8 @@ class DashboardTest(unittest.TestCase):
                         if product:
                             delta=page.request.get(origin+f"/v1/compare?baseline={uid}&candidate={uid}&provenance=1")
                             self.assertEqual(delta.json()["declaredAIShare"],0)
+                            self.assertEqual(page.locator("#verdict-rating").inner_text(),"Failed the product lookup.")
+                            self.assertIn("stock and quantity",page.locator("#verdict-reason").inner_text())
                             self.assertIn("80/100",page.locator("#evidence-scores").inner_text())
                             page.get_by_text("Price and currency \u00b7 Verified",exact=True).click()
                             self.assertIn(".price_color",page.locator("#evidence-facts").inner_text())
