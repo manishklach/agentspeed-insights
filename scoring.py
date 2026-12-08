@@ -1,4 +1,5 @@
 from statistics import median
+from awps import diagnostics
 
 VERSION = "fixture-dom-0.1"
 REGISTRY = {
@@ -39,4 +40,6 @@ def score(observation: dict) -> dict:
         coverage = weight / sum(m["weight"] for m in applicable)
         scores[kind] = dict(value=round(sum(m["normalized"]*m["weight"] for m in known)/weight)
             if coverage>=0.8 else None,coverage=coverage)
-    return dict(protocol=VERSION,profile="dom",scores=scores,metrics=metrics,observation=observation)
+    return dict(awpsDiagnostics=diagnostics(observation) if observation["runs"] and all("checks" in r for r in observation["runs"]) else None,structuralDiagnostics=[r.get("checks", {}) for r in observation["runs"]],protocol=VERSION,profile="dom",scores=scores,metrics=metrics,observation=observation)
+
+

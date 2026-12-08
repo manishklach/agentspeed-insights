@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!collector.py
+!fixtures.py
+!scoring.py
+!awps.py
+!structural.py
+!worker.py
+!live.py

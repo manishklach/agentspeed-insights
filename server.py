@@ -1,4 +1,5 @@
 """Single-user local fixture dashboard and durable job store."""
+import os
 import json
 import sqlite3
 import threading
@@ -26,7 +27,11 @@ def database():
 
 def run_job(uid, url):
     try:
-        report = score(collect(url))
+        if os.environ.get("AGENTSPEED_WORKER") == "container":
+            from isolated import run
+            report = run(url)
+        else:
+            report = score(collect(url))
         state = "completed"
     except Exception:
         report = {"error":"Browser collection failed"}
@@ -109,3 +114,4 @@ if __name__=="__main__":
         db.execute("UPDATE audit SET state='failed' WHERE state='running'")
     print("AgentSpeed at http://"+HOST,flush=True)
     ThreadingHTTPServer(("127.0.0.1",8765),Handler).serve_forever()
+

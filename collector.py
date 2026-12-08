@@ -1,6 +1,8 @@
+import re
 from time import monotonic
 from playwright.sync_api import sync_playwright
 from fixtures import PAGES
+from structural import CHECKS
 
 SAMPLE = """() => ({
     text: (document.querySelector('main') || document.body).innerText.trim(),
@@ -23,10 +25,13 @@ def collect(url: str) -> dict:
                     start = monotonic()
                     page.set_content(html, timeout=5000)
                     previous = None
-                    first = ready = None
+                    first = ready = actionable = None
                     while monotonic() - start < 5:
                         sample = page.evaluate(SAMPLE)
                         stamp = (monotonic() - start) * 1000
+                        if actionable is None and page.get_by_role("button", name=re.compile(r".+")).count():
+                            if page.evaluate(CHECKS)["hitTest"] == 1:
+                                actionable = stamp
                         if len(sample["text"]) >= 80:
                             if first is None:
                                 first = stamp
@@ -36,9 +41,12 @@ def collect(url: str) -> dict:
                         previous = (sample, stamp)
                         page.wait_for_timeout(250)
                     ax = context.new_cdp_session(page).send("Accessibility.getFullAXTree")["nodes"]
-                    runs.append(dict(first=first, ready=ready, sample=sample,
-                        dom=page.content(), title=page.title(), main=page.locator("main").count(),
+                    runs.append(dict(first=first, ready=ready, actionable=actionable, sample=sample,
+                        checks=page.evaluate(CHECKS), dom=page.content(), title=page.title(), main=page.locator("main").count(),
                         nodes=page.locator("*").count(), ax=ax))
                 finally:
                     context.close()
             return dict(url=url, rawHtml=html, chromium=browser.version, runs=runs)
+
+
+

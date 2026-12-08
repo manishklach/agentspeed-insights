@@ -12,7 +12,7 @@ class DashboardTest(unittest.TestCase):
     def test_fixture_to_export(self):
         origin = "http://127.0.0.1:8765"
         with tempfile.TemporaryDirectory() as folder:
-            for name in ("server.py","fixtures.py","collector.py","scoring.py","index.html","style.css","app.js"):
+            for name in ("server.py","fixtures.py","isolated.py","chromium-seccomp.json","collector.py","awps.py","structural.py","scoring.py","index.html","style.css","app.js"):
                 copy(Path(__file__).parent/name,folder)
             server = subprocess.Popen([sys.executable,"server.py"],cwd=folder)
             try:
@@ -39,3 +39,7 @@ class DashboardTest(unittest.TestCase):
             finally:
                 server.terminate()
                 server.wait(timeout=10)
+
+
+
+
