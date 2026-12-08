@@ -54,6 +54,6 @@ class Broker:
                 if not location: raise Blocked("Incomplete redirect")
                 url=urljoin(url,location)
                 continue
-            if status!=200: raise Blocked("Resource unavailable")
+            if status!=200: raise Blocked(f"The site returned HTTP {status}")
             return url,media.split(";")[0].lower(),body
         raise Blocked("Redirect budget exhausted")

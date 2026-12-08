@@ -32,6 +32,7 @@ document.querySelector("form").onsubmit = async event => {
   const button = event.target.querySelector("button");
   button.disabled = true;
   el("result").hidden = true;
+  el("access").hidden = true;
   el("status").textContent = "Collecting three cold browser runs…";
   try {
     const {auditId} = await api("/v1/audits",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:el("url").value})});
@@ -40,7 +41,12 @@ document.querySelector("form").onsubmit = async event => {
     do {
       await new Promise(resolve => setTimeout(resolve,500));
       const job = await api(path);
-      if (job.status === "blocked") throw new Error("Page collection stopped. " + job.error + ".");
+      if (job.status === "blocked") {
+        el("access-summary").textContent = job.error + ". Page content and readiness could not be assessed in this audit.";
+        el("access").hidden = false;
+        el("status").textContent = "Collection stopped.";
+        return;
+      }
       state = job.status;
     } while (state === "running");
     if (state !== "completed") throw new Error("Browser collection failed.");
@@ -87,6 +93,29 @@ async function showReport(auditId) {
   const report = await api(path+"/report");
   active = auditId;
   showAgentReading(report);
+  const runs = report.observation?.runs || [];
+  const restricted = runs.filter(run => run.denied > 0).length;
+  el("access-summary").textContent = report.protocol.startsWith("fixture")
+    ? "Controlled fixture loaded locally."
+    : "Page reached in " + runs.length + " browser runs." + (restricted
+      ? " Resource collection was incomplete in " + restricted + " of those runs under the audit network policy."
+      : " The collector recorded no denied resource requests.");
+  el("access").hidden = false;
+  const findings = report.metrics.filter(m => Number.isFinite(m.normalized) && m.remediation && m.normalized < 100)
+    .sort((a,b) => a.normalized - b.normalized).slice(0,3);
+  el("priorities").replaceChildren();
+  for (const metric of findings) {
+    const item = document.createElement("li");
+    const name = document.createElement("b");
+    name.textContent = (metric.label || metric.id) + " (" + metric.normalized.toFixed(0) + "/100)";
+    item.append(name, document.createElement("br"), metric.remediation);
+    el("priorities").append(item);
+  }
+  if (!findings.length) {
+    const item = document.createElement("li");
+    item.textContent = "No improvement flagged by the measured checks.";
+    el("priorities").append(item);
+  }
   el("version").textContent = report.protocol+" · DOM profile · provisional scores";
   el("scores").replaceChildren();
   for (const [key,label] of [["aps","Agent PageSpeed"],["aws","Agent Webpage"]]) {
