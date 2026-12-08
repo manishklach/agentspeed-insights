@@ -11,8 +11,24 @@ api("/v1/protocols").then(({urls,public:enabled}) => {
   if (!new URLSearchParams(location.search).has("audit")) el("url").value = enabled ? "https://example.com/" : urls[0];
   if (enabled) document.querySelector("label[for=url]").textContent="Webpage URL";
 });
+const urlInput = el("url");
+urlInput.addEventListener("input", () => {
+  urlInput.setCustomValidity("");
+  el("status").textContent = "";
+});
 document.querySelector("form").onsubmit = async event => {
   event.preventDefault();
+  const typed = urlInput.value.trim();
+  try {
+    const absolute = /^https?:\/\//i.test(typed);
+    if (!absolute && !/^(?:[a-z0-9-]+\.)+[a-z0-9-]+(?::\d+)?(?:[/?#]|$)/i.test(typed)) throw new Error();
+    if (/[\s\\]/.test(typed)) throw new Error();
+    urlInput.value = new URL(absolute ? typed : "https://" + typed).href;
+  } catch {
+    urlInput.setCustomValidity("Enter a domain like www.cnbc.com or a full HTTP or HTTPS URL.");
+    urlInput.reportValidity();
+    return;
+  }
   const button = event.target.querySelector("button");
   button.disabled = true;
   el("result").hidden = true;
