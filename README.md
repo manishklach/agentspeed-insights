@@ -1,26 +1,83 @@
 # AgentSpeed Insights
 
-For a local end-to-end scan of a public URL, follow [the public worker setup and verification instructions](docs/LOCAL_PUBLIC.md). The fixture-only workflow below also runs on machines without Docker.
+AgentSpeed Insights measures how much work a browser-based agent must do to obtain usable content and how clearly the resulting page exposes its structure and controls. Enter a URL in the local dashboard to run three Chromium observations, inspect the evidence behind each metric, compare two audits, and download the results as JSON.
 
-Run a local, controlled comparison of webpage variants. This development edition implements the fixture-dom-0.1 protocol. APS and AWS measure a subset of the proposed AWPS registry. No subscription or API key is required.
+| Question | Score | Example evidence |
+| --- | --- | --- |
+| How quickly and efficiently can the agent obtain a usable representation? | Agent PageSpeed (APS) | Time to stable content, transferred bytes, observation tokens per 100 useful tokens |
+| How clearly does the page describe what an agent can read and operate? | Agent Webpage (AWS) | Heading order, accessible names, hit targets, structured data and state semantics |
 
-From this directory with Python 3.11:
+Both scores use provisional, deterministic weights. The application runs locally without an LLM account. The proposed Agent Web Performance Standard (AWPS) is a research specification. See the [innovation notes](docs/INNOVATION.md) for the hypotheses and their validation limits.
+
+## First audit in fixture mode
+
+Use Python 3.11. The commands below use PowerShell from the project root.
 
 ```powershell
+git clone https://github.com/manishklach/agentspeed-insights.git
+cd agentspeed-insights
 python -m pip install -r requirements.txt
 python -m playwright install chromium
 python server.py
 ```
 
-Open http://127.0.0.1:8765. Analyze the semantic fixture, then the unlabeled fixture. Select the first as the baseline and compare their accessible-name measurements. The JSON export includes all three runs, the HTML, DOM, accessibility nodes and metric inputs. Stop with Ctrl+C. The SQLite file sits alongside the server. Use one server process per database.
+Open [the local dashboard](http://127.0.0.1:8765). Select the semantic fixture and click **Analyze page**. Then analyze the unlabeled fixture and select the semantic audit as its baseline. Inspect the change in button-name coverage and the raw accessibility tree. The fixture protocol stores HTML, rendered observations and measurement inputs for replay. Stop the server with Ctrl+C.
 
-Run the browser regression suite with `python -m unittest -v`.
+## Audit a public webpage
+
+Use Docker with a Linux engine. Run these commands in the same project directory after installing the Python and Chromium dependencies above. Stop any existing AgentSpeed server before starting the public-enabled server.
+
+```powershell
+docker build -f Dockerfile.worker -t agentspeed-worker:dev .
+docker build -f Dockerfile.gateway -t agentspeed-gateway:dev .
+python verify_isolation.py
+$env:AGENTSPEED_PUBLIC="1"
+python server.py
+```
+
+Enter an eligible HTTP(S) URL, such as `https://example.com/`. The local API accepts one active job. A temporary gateway pins a public IPv4 destination and port. A separate Chromium container has direct network access disabled and receives eligible responses through the broker. Each audit creates three fresh browser contexts. The dashboard stores the report in a local SQLite database and exposes a local permalink after completion. Public-page reports retain numeric diagnostics. [Setup and supported scope](docs/LOCAL_PUBLIC.md)
+
+## Reading a report
+
+- **Metric values** show per-run measurements, their median where available, units, normalization endpoints, weights and suggested remediation.
+- **Coverage** measures the fraction of applicable metric weight that received a score. An absent control can make a check inapplicable. A collection failure can leave an applicable value unknown.
+- **Headline scores** require sufficient coverage, critical observations and an eligible capture. On pages that depend on third-party resources, the dashboard can show a separately labeled captured-page estimate. The export retains the withheld headline as `null`.
+- **Comparison** reports candidate minus baseline in the original measurement units. The API checks the protocol and Chromium version. For timing comparisons, also keep the host and network conditions consistent.
+
+The public protocol is `brokered-dom-experimental-0.2`. The fixture protocol is `fixture-dom-0.1`. The public worker uses same-origin GET requests and performs no scripted interaction with production controls. Cross-origin dependencies, access restrictions and unsupported response encodings can limit an audit. The single-user server binds to loopback. Multi-tenant hosting and corpus calibration remain open engineering work.
 
 ## Local API
 
-GET /v1/protocols lists eligible URLs. POST /v1/audits accepts a JSON object with one url field and returns 202 with auditId. Send the local dashboard Origin header. Poll GET /v1/audits/{id} for running, completed or failed. Append /report or /export to retrieve JSON. GET /v1/audits lists recent jobs. GET /v1/compare?baseline={id}&candidate={id} returns candidate minus baseline in raw metric units. A concurrent submission returns 429. Unregistered URLs return 403.
+| Method | Route | Result |
+| --- | --- | --- |
+| GET | `/v1/protocols` | Fixture URLs and public-mode availability |
+| POST | `/v1/audits` | Submit a JSON body with a `url` field. Returns 202 and an audit ID |
+| GET | `/v1/audits/{id}` | Poll the job state |
+| GET | `/v1/audits/{id}/report` | Read a completed JSON report |
+| GET | `/v1/audits/{id}/export` | Download the report as an attachment |
+| GET | `/v1/audits` | List recent audits |
+| GET | `/v1/compare?baseline={id}&candidate={id}` | Compare compatible completed audits |
 
-## Code
+Submissions require the dashboard's loopback Host and Origin. The API returns 403 for ineligible destinations, 429 when another audit is running and 409 for incompatible comparisons. Keep one server process per database.
 
-fixtures.py owns immutable pages. collector.py owns Chromium. scoring.py transforms saved observations. server.py manages the local API and SQLite. index.html, app.js and style.css implement the dashboard. The docs directory records design decisions, scoring, status and outstanding gates.
+## Verification
 
+Run the suite with port 8765 available for the dashboard tests.
+
+```powershell
+python -m unittest -v
+```
+
+To include the optional live dashboard-to-export test, build both images first, run `python verify_isolation.py`, set `$env:AGENTSPEED_TEST_PUBLIC="1"`, and rerun the suite. The live test contacts example.com. Fixture tests cover delayed content, unlabeled controls, complexity, replay and sampling before the document body exists.
+
+## Source map
+
+| Area | Entry points |
+| --- | --- |
+| Dashboard, local API and history | `index.html`, `app.js`, `style.css`, `server.py` |
+| Controlled fixtures and replay | `fixtures.py`, `collector.py`, `scoring.py` |
+| Public collection and isolation | `public_worker.py`, `supervisor.py`, `live.py`, `worker.py` |
+| Egress and transfer accounting | `broker.py`, `gateway.py`, `transport.py`, `wire.py` |
+| Metric definitions and report generation | `structural.py`, `awps.py`, `public_scoring.py`, `rules.py` |
+
+See the [engineering specification](docs/SPEC.md), [implementation status](docs/IMPLEMENTATION_STATUS.md), [threat model](docs/THREAT_MODEL.md) and [worker qualification notes](docs/WORKER.md).
