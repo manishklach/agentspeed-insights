@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 from threading import Timer
 import uuid
-from broker import Broker
+from broker import Broker, Blocked
 
 def launch_command(name):
     return ["docker","run","--rm","--init","-i","--name",name,"--network","none",
@@ -38,7 +38,9 @@ def execute(url, broker=None):
             try:
                 final,media,body=broker.resource(message["request"])
                 response=dict(url=final,media=media,wireBytes=getattr(broker.read,"wire_bytes",None),headers=getattr(broker.read,"headers",{}),body=base64.b64encode(body).decode("ascii"))
-            except (ValueError,OSError):
+            except (ValueError,OSError) as exc:
+                if message.get("resourceType")=="document":
+                    raise Blocked(str(exc)) from exc
                 response=dict(blocked=True)
             send(response)
         raise ValueError("Worker request budget")

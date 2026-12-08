@@ -36,6 +36,11 @@ def main():
             req=json.loads(line)
             status,media,location,body,headers,wire_bytes=fetch_target(resolve(req["url"],pin),req["limit"])
             result=dict(wireBytes=wire_bytes,status=status,media=media,location=location,headers=headers,body=base64.b64encode(body).decode())
+        except TimeoutError:
+            result={"error":"The site timed out while sending its response"}
+        except ValueError as exc:
+            allowed={"Unsupported encoding","Transfer budget exhausted","Transfer limit exceeded","Downloads are disabled"}
+            result={"error":str(exc) if str(exc) in allowed else "Ineligible resource"}
         except Exception:
             result={"error":"Unavailable resource"}
         print(json.dumps(result),flush=True)

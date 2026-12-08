@@ -8,7 +8,14 @@ def fixture_reader(url,limit):
 
 if __name__=="__main__":
     url="https://example.com/"
-    result=execute(url,Broker(url,fixture_reader))
+    def redirected_reader(resource,limit):
+        if resource==url:
+            return 302,"","/world/",b""
+        status,media,location,body=fixture_reader(resource,limit)
+        if media=="text/html":
+            body+=b"<!--"+b"x"*(3*1024*1024)+b"-->"
+        return status,media,location,body
+    result=execute(url,Broker(url,redirected_reader))
     print(result["protocol"],result["scores"])
     assert len(result["observation"]["runs"])==3
     assert all(r["denied"]==0 for r in result["observation"]["runs"])

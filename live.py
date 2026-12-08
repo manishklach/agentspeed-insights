@@ -17,7 +17,7 @@ from public_scoring import report
 
 def exchange(url,kind):
     print(json.dumps({"request":url,"resourceType":kind}),flush=True)
-    reply=json.loads(sys.stdin.buffer.readline(3_000_000))
+    reply=json.loads(sys.stdin.buffer.readline(9_000_000))
     if "body" not in reply: raise ValueError("Resource blocked")
     return reply["url"],reply["media"],reply.get("headers",{}),reply.get("wireBytes"),base64.b64decode(reply["body"],validate=True)
 
@@ -36,7 +36,11 @@ def live(url):
                     cdp=context.new_cdp_session(page)
                     cdp.send("Emulation.setCPUThrottlingRate",{"rate":4})
                     initial={"html":None,"bytes":0,"wire":0,"denied":0}
+                    start=monotonic()
+                    document=exchange(url,"document")
+                    final_url=document[0]
                     def route_request(route):
+                        nonlocal document
                         req=route.request
                         try:
                             if origin(req.url)!=target_origin:
@@ -45,7 +49,11 @@ def live(url):
                                 raise ValueError
                             if req.is_navigation_request() and (req.frame!=page.main_frame or initial["html"] is not None):
                                 raise ValueError
-                            final,media,headers,wire_bytes,body=exchange(req.url,req.resource_type)
+                            if req.is_navigation_request() and document is not None:
+                                final,media,headers,wire_bytes,body=document
+                                document=None
+                            else:
+                                final,media,headers,wire_bytes,body=exchange(req.url,req.resource_type)
                             if final!=req.url: raise ValueError
                             if req.is_navigation_request():
                                 if media!="text/html": raise ValueError
@@ -58,8 +66,7 @@ def live(url):
                             route.abort()
                     context.route("**/*",route_request)
                     context.route_web_socket("**/*",lambda ws:ws.close())
-                    start=monotonic()
-                    page.goto(url,wait_until="commit",timeout=20000)
+                    page.goto(final_url,wait_until="commit",timeout=20000)
                     if initial["html"] is None: raise ValueError("Document unavailable")
                     first=ready=action=None
                     previous=None

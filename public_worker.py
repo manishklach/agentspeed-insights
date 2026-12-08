@@ -33,8 +33,8 @@ def gateway(url):
                 raise ValueError("Unexpected origin")
             proc.stdin.write(json.dumps(dict(url=resource,limit=limit)).encode()+b"\n")
             proc.stdin.flush()
-            result=json.loads(proc.stdout.readline(3_000_000))
-            if "error" in result: raise ValueError("Resource unavailable")
+            result=json.loads(proc.stdout.readline(9_000_000))
+            if "error" in result: raise ValueError(result["error"])
             read.wire_bytes=result["wireBytes"]
             read.headers=result["headers"]
             return result["status"],result["media"],result["location"],base64.b64decode(result["body"],validate=True)
@@ -52,4 +52,3 @@ def gateway(url):
 def audit(url):
     with gateway(url) as read:
         return execute(url,Broker(url,read))
-

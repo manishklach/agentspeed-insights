@@ -39,7 +39,9 @@ document.querySelector("form").onsubmit = async event => {
     let state;
     do {
       await new Promise(resolve => setTimeout(resolve,500));
-      state = (await api(path)).status;
+      const job = await api(path);
+      if (job.status === "blocked") throw new Error("Page collection stopped. " + job.error + ".");
+      state = job.status;
     } while (state === "running");
     if (state !== "completed") throw new Error("Browser collection failed.");
     await showReport(auditId);

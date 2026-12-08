@@ -8,6 +8,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 from contextlib import contextmanager
+from broker import Blocked
 from collector import collect
 from fixtures import PAGES
 from scoring import VERSION, score
@@ -37,6 +38,9 @@ def run_job(uid, url):
         else:
             report = score(collect(url))
         state = "completed"
+    except Blocked as exc:
+        state="blocked"
+        report={"error":str(exc)}
     except Exception:
         report = {"error":"Browser collection failed"}
         state = "failed"
@@ -113,7 +117,7 @@ class Handler(BaseHTTPRequestHandler):
             if len(parts) in (3,4) and parts[:2]==["v1","audits"]:
                 row=db.execute("SELECT state,report FROM audit WHERE id=?",(parts[2],)).fetchone()
                 if row:
-                    if len(parts)==3: return self.send(200,{"status":row[0]})
+                    if len(parts)==3: return self.send(200,{"status":row[0], **(json.loads(row[1]) if row[0]=="blocked" else {})})
                     if parts[3] in ("report","export") and row[0]=="completed":
                         return self.send(200,json.loads(row[1]),export=parts[3]=="export")
         self.send(404,{})

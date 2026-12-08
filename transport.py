@@ -70,7 +70,9 @@ def fetch_target(target, remaining_bytes):
                 response.begin()
                 if response.getheader("Content-Encoding","identity").lower()!="identity":
                     raise ValueError("Unsupported encoding")
-                limit=min(remaining_bytes, 2*1024*1024)
+                media=response.getheader("Content-Type","").split(";")[0].strip().lower()
+                response_cap=(6 if media=="text/html" else 2)*1024*1024
+                limit=min(remaining_bytes,response_cap)
                 if limit<0: raise ValueError("Transfer budget exhausted")
                 body=response.read(limit+1)
                 if len(body)>limit: raise ValueError("Transfer limit exceeded")
