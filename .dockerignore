@@ -7,3 +7,8 @@
 !structural.py
 !worker.py
 !live.py
+!transport.py
+!gateway.py
+!wire.py
+!rules.py
+!public_scoring.py

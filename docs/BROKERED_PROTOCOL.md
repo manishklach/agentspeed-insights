@@ -10,3 +10,4 @@ The experimental brokered collector renders three fresh contexts in a network-di
 * Authenticate hosted clients, scope report access and quotas, enforce expiry, and verify credit-only hosting before publishing.
 
 The development worker and broker are callable independently. The dashboard remains restricted to its fixture allowlist.
+The local IPv4 gateway, selected security header forwarding, HTTP response byte accounting and public dashboard qualification now ship under experimental protocol 0.2. See LOCAL_PUBLIC.md and IMPLEMENTATION_STATUS.md for current results. Hosted use, cross-origin collection and full atomic-check fidelity remain open.

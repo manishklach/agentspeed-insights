@@ -6,9 +6,10 @@ async function api(path, options) {
   if (!response.ok) throw new Error(body.error || "Request failed");
   return body;
 }
-api("/v1/protocols").then(({urls}) => {
+api("/v1/protocols").then(({urls,public:enabled}) => {
   for (const url of urls) el("fixtures").append(new Option(url,url));
-  el("url").value = urls[0];
+  el("url").value = enabled ? "https://example.com/" : urls[0];
+  if (enabled) document.querySelector("label[for=url]").textContent="Webpage URL";
 });
 document.querySelector("form").onsubmit = async event => {
   event.preventDefault();
@@ -27,21 +28,27 @@ document.querySelector("form").onsubmit = async event => {
     if (state !== "completed") throw new Error("Browser collection failed.");
     const report = await api(path+"/report");
     active = auditId;
-    el("version").textContent = report.protocol+" · DOM profile · experimental fixture scores";
+    el("version").textContent = report.protocol+" · DOM profile · provisional scores";
     el("scores").replaceChildren();
     for (const [key,label] of [["aps","Agent PageSpeed"],["aws","Agent Webpage"]]) {
       const card = document.createElement("article");
       const value = document.createElement("strong");
       value.textContent = report.scores[key].value ?? "Unavailable";
       card.append(label,value,Math.round(report.scores[key].coverage*100)+"% coverage");
+      for (const reason of report.scores[key].reasons || []) {
+        const note=document.createElement("p");
+        note.textContent=reason;
+        card.append(note);
+      }
       el("scores").append(card);
     }
     const table = document.querySelector("tbody");
     table.replaceChildren();
     for (const metric of report.metrics) {
       const row = table.insertRow();
-      for (const cell of [metric.id,metric.raw === null ? metric.status : metric.raw.toFixed(2)+" "+metric.unit,metric.normalized?.toFixed(1) ?? "—",metric.remediation ?? "—"]) row.insertCell().textContent=cell;
+      for (const cell of [metric.label || metric.id,metric.raw === null ? metric.status : metric.raw.toFixed(2)+" "+metric.unit,metric.normalized?.toFixed(1) ?? "—",metric.remediation ?? "—"]) row.insertCell().textContent=cell;
     }
+    el("limitations").textContent=(report.limitations || []).join(". ");
     el("raw").textContent = JSON.stringify(report,null,2);
     el("download").href = path+"/export";
     el("baseline").replaceChildren();
@@ -57,3 +64,6 @@ el("compare").onclick = async () => {
   try { el("delta").textContent=JSON.stringify(await api("/v1/compare?baseline="+el("baseline").value+"&candidate="+active),null,2); }
   catch(error) { el("delta").textContent=error.message; }
 };
+
+
+

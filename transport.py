@@ -6,6 +6,7 @@ import ipaddress
 import re
 import socket
 import ssl
+from wire import WireStream
 from dataclasses import dataclass
 from urllib.parse import urlsplit
 
@@ -49,11 +50,13 @@ def resolve(url, resolver=None):
     records=(resolver or socket.getaddrinfo)(host,port,type=socket.SOCK_STREAM)
     if not records or not all(public_address(record[4][0]) for record in records):
         raise ValueError("Destination denied")
-    family,_,_,_,address=records[0]
+    family,_,_,_,address=next((r for r in records if r[0]==socket.AF_INET),records[0])
     return Target(host,port,secure,(parsed.path or "/")+("?"+parsed.query if parsed.query else ""),family,address)
 
 def fetch(url, remaining_bytes):
-    target=resolve(url)
+    return fetch_target(resolve(url), remaining_bytes)[:4]
+
+def fetch_target(target, remaining_bytes):
     with socket.socket(target.family,socket.SOCK_STREAM) as raw:
         raw.settimeout(5)
         raw.connect(target.address)
@@ -62,7 +65,8 @@ def fetch(url, remaining_bytes):
             host="["+target.host+"]" if ":" in target.host else target.host
             request=f"GET {target.path} HTTP/1.1\r\nHost: {host}\r\nUser-Agent: AgentSpeed/0.1\r\nAccept-Encoding: identity\r\nConnection: close\r\n\r\n"
             stream.sendall(request.encode("ascii"))
-            with http.client.HTTPResponse(stream) as response:
+            wire = WireStream(stream)
+            with http.client.HTTPResponse(wire) as response:
                 response.begin()
                 if response.getheader("Content-Encoding","identity").lower()!="identity":
                     raise ValueError("Unsupported encoding")
@@ -70,4 +74,11 @@ def fetch(url, remaining_bytes):
                 if limit<0: raise ValueError("Transfer budget exhausted")
                 body=response.read(limit+1)
                 if len(body)>limit: raise ValueError("Transfer limit exceeded")
-                return response.status,response.getheader("Content-Type",""),response.getheader("Location"),body
+                selected = ("Content-Security-Policy","X-Content-Type-Options","Referrer-Policy","Permissions-Policy","Cross-Origin-Opener-Policy","Cross-Origin-Embedder-Policy","Cross-Origin-Resource-Policy","Content-Type","Content-Disposition")
+                headers = {key:response.getheader(key) for key in selected if response.getheader(key)}
+                if "attachment" in headers.get("Content-Disposition","").lower():
+                    raise ValueError("Downloads are disabled")
+                return response.status,response.getheader("Content-Type",""),response.getheader("Location"),body,headers,wire.size
+
+
+

@@ -383,7 +383,8 @@
 				"truncate",
 				"truncate64",
 				"ugetrlimit",
-				"umask",
+				"chroot",
+                "umask",
 				"uname",
 				"unlink",
 				"unlinkat",
@@ -829,3 +830,4 @@
 		}
 	]
 }
+

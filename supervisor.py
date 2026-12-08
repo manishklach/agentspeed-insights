@@ -37,7 +37,7 @@ def execute(url, broker=None):
                 return message["report"]
             try:
                 final,media,body=broker.resource(message["request"])
-                response=dict(url=final,media=media,body=base64.b64encode(body).decode("ascii"))
+                response=dict(url=final,media=media,wireBytes=getattr(broker.read,"wire_bytes",None),headers=getattr(broker.read,"headers",{}),body=base64.b64encode(body).decode("ascii"))
             except (ValueError,OSError):
                 response=dict(blocked=True)
             send(response)
@@ -47,3 +47,5 @@ def execute(url, broker=None):
         if proc.poll() is None: terminate()
         proc.stdin.close()
         proc.stdout.close()
+
+

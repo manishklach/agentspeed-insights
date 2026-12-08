@@ -3,9 +3,10 @@ CHECKS = r"""() => {
   const all = selector => Array.from(document.querySelectorAll(selector));
   const ratio = values => values.length ? values.filter(Boolean).length / values.length : null;
   const visible = e => e.checkVisibility() && !e.closest("[inert],[aria-hidden=true]") && e.getClientRects().length > 0;
+  const base = location.protocol.startsWith("http") ? document.baseURI : "https://fixtures.invalid/";
   const links = all("a[href]").filter(visible);
-  const resolved = links.map(e => {try {return new URL(e.getAttribute("href"), "https://fixtures.invalid/")} catch {return null}});
-  const internal = new Set(resolved.filter(u=>u && u.origin==="https://fixtures.invalid").map(u=>u.href));
+  const resolved = links.map(e => {try {return new URL(e.getAttribute("href"), base)} catch {return null}});
+  const internal = new Set(resolved.filter(u=>u && u.origin===new URL(base).origin).map(u=>u.href));
   const inputs = all("input:not([type=hidden]),textarea,select").filter(visible);
   const disclosures = all("details,[role=switch],[role=checkbox],[aria-expanded]").filter(visible);
   const blocks = all("script[type='application/ld+json']");
@@ -16,9 +17,15 @@ CHECKS = r"""() => {
   const fields = inputs.map(e=>Boolean(e.labels?.length || e.getAttribute("aria-label")?.trim() || e.getAttribute("aria-labelledby")?.split(/\s+/).some(id=>document.getElementById(id)?.textContent.trim())));
   const errors = all("[aria-invalid=true]").filter(visible);
   const modals = all("dialog[open],[role=dialog][aria-modal=true]").filter(visible);
-  const buttons = all("button,[role=button]").filter(visible).filter(e=>!e.matches(":disabled,[aria-disabled=true]"));
+  const buttons = all("a[href],button,summary,input:not([type=hidden]),select,textarea,[role=button],[role=link],[role=checkbox],[role=switch],[role=tab],[role=combobox],[role=radio],[role=slider],[role=textbox]").filter(visible).filter(e=>!e.matches(":disabled,[aria-disabled=true]"));
   const hit = buttons.map(e=>{const r=e.getBoundingClientRect();const x=r.x+r.width/2,y=r.y+r.height/2;return x<0||y<0||x>=innerWidth||y>=innerHeight ? null : e.contains(document.elementFromPoint(x,y))});
   return {
+    controlCount:buttons.length,
+    structuredCount:blocks.length,
+    stateCount:inputs.length+disclosures.length+errors.length,
+    recoveryCount:errors.length+modals.length+links.length,
+    linkCount:links.length,
+    requiredSemantics:ratio(inputs.filter(e=>e.required || e.hasAttribute("aria-required")).map(e=>e.required || e.getAttribute("aria-required")==="true")),
     hitTest:ratio(hit.filter(v=>v!==null)),
     uniqueLinks:ratio(links.map(e=>!links.some(other=>other!==e && other.closest("nav,main,aside")===e.closest("nav,main,aside") && other.innerText===e.innerText && other.href!==e.href))),
     destinations:ratio(resolved.map(u=>u && ["https:","http:"].includes(u.protocol))),
@@ -32,4 +39,5 @@ CHECKS = r"""() => {
     dialogDismiss:ratio(modals.map(e=>Array.from(e.querySelectorAll("button")).some(b=>/cancel|close|dismiss/i.test(b.innerText || b.getAttribute("aria-label") || ""))))
   };
 }"""
+
 

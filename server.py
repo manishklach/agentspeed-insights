@@ -14,6 +14,7 @@ from scoring import VERSION, score
 
 ROOT = Path(__file__).resolve().parent
 HOST = "127.0.0.1:8765"
+PUBLIC = os.environ.get("AGENTSPEED_PUBLIC") == "1"
 slot = threading.BoundedSemaphore(1)
 
 @contextmanager
@@ -27,7 +28,10 @@ def database():
 
 def run_job(uid, url):
     try:
-        if os.environ.get("AGENTSPEED_WORKER") == "container":
+        if url not in PAGES:
+            from public_worker import audit
+            report = audit(url)
+        elif os.environ.get("AGENTSPEED_WORKER") == "container":
             from isolated import run
             report = run(url)
         else:
@@ -66,14 +70,20 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError
             url = json.loads(self.rfile.read(length))["url"]
             if url not in PAGES:
-                return self.send(403,{"error":"Only registered fixture URLs are eligible"})
+                if not PUBLIC:
+                    return self.send(403,{"error":"Public worker disabled"})
+                from transport import resolve
+                try:
+                    resolve(url)
+                except (ValueError,OSError):
+                    return self.send(403,{"error":"Ineligible destination"})
         except (ValueError,TypeError,KeyError):
             return self.send(400,{"error":"Invalid request"})
         if not slot.acquire(False):
             return self.send(429,{"error":"An audit is already running"})
         uid = uuid.uuid4().hex
         with database() as db:
-            db.execute("INSERT INTO audit VALUES(?,?,?,NULL)",(uid,url,"running"))
+            db.execute("INSERT INTO audit VALUES(?,?,?,NULL)",(uid,urlsplit(url)._replace(query="",fragment="").geturl(),"running"))
         threading.Thread(target=run_job,args=(uid,url),daemon=True).start()
         self.send(202,{"auditId":uid,"status":"running"})
 
@@ -85,7 +95,7 @@ class Handler(BaseHTTPRequestHandler):
             if path==route:
                 return self.send(200,(ROOT/file).read_bytes(),mime)
         if path=="/v1/protocols":
-            return self.send(200,{"protocol":VERSION,"urls":list(PAGES)})
+            return self.send(200,{"protocol":VERSION,"urls":list(PAGES),"public":PUBLIC})
         with database() as db:
             if path=="/v1/audits":
                 return self.send(200,[dict(id=i,url=u,status=s) for i,u,s in db.execute("SELECT id,url,state FROM audit ORDER BY rowid DESC LIMIT 100")])
@@ -114,4 +124,5 @@ if __name__=="__main__":
         db.execute("UPDATE audit SET state='failed' WHERE state='running'")
     print("AgentSpeed at http://"+HOST,flush=True)
     ThreadingHTTPServer(("127.0.0.1",8765),Handler).serve_forever()
+
 

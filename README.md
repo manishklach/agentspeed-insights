@@ -1,5 +1,7 @@
 # AgentSpeed Insights
 
+For a local end-to-end scan of a public URL, follow [the public worker setup and verification instructions](docs/LOCAL_PUBLIC.md). The fixture-only workflow below also runs on machines without Docker.
+
 Run a local, controlled comparison of webpage variants. This development edition implements the fixture-dom-0.1 protocol. APS and AWS measure a subset of the proposed AWPS registry. No subscription or API key is required.
 
 From this directory with Python 3.11:
@@ -21,3 +23,4 @@ GET /v1/protocols lists eligible URLs. POST /v1/audits accepts a JSON object wit
 ## Code
 
 fixtures.py owns immutable pages. collector.py owns Chromium. scoring.py transforms saved observations. server.py manages the local API and SQLite. index.html, app.js and style.css implement the dashboard. The docs directory records design decisions, scoring, status and outstanding gates.
+

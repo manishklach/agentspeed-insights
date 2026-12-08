@@ -36,7 +36,7 @@ def dimensions(run, initial):
     ax=[node for node in run["ax"] if not node["ignored"]]
     def names(role):
         return [n.get("name",{}).get("value","").strip() for n in ax if n["role"]["value"]==role]
-    buttons=names("button")
+    buttons=[name for role in ("button","link","checkbox","radio","textbox","combobox","slider","tab","switch","DisclosureTriangle") for name in names(role)]
     links=names("link")
     generic={"here","more","link","click here","read more"}
     useful=tokens(run["sample"]["text"])
@@ -53,10 +53,10 @@ def dimensions(run, initial):
         "APS-07":None,
         "AWS-01":mean([bool(run["title"].strip()), bool(run["main"]), bool(headings) and all(headings) and all(b<=a+1 for a,b in zip(levels,levels[1:])),len(run["sample"]["text"])>=80 or any(buttons)]),
         "AWS-02":applicable([checks["destinations"],checks["navigation"]]),
-        "AWS-03":applicable([applicable([bool(x) for x in links]), applicable([bool(x) and x.casefold() not in generic for x in links])]),
+        "AWS-03":applicable([applicable([bool(x) for x in links]), applicable([bool(x) and x.casefold() not in generic for x in links]),checks.get("uniqueLinks")]),
         "AWS-04":applicable([applicable([bool(x) for x in buttons]),checks.get("hitTest")]),
         "AWS-05":applicable([checks["structuredParse"],checks["structuredIdentity"],checks["structuredVisibleName"]]),
-        "AWS-06":applicable([checks["inputLabels"],checks["explicitState"],checks["errorGuidance"]]),
+        "AWS-06":applicable([checks["inputLabels"],checks["explicitState"],checks.get("requiredSemantics"),checks["errorGuidance"]]),
         "AWS-07":applicable([checks["errorGuidance"],checks["dialogDismiss"],checks.get("uniqueLinks")]),
     }
 
@@ -70,3 +70,4 @@ def diagnostics(observation):
                          normalized=100*max(0,min(1,(value-poor)/(good-poor))) if value is not None else None)
     return {"version":"awps-fixture-diagnostics-0.1","tokenizer":TOKENIZER,
             "representation":"AX role and name traversal","metrics":result}
+
