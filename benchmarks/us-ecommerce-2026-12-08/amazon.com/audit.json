@@ -1,0 +1,852 @@
+{
+  "url": "https://www.amazon.com/",
+  "startedUtc": "2026-12-08T08:38:44.391464+00:00",
+  "workerImage": "sha256:85a2c05ad8ccb96cfe3fc1bcc17e9bca854c67a50f251cc80038c3caf9903395",
+  "report": {
+    "protocol": "brokered-dom-experimental-0.3",
+    "profile": "dom",
+    "scores": {
+      "aps": {
+        "coverage": 1.0,
+        "value": null,
+        "reasons": [
+          "Resource collection incomplete"
+        ]
+      },
+      "aws": {
+        "coverage": 1.0,
+        "value": null,
+        "reasons": [
+          "Resource collection incomplete"
+        ]
+      }
+    },
+    "metrics": [
+      {
+        "id": "APS-01",
+        "kind": "aps",
+        "weight": 15,
+        "raw": 1537.9770329999474,
+        "normalized": 76.93384371111229,
+        "values": [
+          1537.9770329999474,
+          2014.3257770000673,
+          1435.6601660000479
+        ],
+        "status": "measured",
+        "reason": null,
+        "good": 500,
+        "poor": 5000,
+        "unit": "ms",
+        "label": "First usable content",
+        "remediation": "Render essential content in the initial document."
+      },
+      {
+        "id": "APS-02",
+        "kind": "aps",
+        "weight": 20,
+        "raw": 1537.9770329999474,
+        "normalized": 92.31461381428646,
+        "values": [
+          1537.9770329999474,
+          2014.3257770000673,
+          1435.6601660000479
+        ],
+        "status": "measured",
+        "reason": null,
+        "good": 1000,
+        "poor": 8000,
+        "unit": "ms",
+        "label": "Semantic readiness",
+        "remediation": "Reduce changes to headings and controls during initial rendering."
+      },
+      {
+        "id": "APS-03",
+        "kind": "aps",
+        "weight": 15,
+        "raw": 1537.9770329999474,
+        "normalized": 92.31461381428646,
+        "values": [
+          1537.9770329999474,
+          2014.3257770000673,
+          1435.6601660000479
+        ],
+        "status": "measured",
+        "reason": null,
+        "good": 1000,
+        "poor": 8000,
+        "unit": "ms",
+        "label": "Actionable readiness",
+        "remediation": "Expose a visible, named control as soon as it can be used."
+      },
+      {
+        "id": "APS-04",
+        "kind": "aps",
+        "weight": 20,
+        "raw": 332.14285714285717,
+        "normalized": 75.89285714285715,
+        "values": [
+          332.14285714285717,
+          332.14285714285717,
+          332.14285714285717
+        ],
+        "status": "measured",
+        "reason": null,
+        "good": 120,
+        "poor": 1000,
+        "unit": "tokens/100",
+        "label": "Observation token cost",
+        "remediation": "Remove repeated labels and redundant semantic wrappers."
+      },
+      {
+        "id": "APS-05",
+        "kind": "aps",
+        "weight": 10,
+        "raw": 4.15234375,
+        "normalized": 100,
+        "values": [
+          4.15234375,
+          4.15234375,
+          4.15234375
+        ],
+        "status": "measured",
+        "reason": null,
+        "good": 100,
+        "poor": 3000,
+        "unit": "KiB",
+        "label": "Transfer to readiness",
+        "remediation": null
+      },
+      {
+        "id": "APS-06",
+        "kind": "aps",
+        "weight": 10,
+        "raw": 1.0,
+        "normalized": 100,
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "status": "measured",
+        "reason": null,
+        "good": 1,
+        "poor": 0,
+        "unit": "ratio",
+        "label": "Initial content coverage",
+        "remediation": null
+      },
+      {
+        "id": "APS-07",
+        "kind": "aps",
+        "weight": 10,
+        "raw": null,
+        "normalized": null,
+        "values": [
+          null,
+          null,
+          null
+        ],
+        "status": "na",
+        "reason": "No authorized interaction in the public protocol",
+        "good": 100,
+        "poor": 2000,
+        "unit": "ms",
+        "label": "Safe interaction latency",
+        "remediation": null
+      },
+      {
+        "id": "AWS-01",
+        "kind": "aws",
+        "weight": 20,
+        "raw": 0.75,
+        "normalized": 75.0,
+        "values": [
+          0.75,
+          0.75,
+          0.75
+        ],
+        "status": "measured",
+        "reason": null,
+        "good": 1,
+        "poor": 0,
+        "unit": "ratio",
+        "label": "Semantic structure",
+        "remediation": "Review the title, main landmark and heading order."
+      },
+      {
+        "id": "AWS-02",
+        "kind": "aws",
+        "weight": 10,
+        "raw": 1,
+        "normalized": 100,
+        "values": [
+          1,
+          1,
+          1
+        ],
+        "status": "measured",
+        "reason": null,
+        "good": 1,
+        "poor": 0,
+        "unit": "ratio",
+        "label": "Discoverability",
+        "remediation": null
+      },
+      {
+        "id": "AWS-03",
+        "kind": "aws",
+        "weight": 15,
+        "raw": 1,
+        "normalized": 100,
+        "values": [
+          1,
+          1,
+          1
+        ],
+        "status": "measured",
+        "reason": null,
+        "good": 1,
+        "poor": 0,
+        "unit": "ratio",
+        "label": "Link clarity",
+        "remediation": null
+      },
+      {
+        "id": "AWS-04",
+        "kind": "aws",
+        "weight": 20,
+        "raw": 1,
+        "normalized": 100,
+        "values": [
+          1,
+          1,
+          1
+        ],
+        "status": "measured",
+        "reason": null,
+        "good": 1,
+        "poor": 0,
+        "unit": "ratio",
+        "label": "Control actionability",
+        "remediation": null
+      },
+      {
+        "id": "AWS-05",
+        "kind": "aws",
+        "weight": 10,
+        "raw": null,
+        "normalized": null,
+        "values": [
+          null,
+          null,
+          null
+        ],
+        "status": "na",
+        "reason": "No applicable elements observed",
+        "good": 1,
+        "poor": 0,
+        "unit": "ratio",
+        "label": "Structured data",
+        "remediation": null
+      },
+      {
+        "id": "AWS-06",
+        "kind": "aws",
+        "weight": 15,
+        "raw": null,
+        "normalized": null,
+        "values": [
+          null,
+          null,
+          null
+        ],
+        "status": "na",
+        "reason": "No applicable elements observed",
+        "good": 1,
+        "poor": 0,
+        "unit": "ratio",
+        "label": "State observability",
+        "remediation": null
+      },
+      {
+        "id": "AWS-07",
+        "kind": "aws",
+        "weight": 10,
+        "raw": 1,
+        "normalized": 100,
+        "values": [
+          1,
+          1,
+          1
+        ],
+        "status": "measured",
+        "reason": null,
+        "good": 1,
+        "poor": 0,
+        "unit": "ratio",
+        "label": "Ambiguity and recovery",
+        "remediation": null
+      }
+    ],
+    "observation": {
+      "chromium": "145.0.7632.6",
+      "runs": [
+        {
+          "trace": {
+            "schema": "agentspeed.run-trace.v1",
+            "traceId": "dfc1d4aba8d2493bb84e6bb9bd49eb8a",
+            "runIndex": 0,
+            "actor": "deterministic-ax-reader.v1",
+            "task": "read-level-one-heading.v1",
+            "outcome": "unscorable",
+            "clock": "monotonic-ms-from-run-start",
+            "events": [
+              {
+                "seq": 0,
+                "elapsedMs": 0.04,
+                "kind": "navigation-start",
+                "data": {
+                  "mode": "brokered"
+                }
+              },
+              {
+                "seq": 1,
+                "elapsedMs": 1170.57,
+                "kind": "document-received",
+                "data": {
+                  "redirected": false,
+                  "bodyBytes": 3781
+                }
+              },
+              {
+                "seq": 2,
+                "elapsedMs": 1225.22,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "document",
+                  "decision": "allowed",
+                  "bodyBytes": 3781
+                }
+              },
+              {
+                "seq": 3,
+                "elapsedMs": 1315.61,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 4,
+                "elapsedMs": 1544.98,
+                "kind": "sample",
+                "data": {
+                  "textChars": 142,
+                  "headings": 1,
+                  "buttons": 1,
+                  "actionable": true,
+                  "usable": true,
+                  "stable": false
+                }
+              },
+              {
+                "seq": 5,
+                "elapsedMs": 1833.81,
+                "kind": "sample",
+                "data": {
+                  "textChars": 142,
+                  "headings": 1,
+                  "buttons": 1,
+                  "actionable": true,
+                  "usable": true,
+                  "stable": true
+                }
+              },
+              {
+                "seq": 6,
+                "elapsedMs": 1887.93,
+                "kind": "observe",
+                "data": {
+                  "representation": "accessibility-tree",
+                  "nodes": 32,
+                  "levelOneHeadings": 0
+                }
+              },
+              {
+                "seq": 7,
+                "elapsedMs": 1887.94,
+                "kind": "select",
+                "data": {
+                  "strategy": "first-level-one-heading",
+                  "selected": false,
+                  "backendNodeId": null,
+                  "answerChars": 0
+                }
+              },
+              {
+                "seq": 8,
+                "elapsedMs": 2010.29,
+                "kind": "verify",
+                "data": {
+                  "oracle": "single-visible-html-h1",
+                  "visibleH1Count": 0,
+                  "outcome": "unscorable"
+                }
+              }
+            ],
+            "droppedEvents": {}
+          },
+          "labPerformance": {
+            "fcpMs": 200,
+            "domReadyMs": 104.20000000006985,
+            "scriptMs": 0,
+            "taskMs": 257.78000000000003
+          },
+          "values": {
+            "APS-01": 1537.9770329999474,
+            "APS-02": 1537.9770329999474,
+            "APS-03": 1537.9770329999474,
+            "APS-04": 332.14285714285717,
+            "APS-05": 4.15234375,
+            "APS-06": 1.0,
+            "APS-07": null,
+            "AWS-01": 0.75,
+            "AWS-02": 1,
+            "AWS-03": 1,
+            "AWS-04": 1,
+            "AWS-05": null,
+            "AWS-06": null,
+            "AWS-07": 1
+          },
+          "bodyBytesAtReady": 3781,
+          "denied": 1,
+          "checks": {
+            "markdownAlternates": 0,
+            "controlCount": 3,
+            "structuredCount": 0,
+            "stateCount": 0,
+            "recoveryCount": 2,
+            "linkCount": 2,
+            "requiredSemantics": null,
+            "hitTest": 1,
+            "uniqueLinks": 1,
+            "destinations": 1,
+            "navigation": null,
+            "structuredParse": null,
+            "structuredIdentity": null,
+            "structuredVisibleName": null,
+            "inputLabels": null,
+            "explicitState": null,
+            "errorGuidance": null,
+            "dialogDismiss": null
+          },
+          "buttonCount": 3,
+          "taskAudit": {
+            "pack": "identify-service.v1",
+            "task": "Identify the service from its document title",
+            "expected": "Amazon",
+            "verification": "whole-token brand match and DOM title equality",
+            "passed": true,
+            "groundedBrand": "Amazon",
+            "selector": "head > title",
+            "wallSeconds": 0.021477642000036212,
+            "steps": [
+              {
+                "action": "read document title",
+                "inputTokens": 3
+              }
+            ],
+            "tokenWaterfall": {
+              "answer": 1,
+              "context": 2
+            },
+            "tokenizer": "unicode-word-punctuation-v1",
+            "scores": {
+              "ATS": null,
+              "AE": null
+            }
+          }
+        },
+        {
+          "trace": {
+            "schema": "agentspeed.run-trace.v1",
+            "traceId": "6bfa9b51dbc447678eb395c94175fd3c",
+            "runIndex": 1,
+            "actor": "deterministic-ax-reader.v1",
+            "task": "read-level-one-heading.v1",
+            "outcome": "unscorable",
+            "clock": "monotonic-ms-from-run-start",
+            "events": [
+              {
+                "seq": 0,
+                "elapsedMs": 0.03,
+                "kind": "navigation-start",
+                "data": {
+                  "mode": "brokered"
+                }
+              },
+              {
+                "seq": 1,
+                "elapsedMs": 1556.7,
+                "kind": "document-received",
+                "data": {
+                  "redirected": false,
+                  "bodyBytes": 3781
+                }
+              },
+              {
+                "seq": 2,
+                "elapsedMs": 1610.47,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "document",
+                  "decision": "allowed",
+                  "bodyBytes": 3781
+                }
+              },
+              {
+                "seq": 3,
+                "elapsedMs": 1718.53,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 4,
+                "elapsedMs": 2023.51,
+                "kind": "sample",
+                "data": {
+                  "textChars": 142,
+                  "headings": 1,
+                  "buttons": 1,
+                  "actionable": true,
+                  "usable": true,
+                  "stable": false
+                }
+              },
+              {
+                "seq": 5,
+                "elapsedMs": 2292.67,
+                "kind": "sample",
+                "data": {
+                  "textChars": 142,
+                  "headings": 1,
+                  "buttons": 1,
+                  "actionable": true,
+                  "usable": true,
+                  "stable": true
+                }
+              },
+              {
+                "seq": 6,
+                "elapsedMs": 2492.52,
+                "kind": "observe",
+                "data": {
+                  "representation": "accessibility-tree",
+                  "nodes": 32,
+                  "levelOneHeadings": 0
+                }
+              },
+              {
+                "seq": 7,
+                "elapsedMs": 2492.53,
+                "kind": "select",
+                "data": {
+                  "strategy": "first-level-one-heading",
+                  "selected": false,
+                  "backendNodeId": null,
+                  "answerChars": 0
+                }
+              },
+              {
+                "seq": 8,
+                "elapsedMs": 2616.45,
+                "kind": "verify",
+                "data": {
+                  "oracle": "single-visible-html-h1",
+                  "visibleH1Count": 0,
+                  "outcome": "unscorable"
+                }
+              }
+            ],
+            "droppedEvents": {}
+          },
+          "labPerformance": {
+            "fcpMs": 212,
+            "domReadyMs": 119.19999999995343,
+            "scriptMs": 0,
+            "taskMs": 463.495
+          },
+          "values": {
+            "APS-01": 2014.3257770000673,
+            "APS-02": 2014.3257770000673,
+            "APS-03": 2014.3257770000673,
+            "APS-04": 332.14285714285717,
+            "APS-05": 4.15234375,
+            "APS-06": 1.0,
+            "APS-07": null,
+            "AWS-01": 0.75,
+            "AWS-02": 1,
+            "AWS-03": 1,
+            "AWS-04": 1,
+            "AWS-05": null,
+            "AWS-06": null,
+            "AWS-07": 1
+          },
+          "bodyBytesAtReady": 3781,
+          "denied": 1,
+          "checks": {
+            "markdownAlternates": 0,
+            "controlCount": 3,
+            "structuredCount": 0,
+            "stateCount": 0,
+            "recoveryCount": 2,
+            "linkCount": 2,
+            "requiredSemantics": null,
+            "hitTest": 1,
+            "uniqueLinks": 1,
+            "destinations": 1,
+            "navigation": null,
+            "structuredParse": null,
+            "structuredIdentity": null,
+            "structuredVisibleName": null,
+            "inputLabels": null,
+            "explicitState": null,
+            "errorGuidance": null,
+            "dialogDismiss": null
+          },
+          "buttonCount": 3
+        },
+        {
+          "trace": {
+            "schema": "agentspeed.run-trace.v1",
+            "traceId": "dc8997203f034a0f8ff6d8e197f2f0f3",
+            "runIndex": 2,
+            "actor": "deterministic-ax-reader.v1",
+            "task": "read-level-one-heading.v1",
+            "outcome": "unscorable",
+            "clock": "monotonic-ms-from-run-start",
+            "events": [
+              {
+                "seq": 0,
+                "elapsedMs": 0.03,
+                "kind": "navigation-start",
+                "data": {
+                  "mode": "brokered"
+                }
+              },
+              {
+                "seq": 1,
+                "elapsedMs": 1033.09,
+                "kind": "document-received",
+                "data": {
+                  "redirected": false,
+                  "bodyBytes": 3781
+                }
+              },
+              {
+                "seq": 2,
+                "elapsedMs": 1097.88,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "document",
+                  "decision": "allowed",
+                  "bodyBytes": 3781
+                }
+              },
+              {
+                "seq": 3,
+                "elapsedMs": 1148.05,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 4,
+                "elapsedMs": 1445.68,
+                "kind": "sample",
+                "data": {
+                  "textChars": 142,
+                  "headings": 1,
+                  "buttons": 1,
+                  "actionable": true,
+                  "usable": true,
+                  "stable": false
+                }
+              },
+              {
+                "seq": 5,
+                "elapsedMs": 1713.7,
+                "kind": "sample",
+                "data": {
+                  "textChars": 142,
+                  "headings": 1,
+                  "buttons": 1,
+                  "actionable": true,
+                  "usable": true,
+                  "stable": true
+                }
+              },
+              {
+                "seq": 6,
+                "elapsedMs": 1798.19,
+                "kind": "observe",
+                "data": {
+                  "representation": "accessibility-tree",
+                  "nodes": 32,
+                  "levelOneHeadings": 0
+                }
+              },
+              {
+                "seq": 7,
+                "elapsedMs": 1798.2,
+                "kind": "select",
+                "data": {
+                  "strategy": "first-level-one-heading",
+                  "selected": false,
+                  "backendNodeId": null,
+                  "answerChars": 0
+                }
+              },
+              {
+                "seq": 8,
+                "elapsedMs": 1971.15,
+                "kind": "verify",
+                "data": {
+                  "oracle": "single-visible-html-h1",
+                  "visibleH1Count": 0,
+                  "outcome": "unscorable"
+                }
+              }
+            ],
+            "droppedEvents": {}
+          },
+          "labPerformance": {
+            "fcpMs": 204,
+            "domReadyMs": 103.80000000004657,
+            "scriptMs": 0,
+            "taskMs": 395.30199999999996
+          },
+          "values": {
+            "APS-01": 1435.6601660000479,
+            "APS-02": 1435.6601660000479,
+            "APS-03": 1435.6601660000479,
+            "APS-04": 332.14285714285717,
+            "APS-05": 4.15234375,
+            "APS-06": 1.0,
+            "APS-07": null,
+            "AWS-01": 0.75,
+            "AWS-02": 1,
+            "AWS-03": 1,
+            "AWS-04": 1,
+            "AWS-05": null,
+            "AWS-06": null,
+            "AWS-07": 1
+          },
+          "bodyBytesAtReady": 3781,
+          "denied": 1,
+          "checks": {
+            "markdownAlternates": 0,
+            "controlCount": 3,
+            "structuredCount": 0,
+            "stateCount": 0,
+            "recoveryCount": 2,
+            "linkCount": 2,
+            "requiredSemantics": null,
+            "hitTest": 1,
+            "uniqueLinks": 1,
+            "destinations": 1,
+            "navigation": null,
+            "structuredParse": null,
+            "structuredIdentity": null,
+            "structuredVisibleName": null,
+            "inputLabels": null,
+            "explicitState": null,
+            "errorGuidance": null,
+            "dialogDismiss": null
+          },
+          "buttonCount": 3
+        }
+      ]
+    },
+    "limitations": [
+      "Only same-origin GET resources are eligible",
+      "Transfer counts completed HTTP responses through readiness",
+      "Structural checks and token estimates are provisional",
+      "The report retains numeric diagnostics for public pages"
+    ]
+  },
+  "status": "completed",
+  "durationSeconds": 11.14,
+  "gatewayEvents": [
+    {
+      "elapsedSeconds": 3.406,
+      "host": "www.amazon.com",
+      "resource": "robots",
+      "status": 200,
+      "media": "text/plain",
+      "decodedBytes": 7947,
+      "wireBytes": 8747,
+      "durationMs": 547.0
+    },
+    {
+      "elapsedSeconds": 3.953,
+      "host": "www.amazon.com",
+      "resource": "homepage",
+      "status": 200,
+      "media": "text/html",
+      "decodedBytes": 3781,
+      "wireBytes": 4252,
+      "durationMs": 625.0
+    },
+    {
+      "elapsedSeconds": 5.593,
+      "host": "www.amazon.com",
+      "resource": "robots",
+      "status": 200,
+      "media": "text/plain",
+      "decodedBytes": 7947,
+      "wireBytes": 8747,
+      "durationMs": 625.0
+    },
+    {
+      "elapsedSeconds": 6.218,
+      "host": "www.amazon.com",
+      "resource": "homepage",
+      "status": 200,
+      "media": "text/html",
+      "decodedBytes": 3781,
+      "wireBytes": 4252,
+      "durationMs": 922.0
+    },
+    {
+      "elapsedSeconds": 8.375,
+      "host": "www.amazon.com",
+      "resource": "robots",
+      "status": 200,
+      "media": "text/plain",
+      "decodedBytes": 7947,
+      "wireBytes": 8747,
+      "durationMs": 547.0
+    },
+    {
+      "elapsedSeconds": 8.922,
+      "host": "www.amazon.com",
+      "resource": "homepage",
+      "status": 200,
+      "media": "text/html",
+      "decodedBytes": 3781,
+      "wireBytes": 4252,
+      "durationMs": 484.0
+    }
+  ]
+}

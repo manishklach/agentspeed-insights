@@ -1,0 +1,31 @@
+{
+  "url": "https://www.etsy.com/",
+  "startedUtc": "2026-12-08T08:40:03.476918+00:00",
+  "workerImage": "sha256:85a2c05ad8ccb96cfe3fc1bcc17e9bca854c67a50f251cc80038c3caf9903395",
+  "status": "stopped",
+  "errorType": "Blocked",
+  "error": "The site returned HTTP 403",
+  "durationSeconds": 7.047,
+  "gatewayEvents": [
+    {
+      "elapsedSeconds": 5.187,
+      "host": "www.etsy.com",
+      "resource": "robots",
+      "status": 200,
+      "media": "text/plain;charset=UTF-8",
+      "decodedBytes": 55534,
+      "wireBytes": 57282,
+      "durationMs": 797.0
+    },
+    {
+      "elapsedSeconds": 6.0,
+      "host": "www.etsy.com",
+      "resource": "homepage",
+      "status": 403,
+      "media": "text/html;charset=utf-8",
+      "decodedBytes": 776,
+      "wireBytes": 2021,
+      "durationMs": 297.0
+    }
+  ]
+}

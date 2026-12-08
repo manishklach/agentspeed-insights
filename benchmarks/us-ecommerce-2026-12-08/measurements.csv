@@ -1,0 +1,6 @@
+rank,domain,outcome,reason,coldRuns,titleVerified,firstUsableMs,semanticReadyMs,gatewayEvents,auditSeconds
+1,amazon.com,completed,,3,True,1537.9770329999474,1537.9770329999474,6,11.14
+2,walmart.com,completed,,3,True,9492.848602000095,9492.848602000095,9,35.281
+3,ebay.com,stopped,The site returned HTTP 403,0,,,,2,6.219
+4,temu.com,completed,,3,True,3692.5812449999285,3692.5812449999285,6,26.328
+5,etsy.com,stopped,The site returned HTTP 403,0,,,,2,7.047

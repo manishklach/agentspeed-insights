@@ -1,0 +1,5418 @@
+{
+  "url": "https://www.temu.com/",
+  "startedUtc": "2026-12-08T08:39:37.083611+00:00",
+  "workerImage": "sha256:85a2c05ad8ccb96cfe3fc1bcc17e9bca854c67a50f251cc80038c3caf9903395",
+  "report": {
+    "protocol": "brokered-dom-experimental-0.3",
+    "profile": "dom",
+    "scores": {
+      "aps": {
+        "coverage": 1.0,
+        "value": null,
+        "reasons": [
+          "Resource collection incomplete"
+        ]
+      },
+      "aws": {
+        "coverage": 1.0,
+        "value": null,
+        "reasons": [
+          "Resource collection incomplete"
+        ]
+      }
+    },
+    "metrics": [
+      {
+        "id": "APS-01",
+        "kind": "aps",
+        "weight": 15,
+        "raw": 3692.5812449999285,
+        "normalized": 29.053750111112702,
+        "values": [
+          3692.5812449999285,
+          3609.575404999987,
+          4666.308283000035
+        ],
+        "status": "measured",
+        "reason": null,
+        "good": 500,
+        "poor": 5000,
+        "unit": "ms",
+        "label": "First usable content",
+        "remediation": "Render essential content in the initial document."
+      },
+      {
+        "id": "APS-02",
+        "kind": "aps",
+        "weight": 20,
+        "raw": 3692.5812449999285,
+        "normalized": 61.53455364285817,
+        "values": [
+          3692.5812449999285,
+          3609.575404999987,
+          4666.308283000035
+        ],
+        "status": "measured",
+        "reason": null,
+        "good": 1000,
+        "poor": 8000,
+        "unit": "ms",
+        "label": "Semantic readiness",
+        "remediation": "Reduce changes to headings and controls during initial rendering."
+      },
+      {
+        "id": "APS-03",
+        "kind": "aps",
+        "weight": 15,
+        "raw": 3692.5812449999285,
+        "normalized": 61.53455364285817,
+        "values": [
+          3692.5812449999285,
+          3609.575404999987,
+          4666.308283000035
+        ],
+        "status": "measured",
+        "reason": null,
+        "good": 1000,
+        "poor": 8000,
+        "unit": "ms",
+        "label": "Actionable readiness",
+        "remediation": "Expose a visible, named control as soon as it can be used."
+      },
+      {
+        "id": "APS-04",
+        "kind": "aps",
+        "weight": 20,
+        "raw": 219.5121951219512,
+        "normalized": 88.69179600886919,
+        "values": [
+          219.41747572815535,
+          223.05825242718447,
+          219.5121951219512
+        ],
+        "status": "measured",
+        "reason": null,
+        "good": 120,
+        "poor": 1000,
+        "unit": "tokens/100",
+        "label": "Observation token cost",
+        "remediation": "Remove repeated labels and redundant semantic wrappers."
+      },
+      {
+        "id": "APS-05",
+        "kind": "aps",
+        "weight": 10,
+        "raw": 450.24609375,
+        "normalized": 87.92254849137932,
+        "values": [
+          434.3203125,
+          451.0498046875,
+          450.24609375
+        ],
+        "status": "measured",
+        "reason": null,
+        "good": 100,
+        "poor": 3000,
+        "unit": "KiB",
+        "label": "Transfer to readiness",
+        "remediation": "Reduce bytes required before the main content stabilizes."
+      },
+      {
+        "id": "APS-06",
+        "kind": "aps",
+        "weight": 10,
+        "raw": 1.0,
+        "normalized": 100,
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "status": "measured",
+        "reason": null,
+        "good": 1,
+        "poor": 0,
+        "unit": "ratio",
+        "label": "Initial content coverage",
+        "remediation": null
+      },
+      {
+        "id": "APS-07",
+        "kind": "aps",
+        "weight": 10,
+        "raw": null,
+        "normalized": null,
+        "values": [
+          null,
+          null,
+          null
+        ],
+        "status": "na",
+        "reason": "No authorized interaction in the public protocol",
+        "good": 100,
+        "poor": 2000,
+        "unit": "ms",
+        "label": "Safe interaction latency",
+        "remediation": null
+      },
+      {
+        "id": "AWS-01",
+        "kind": "aws",
+        "weight": 20,
+        "raw": 1,
+        "normalized": 100,
+        "values": [
+          1,
+          1,
+          1
+        ],
+        "status": "measured",
+        "reason": null,
+        "good": 1,
+        "poor": 0,
+        "unit": "ratio",
+        "label": "Semantic structure",
+        "remediation": null
+      },
+      {
+        "id": "AWS-02",
+        "kind": "aws",
+        "weight": 10,
+        "raw": 1,
+        "normalized": 100,
+        "values": [
+          1,
+          1,
+          1
+        ],
+        "status": "measured",
+        "reason": null,
+        "good": 1,
+        "poor": 0,
+        "unit": "ratio",
+        "label": "Discoverability",
+        "remediation": null
+      },
+      {
+        "id": "AWS-03",
+        "kind": "aws",
+        "weight": 15,
+        "raw": 1,
+        "normalized": 100,
+        "values": [
+          1,
+          1,
+          1
+        ],
+        "status": "measured",
+        "reason": null,
+        "good": 1,
+        "poor": 0,
+        "unit": "ratio",
+        "label": "Link clarity",
+        "remediation": null
+      },
+      {
+        "id": "AWS-04",
+        "kind": "aws",
+        "weight": 20,
+        "raw": 0.8125,
+        "normalized": 81.25,
+        "values": [
+          0.8125,
+          0.8125,
+          0.8125
+        ],
+        "status": "measured",
+        "reason": null,
+        "good": 1,
+        "poor": 0,
+        "unit": "ratio",
+        "label": "Control actionability",
+        "remediation": "Review control names, semantics and hit targets."
+      },
+      {
+        "id": "AWS-05",
+        "kind": "aws",
+        "weight": 10,
+        "raw": 1,
+        "normalized": 100,
+        "values": [
+          1,
+          1,
+          1
+        ],
+        "status": "measured",
+        "reason": null,
+        "good": 1,
+        "poor": 0,
+        "unit": "ratio",
+        "label": "Structured data",
+        "remediation": null
+      },
+      {
+        "id": "AWS-06",
+        "kind": "aws",
+        "weight": 15,
+        "raw": 1,
+        "normalized": 100,
+        "values": [
+          1,
+          1,
+          1
+        ],
+        "status": "measured",
+        "reason": null,
+        "good": 1,
+        "poor": 0,
+        "unit": "ratio",
+        "label": "State observability",
+        "remediation": null
+      },
+      {
+        "id": "AWS-07",
+        "kind": "aws",
+        "weight": 10,
+        "raw": 1,
+        "normalized": 100,
+        "values": [
+          1,
+          1,
+          1
+        ],
+        "status": "measured",
+        "reason": null,
+        "good": 1,
+        "poor": 0,
+        "unit": "ratio",
+        "label": "Ambiguity and recovery",
+        "remediation": null
+      }
+    ],
+    "observation": {
+      "chromium": "145.0.7632.6",
+      "runs": [
+        {
+          "trace": {
+            "schema": "agentspeed.run-trace.v1",
+            "traceId": "d80a506085864cbdaa6575934518dfd2",
+            "runIndex": 0,
+            "actor": "deterministic-ax-reader.v1",
+            "task": "read-level-one-heading.v1",
+            "outcome": "unscorable",
+            "clock": "monotonic-ms-from-run-start",
+            "events": [
+              {
+                "seq": 0,
+                "elapsedMs": 0.04,
+                "kind": "navigation-start",
+                "data": {
+                  "mode": "brokered"
+                }
+              },
+              {
+                "seq": 1,
+                "elapsedMs": 1780.07,
+                "kind": "document-received",
+                "data": {
+                  "redirected": false,
+                  "bodyBytes": 441673
+                }
+              },
+              {
+                "seq": 2,
+                "elapsedMs": 1884.91,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "document",
+                  "decision": "allowed",
+                  "bodyBytes": 441673
+                }
+              },
+              {
+                "seq": 3,
+                "elapsedMs": 2234.78,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 4,
+                "elapsedMs": 2236.93,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 5,
+                "elapsedMs": 2443.87,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 6,
+                "elapsedMs": 2446.24,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 7,
+                "elapsedMs": 2476.85,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 8,
+                "elapsedMs": 2479.67,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 9,
+                "elapsedMs": 2482.51,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 10,
+                "elapsedMs": 2485.1,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 11,
+                "elapsedMs": 2487.3,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 12,
+                "elapsedMs": 2489.95,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 13,
+                "elapsedMs": 2492.89,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 14,
+                "elapsedMs": 2495.07,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 15,
+                "elapsedMs": 2498.1,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 16,
+                "elapsedMs": 2501.12,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 17,
+                "elapsedMs": 2577.11,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 18,
+                "elapsedMs": 2579.26,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 19,
+                "elapsedMs": 2582.12,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 20,
+                "elapsedMs": 2584.67,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 21,
+                "elapsedMs": 2809.5,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 22,
+                "elapsedMs": 2811.45,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 23,
+                "elapsedMs": 2813.71,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 24,
+                "elapsedMs": 2816.09,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 25,
+                "elapsedMs": 3093.82,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 26,
+                "elapsedMs": 3097.93,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 27,
+                "elapsedMs": 3100.52,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 28,
+                "elapsedMs": 3480.14,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 29,
+                "elapsedMs": 3482.38,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 30,
+                "elapsedMs": 3484.83,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 31,
+                "elapsedMs": 3487.36,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 32,
+                "elapsedMs": 3489.58,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 33,
+                "elapsedMs": 3491.63,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 34,
+                "elapsedMs": 3493.6,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 35,
+                "elapsedMs": 3592.99,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 36,
+                "elapsedMs": 3594.55,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 37,
+                "elapsedMs": 3597.14,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 38,
+                "elapsedMs": 3599.85,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 39,
+                "elapsedMs": 3601.57,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 40,
+                "elapsedMs": 3603.62,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 41,
+                "elapsedMs": 3606.5,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 42,
+                "elapsedMs": 3609.2,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 43,
+                "elapsedMs": 3611.07,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 44,
+                "elapsedMs": 3821.83,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 45,
+                "elapsedMs": 3852.56,
+                "kind": "sample",
+                "data": {
+                  "textChars": 652,
+                  "headings": 1,
+                  "buttons": 2,
+                  "actionable": true,
+                  "usable": true,
+                  "stable": false
+                }
+              },
+              {
+                "seq": 46,
+                "elapsedMs": 3906.19,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 47,
+                "elapsedMs": 3914.57,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 48,
+                "elapsedMs": 3978.32,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 49,
+                "elapsedMs": 3984.16,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 50,
+                "elapsedMs": 3996.74,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 51,
+                "elapsedMs": 4000.55,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 52,
+                "elapsedMs": 4003.87,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 53,
+                "elapsedMs": 4009.15,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 54,
+                "elapsedMs": 4079.17,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 55,
+                "elapsedMs": 4088.1,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 56,
+                "elapsedMs": 4090.42,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 57,
+                "elapsedMs": 4093.26,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 58,
+                "elapsedMs": 4103.94,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 59,
+                "elapsedMs": 4107.36,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 60,
+                "elapsedMs": 4109.93,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 61,
+                "elapsedMs": 4289.6,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 62,
+                "elapsedMs": 4291.2,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 63,
+                "elapsedMs": 4293.86,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 64,
+                "elapsedMs": 4296.31,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 65,
+                "elapsedMs": 4298.77,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 66,
+                "elapsedMs": 4301.48,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 67,
+                "elapsedMs": 4303.28,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 68,
+                "elapsedMs": 4305.4,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 69,
+                "elapsedMs": 4307.42,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 70,
+                "elapsedMs": 4309.17,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 71,
+                "elapsedMs": 4310.42,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 72,
+                "elapsedMs": 4311.44,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 73,
+                "elapsedMs": 4312.7,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 74,
+                "elapsedMs": 4377.12,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 75,
+                "elapsedMs": 4379.52,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 76,
+                "elapsedMs": 4382.14,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 77,
+                "elapsedMs": 4384.58,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 78,
+                "elapsedMs": 4388.5,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 79,
+                "elapsedMs": 4390.45,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 80,
+                "elapsedMs": 4392.42,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 81,
+                "elapsedMs": 4520.27,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "fetch",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 82,
+                "elapsedMs": 4537.27,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 83,
+                "elapsedMs": 4608.64,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 84,
+                "elapsedMs": 4613.86,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 85,
+                "elapsedMs": 4619.94,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 86,
+                "elapsedMs": 4677.07,
+                "kind": "sample",
+                "data": {
+                  "textChars": 652,
+                  "headings": 1,
+                  "buttons": 2,
+                  "actionable": true,
+                  "usable": true,
+                  "stable": true
+                }
+              },
+              {
+                "seq": 87,
+                "elapsedMs": 4695.35,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 88,
+                "elapsedMs": 4699.26,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 89,
+                "elapsedMs": 4702.33,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 90,
+                "elapsedMs": 4706.28,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 91,
+                "elapsedMs": 4708.95,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 92,
+                "elapsedMs": 4710.74,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 93,
+                "elapsedMs": 4716.12,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 94,
+                "elapsedMs": 4779.37,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 95,
+                "elapsedMs": 4785.23,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 96,
+                "elapsedMs": 4788.58,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 97,
+                "elapsedMs": 4790.62,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 98,
+                "elapsedMs": 4793.32,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 99,
+                "elapsedMs": 4800.59,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 100,
+                "elapsedMs": 4804.3,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 101,
+                "elapsedMs": 4808.68,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 102,
+                "elapsedMs": 4878.73,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 103,
+                "elapsedMs": 4881.2,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 104,
+                "elapsedMs": 4884.76,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 105,
+                "elapsedMs": 4886.74,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 106,
+                "elapsedMs": 5087.36,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "fetch",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 107,
+                "elapsedMs": 5093.64,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "fetch",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 108,
+                "elapsedMs": 5100.75,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "fetch",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 109,
+                "elapsedMs": 5106.21,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "fetch",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 110,
+                "elapsedMs": 5180.71,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 111,
+                "elapsedMs": 5185.62,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 112,
+                "elapsedMs": 5187.22,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 113,
+                "elapsedMs": 5188.78,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 114,
+                "elapsedMs": 5190.41,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 115,
+                "elapsedMs": 5192.71,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 116,
+                "elapsedMs": 5309.8,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 117,
+                "elapsedMs": 5311.5,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 118,
+                "elapsedMs": 5428.17,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 119,
+                "elapsedMs": 5442.02,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 120,
+                "elapsedMs": 5478.21,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 121,
+                "elapsedMs": 5481.81,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 122,
+                "elapsedMs": 5483.87,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 123,
+                "elapsedMs": 5485.89,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 124,
+                "elapsedMs": 5487.84,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 125,
+                "elapsedMs": 5490.17,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 126,
+                "elapsedMs": 5495.73,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 127,
+                "elapsedMs": 5501.48,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 128,
+                "elapsedMs": 5578.31,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 129,
+                "elapsedMs": 5582.23,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 130,
+                "elapsedMs": 5585.15,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 131,
+                "elapsedMs": 5587.53,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 132,
+                "elapsedMs": 5589.46,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 133,
+                "elapsedMs": 5591.37,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 134,
+                "elapsedMs": 5593.13,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 135,
+                "elapsedMs": 5702.01,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 136,
+                "elapsedMs": 5706.41,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 137,
+                "elapsedMs": 5712.77,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 138,
+                "elapsedMs": 5785.89,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 139,
+                "elapsedMs": 5790.09,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 140,
+                "elapsedMs": 5795.59,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 141,
+                "elapsedMs": 5801.38,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 142,
+                "elapsedMs": 5805.54,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 143,
+                "elapsedMs": 5810.4,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 144,
+                "elapsedMs": 5877.59,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 145,
+                "elapsedMs": 5880.62,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 146,
+                "elapsedMs": 5882.84,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 147,
+                "elapsedMs": 5924.99,
+                "kind": "observe",
+                "data": {
+                  "representation": "accessibility-tree",
+                  "nodes": 359,
+                  "levelOneHeadings": 0
+                }
+              },
+              {
+                "seq": 148,
+                "elapsedMs": 5925.0,
+                "kind": "select",
+                "data": {
+                  "strategy": "first-level-one-heading",
+                  "selected": false,
+                  "backendNodeId": null,
+                  "answerChars": 0
+                }
+              },
+              {
+                "seq": 149,
+                "elapsedMs": 6086.69,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 150,
+                "elapsedMs": 6193.89,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 151,
+                "elapsedMs": 6197.6,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 152,
+                "elapsedMs": 6210.79,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 153,
+                "elapsedMs": 6217.7,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 154,
+                "elapsedMs": 6221.6,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 155,
+                "elapsedMs": 6277.68,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 156,
+                "elapsedMs": 6279.87,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 157,
+                "elapsedMs": 6282.05,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 158,
+                "elapsedMs": 6284.22,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 159,
+                "elapsedMs": 6286.07,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 160,
+                "elapsedMs": 6380.67,
+                "kind": "verify",
+                "data": {
+                  "oracle": "single-visible-html-h1",
+                  "visibleH1Count": 0,
+                  "outcome": "unscorable"
+                }
+              }
+            ],
+            "droppedEvents": {
+              "resource": 6
+            }
+          },
+          "labPerformance": {
+            "fcpMs": 1352,
+            "domReadyMs": 2698.4000000000233,
+            "scriptMs": 1310.4450000000002,
+            "taskMs": 3721.6
+          },
+          "values": {
+            "APS-01": 3692.5812449999285,
+            "APS-02": 3692.5812449999285,
+            "APS-03": 3692.5812449999285,
+            "APS-04": 219.41747572815535,
+            "APS-05": 434.3203125,
+            "APS-06": 1.0,
+            "APS-07": null,
+            "AWS-01": 1,
+            "AWS-02": 1,
+            "AWS-03": 1,
+            "AWS-04": 0.8125,
+            "AWS-05": 1,
+            "AWS-06": 1,
+            "AWS-07": 1
+          },
+          "bodyBytesAtReady": 441673,
+          "denied": 159,
+          "checks": {
+            "markdownAlternates": 0,
+            "controlCount": 8,
+            "structuredCount": 3,
+            "stateCount": 1,
+            "recoveryCount": 3,
+            "linkCount": 3,
+            "requiredSemantics": null,
+            "hitTest": 0.625,
+            "uniqueLinks": 1,
+            "destinations": 1,
+            "navigation": null,
+            "structuredParse": 1,
+            "structuredIdentity": 1,
+            "structuredVisibleName": 1,
+            "inputLabels": null,
+            "explicitState": 1,
+            "errorGuidance": null,
+            "dialogDismiss": null
+          },
+          "buttonCount": 8,
+          "taskAudit": {
+            "pack": "identify-service.v1",
+            "task": "Identify the service from its document title",
+            "expected": "Temu",
+            "verification": "whole-token brand match and DOM title equality",
+            "passed": true,
+            "groundedBrand": "Temu",
+            "selector": "head > title",
+            "wallSeconds": 0.30797539299999244,
+            "steps": [
+              {
+                "action": "read document title",
+                "inputTokens": 15
+              }
+            ],
+            "tokenWaterfall": {
+              "answer": 1,
+              "context": 14
+            },
+            "tokenizer": "unicode-word-punctuation-v1",
+            "scores": {
+              "ATS": null,
+              "AE": null
+            }
+          }
+        },
+        {
+          "trace": {
+            "schema": "agentspeed.run-trace.v1",
+            "traceId": "01fdda7748fc4b90971f8ab7d1db9eef",
+            "runIndex": 1,
+            "actor": "deterministic-ax-reader.v1",
+            "task": "read-level-one-heading.v1",
+            "outcome": "unscorable",
+            "clock": "monotonic-ms-from-run-start",
+            "events": [
+              {
+                "seq": 0,
+                "elapsedMs": 0.04,
+                "kind": "navigation-start",
+                "data": {
+                  "mode": "brokered"
+                }
+              },
+              {
+                "seq": 1,
+                "elapsedMs": 1977.68,
+                "kind": "document-received",
+                "data": {
+                  "redirected": false,
+                  "bodyBytes": 458856
+                }
+              },
+              {
+                "seq": 2,
+                "elapsedMs": 2030.43,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "document",
+                  "decision": "allowed",
+                  "bodyBytes": 458856
+                }
+              },
+              {
+                "seq": 3,
+                "elapsedMs": 2226.35,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 4,
+                "elapsedMs": 2228.85,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 5,
+                "elapsedMs": 2235.46,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 6,
+                "elapsedMs": 2436.91,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 7,
+                "elapsedMs": 2439.63,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 8,
+                "elapsedMs": 2442.15,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 9,
+                "elapsedMs": 2489.34,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 10,
+                "elapsedMs": 2492.03,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 11,
+                "elapsedMs": 2494.39,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 12,
+                "elapsedMs": 2496.81,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 13,
+                "elapsedMs": 2500.36,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 14,
+                "elapsedMs": 2503.95,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 15,
+                "elapsedMs": 2506.09,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 16,
+                "elapsedMs": 2509.2,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 17,
+                "elapsedMs": 2511.44,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 18,
+                "elapsedMs": 2514.23,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 19,
+                "elapsedMs": 2590.42,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 20,
+                "elapsedMs": 2592.35,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 21,
+                "elapsedMs": 2910.53,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 22,
+                "elapsedMs": 3001.93,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 23,
+                "elapsedMs": 3003.59,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 24,
+                "elapsedMs": 3005.11,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 25,
+                "elapsedMs": 3123.69,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 26,
+                "elapsedMs": 3126.73,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 27,
+                "elapsedMs": 3129.3,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 28,
+                "elapsedMs": 3207.75,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 29,
+                "elapsedMs": 3210.01,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 30,
+                "elapsedMs": 3212.51,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 31,
+                "elapsedMs": 3494.52,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 32,
+                "elapsedMs": 3496.95,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 33,
+                "elapsedMs": 3498.62,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 34,
+                "elapsedMs": 3500.37,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 35,
+                "elapsedMs": 3502.03,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 36,
+                "elapsedMs": 3503.8,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 37,
+                "elapsedMs": 3505.96,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 38,
+                "elapsedMs": 3507.71,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 39,
+                "elapsedMs": 3510.68,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 40,
+                "elapsedMs": 3591.66,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 41,
+                "elapsedMs": 3594.96,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 42,
+                "elapsedMs": 3597.35,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 43,
+                "elapsedMs": 3600.58,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 44,
+                "elapsedMs": 3603.13,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 45,
+                "elapsedMs": 3605.2,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 46,
+                "elapsedMs": 3607.48,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 47,
+                "elapsedMs": 3814.78,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 48,
+                "elapsedMs": 3891.52,
+                "kind": "sample",
+                "data": {
+                  "textChars": 652,
+                  "headings": 1,
+                  "buttons": 2,
+                  "actionable": true,
+                  "usable": true,
+                  "stable": false
+                }
+              },
+              {
+                "seq": 49,
+                "elapsedMs": 3933.77,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 50,
+                "elapsedMs": 3936.87,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 51,
+                "elapsedMs": 3990.48,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 52,
+                "elapsedMs": 3992.95,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 53,
+                "elapsedMs": 3994.91,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 54,
+                "elapsedMs": 3996.99,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 55,
+                "elapsedMs": 4011.87,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 56,
+                "elapsedMs": 4014.91,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 57,
+                "elapsedMs": 4018.67,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 58,
+                "elapsedMs": 4089.89,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 59,
+                "elapsedMs": 4096.7,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 60,
+                "elapsedMs": 4100.26,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 61,
+                "elapsedMs": 4121.61,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 62,
+                "elapsedMs": 4123.21,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 63,
+                "elapsedMs": 4190.36,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 64,
+                "elapsedMs": 4320.28,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 65,
+                "elapsedMs": 4322.06,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 66,
+                "elapsedMs": 4324.16,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 67,
+                "elapsedMs": 4326.81,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 68,
+                "elapsedMs": 4330.1,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 69,
+                "elapsedMs": 4390.78,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 70,
+                "elapsedMs": 4393.36,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 71,
+                "elapsedMs": 4395.73,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 72,
+                "elapsedMs": 4398.21,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 73,
+                "elapsedMs": 4400.98,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 74,
+                "elapsedMs": 4403.37,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 75,
+                "elapsedMs": 4405.31,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 76,
+                "elapsedMs": 4408.16,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 77,
+                "elapsedMs": 4410.48,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 78,
+                "elapsedMs": 4412.91,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 79,
+                "elapsedMs": 4414.49,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 80,
+                "elapsedMs": 4490.94,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 81,
+                "elapsedMs": 4493.37,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 82,
+                "elapsedMs": 4496.12,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 83,
+                "elapsedMs": 4498.38,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 84,
+                "elapsedMs": 4616.71,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "fetch",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 85,
+                "elapsedMs": 4634.0,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 86,
+                "elapsedMs": 4637.99,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 87,
+                "elapsedMs": 4706.39,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 88,
+                "elapsedMs": 4720.33,
+                "kind": "sample",
+                "data": {
+                  "textChars": 652,
+                  "headings": 1,
+                  "buttons": 2,
+                  "actionable": true,
+                  "usable": true,
+                  "stable": true
+                }
+              },
+              {
+                "seq": 89,
+                "elapsedMs": 4723.69,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 90,
+                "elapsedMs": 4727.11,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 91,
+                "elapsedMs": 4791.22,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 92,
+                "elapsedMs": 4807.85,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 93,
+                "elapsedMs": 4811.92,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 94,
+                "elapsedMs": 4815.09,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 95,
+                "elapsedMs": 4818.32,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 96,
+                "elapsedMs": 4820.28,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 97,
+                "elapsedMs": 4823.59,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 98,
+                "elapsedMs": 4890.33,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 99,
+                "elapsedMs": 4895.7,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 100,
+                "elapsedMs": 4901.84,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 101,
+                "elapsedMs": 4905.27,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 102,
+                "elapsedMs": 4912.33,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 103,
+                "elapsedMs": 4915.56,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 104,
+                "elapsedMs": 4919.89,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 105,
+                "elapsedMs": 4991.45,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 106,
+                "elapsedMs": 4993.92,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 107,
+                "elapsedMs": 5012.92,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 108,
+                "elapsedMs": 5017.21,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 109,
+                "elapsedMs": 5301.83,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "fetch",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 110,
+                "elapsedMs": 5307.24,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "fetch",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 111,
+                "elapsedMs": 5324.58,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "fetch",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 112,
+                "elapsedMs": 5395.51,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "fetch",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 113,
+                "elapsedMs": 5432.75,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 114,
+                "elapsedMs": 5499.25,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 115,
+                "elapsedMs": 5506.98,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 116,
+                "elapsedMs": 5513.8,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 117,
+                "elapsedMs": 5689.97,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 118,
+                "elapsedMs": 5691.75,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 119,
+                "elapsedMs": 5705.86,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 120,
+                "elapsedMs": 5709.76,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 121,
+                "elapsedMs": 5713.9,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 122,
+                "elapsedMs": 5724.22,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 123,
+                "elapsedMs": 5794.78,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 124,
+                "elapsedMs": 5809.04,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 125,
+                "elapsedMs": 5821.27,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 126,
+                "elapsedMs": 5891.06,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 127,
+                "elapsedMs": 5899.91,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 128,
+                "elapsedMs": 5923.77,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 129,
+                "elapsedMs": 5995.38,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 130,
+                "elapsedMs": 6000.23,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 131,
+                "elapsedMs": 6003.73,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 132,
+                "elapsedMs": 6006.26,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 133,
+                "elapsedMs": 6033.09,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 134,
+                "elapsedMs": 6038.4,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 135,
+                "elapsedMs": 6093.4,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 136,
+                "elapsedMs": 6102.31,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 137,
+                "elapsedMs": 6108.23,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 138,
+                "elapsedMs": 6397.26,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 139,
+                "elapsedMs": 6504.42,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 140,
+                "elapsedMs": 6507.4,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 141,
+                "elapsedMs": 6510.23,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 142,
+                "elapsedMs": 6513.18,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 143,
+                "elapsedMs": 6516.1,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 144,
+                "elapsedMs": 6518.61,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 145,
+                "elapsedMs": 6591.78,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 146,
+                "elapsedMs": 6594.4,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 147,
+                "elapsedMs": 6596.96,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 148,
+                "elapsedMs": 6599.63,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 149,
+                "elapsedMs": 6605.7,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 150,
+                "elapsedMs": 6812.96,
+                "kind": "observe",
+                "data": {
+                  "representation": "accessibility-tree",
+                  "nodes": 359,
+                  "levelOneHeadings": 0
+                }
+              },
+              {
+                "seq": 151,
+                "elapsedMs": 6812.97,
+                "kind": "select",
+                "data": {
+                  "strategy": "first-level-one-heading",
+                  "selected": false,
+                  "backendNodeId": null,
+                  "answerChars": 0
+                }
+              },
+              {
+                "seq": 152,
+                "elapsedMs": 6820.24,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 153,
+                "elapsedMs": 6835.01,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 154,
+                "elapsedMs": 6890.56,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 155,
+                "elapsedMs": 6892.21,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 156,
+                "elapsedMs": 6907.09,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 157,
+                "elapsedMs": 6914.54,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 158,
+                "elapsedMs": 6916.86,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 159,
+                "elapsedMs": 6920.35,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 160,
+                "elapsedMs": 7190.0,
+                "kind": "verify",
+                "data": {
+                  "oracle": "single-visible-html-h1",
+                  "visibleH1Count": 0,
+                  "outcome": "unscorable"
+                }
+              }
+            ],
+            "droppedEvents": {
+              "resource": 13
+            }
+          },
+          "labPerformance": {
+            "fcpMs": 976,
+            "domReadyMs": 2600.20000000007,
+            "scriptMs": 1826.762,
+            "taskMs": 4546.75
+          },
+          "values": {
+            "APS-01": 3609.575404999987,
+            "APS-02": 3609.575404999987,
+            "APS-03": 3609.575404999987,
+            "APS-04": 223.05825242718447,
+            "APS-05": 451.0498046875,
+            "APS-06": 1.0,
+            "APS-07": null,
+            "AWS-01": 1,
+            "AWS-02": 1,
+            "AWS-03": 1,
+            "AWS-04": 0.8125,
+            "AWS-05": 1,
+            "AWS-06": 1,
+            "AWS-07": 1
+          },
+          "bodyBytesAtReady": 458856,
+          "denied": 166,
+          "checks": {
+            "markdownAlternates": 0,
+            "controlCount": 8,
+            "structuredCount": 3,
+            "stateCount": 1,
+            "recoveryCount": 3,
+            "linkCount": 3,
+            "requiredSemantics": null,
+            "hitTest": 0.625,
+            "uniqueLinks": 1,
+            "destinations": 1,
+            "navigation": null,
+            "structuredParse": 1,
+            "structuredIdentity": 1,
+            "structuredVisibleName": 1,
+            "inputLabels": null,
+            "explicitState": 1,
+            "errorGuidance": null,
+            "dialogDismiss": null
+          },
+          "buttonCount": 8
+        },
+        {
+          "trace": {
+            "schema": "agentspeed.run-trace.v1",
+            "traceId": "4b2a859233184eb583cd49acdcc67186",
+            "runIndex": 2,
+            "actor": "deterministic-ax-reader.v1",
+            "task": "read-level-one-heading.v1",
+            "outcome": "unscorable",
+            "clock": "monotonic-ms-from-run-start",
+            "events": [
+              {
+                "seq": 0,
+                "elapsedMs": 0.04,
+                "kind": "navigation-start",
+                "data": {
+                  "mode": "brokered"
+                }
+              },
+              {
+                "seq": 1,
+                "elapsedMs": 2218.26,
+                "kind": "document-received",
+                "data": {
+                  "redirected": false,
+                  "bodyBytes": 458082
+                }
+              },
+              {
+                "seq": 2,
+                "elapsedMs": 2291.43,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "document",
+                  "decision": "allowed",
+                  "bodyBytes": 458082
+                }
+              },
+              {
+                "seq": 3,
+                "elapsedMs": 2566.98,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 4,
+                "elapsedMs": 2570.1,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 5,
+                "elapsedMs": 2590.67,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 6,
+                "elapsedMs": 2593.69,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 7,
+                "elapsedMs": 2998.18,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 8,
+                "elapsedMs": 3001.7,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 9,
+                "elapsedMs": 3008.44,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 10,
+                "elapsedMs": 3014.34,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 11,
+                "elapsedMs": 3067.31,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 12,
+                "elapsedMs": 3070.27,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 13,
+                "elapsedMs": 3073.16,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 14,
+                "elapsedMs": 3075.99,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 15,
+                "elapsedMs": 3078.86,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 16,
+                "elapsedMs": 3081.1,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 17,
+                "elapsedMs": 3083.65,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 18,
+                "elapsedMs": 3089.11,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 19,
+                "elapsedMs": 3172.47,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 20,
+                "elapsedMs": 3175.51,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 21,
+                "elapsedMs": 3781.99,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 22,
+                "elapsedMs": 3784.55,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 23,
+                "elapsedMs": 3866.54,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 24,
+                "elapsedMs": 3869.72,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 25,
+                "elapsedMs": 3873.6,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 26,
+                "elapsedMs": 3876.06,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 27,
+                "elapsedMs": 3878.81,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 28,
+                "elapsedMs": 4266.59,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 29,
+                "elapsedMs": 4268.7,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 30,
+                "elapsedMs": 4271.12,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 31,
+                "elapsedMs": 4274.43,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 32,
+                "elapsedMs": 4417.12,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 33,
+                "elapsedMs": 4465.18,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 34,
+                "elapsedMs": 4467.16,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 35,
+                "elapsedMs": 4468.76,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 36,
+                "elapsedMs": 4470.61,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 37,
+                "elapsedMs": 4472.21,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 38,
+                "elapsedMs": 4475.02,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 39,
+                "elapsedMs": 4477.96,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 40,
+                "elapsedMs": 4480.91,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 41,
+                "elapsedMs": 4602.84,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 42,
+                "elapsedMs": 4604.29,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 43,
+                "elapsedMs": 4605.88,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 44,
+                "elapsedMs": 4607.72,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 45,
+                "elapsedMs": 4609.65,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 46,
+                "elapsedMs": 4611.46,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 47,
+                "elapsedMs": 4613.03,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 48,
+                "elapsedMs": 4676.61,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 49,
+                "elapsedMs": 4812.0,
+                "kind": "sample",
+                "data": {
+                  "textChars": 650,
+                  "headings": 1,
+                  "buttons": 2,
+                  "actionable": true,
+                  "usable": true,
+                  "stable": false
+                }
+              },
+              {
+                "seq": 50,
+                "elapsedMs": 5029.17,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 51,
+                "elapsedMs": 5065.56,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 52,
+                "elapsedMs": 5067.68,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 53,
+                "elapsedMs": 5069.75,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 54,
+                "elapsedMs": 5072.0,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 55,
+                "elapsedMs": 5074.89,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 56,
+                "elapsedMs": 5077.21,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 57,
+                "elapsedMs": 5079.34,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 58,
+                "elapsedMs": 5081.14,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 59,
+                "elapsedMs": 5083.07,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 60,
+                "elapsedMs": 5085.72,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 61,
+                "elapsedMs": 5088.5,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 62,
+                "elapsedMs": 5164.78,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 63,
+                "elapsedMs": 5169.74,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 64,
+                "elapsedMs": 5181.24,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 65,
+                "elapsedMs": 5183.81,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 66,
+                "elapsedMs": 5189.0,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 67,
+                "elapsedMs": 5193.83,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 68,
+                "elapsedMs": 5266.42,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 69,
+                "elapsedMs": 5270.08,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 70,
+                "elapsedMs": 5272.54,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 71,
+                "elapsedMs": 5274.94,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "fetch",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 72,
+                "elapsedMs": 5298.69,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 73,
+                "elapsedMs": 5302.06,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 74,
+                "elapsedMs": 5307.74,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 75,
+                "elapsedMs": 5369.6,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 76,
+                "elapsedMs": 5373.12,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 77,
+                "elapsedMs": 5378.21,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 78,
+                "elapsedMs": 5389.64,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 79,
+                "elapsedMs": 5513.1,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 80,
+                "elapsedMs": 5516.12,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 81,
+                "elapsedMs": 5519.65,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 82,
+                "elapsedMs": 5566.25,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 83,
+                "elapsedMs": 5568.47,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 84,
+                "elapsedMs": 5570.06,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 85,
+                "elapsedMs": 5571.94,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 86,
+                "elapsedMs": 5576.08,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 87,
+                "elapsedMs": 5578.1,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 88,
+                "elapsedMs": 5581.13,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 89,
+                "elapsedMs": 5583.3,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 90,
+                "elapsedMs": 5585.61,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 91,
+                "elapsedMs": 5587.47,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 92,
+                "elapsedMs": 5589.04,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 93,
+                "elapsedMs": 5590.75,
+                "kind": "sample",
+                "data": {
+                  "textChars": 650,
+                  "headings": 1,
+                  "buttons": 2,
+                  "actionable": true,
+                  "usable": true,
+                  "stable": true
+                }
+              },
+              {
+                "seq": 94,
+                "elapsedMs": 5592.56,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "fetch",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 95,
+                "elapsedMs": 5667.76,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "fetch",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 96,
+                "elapsedMs": 5675.26,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "fetch",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 97,
+                "elapsedMs": 5682.83,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "fetch",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 98,
+                "elapsedMs": 5767.28,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 99,
+                "elapsedMs": 5769.62,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 100,
+                "elapsedMs": 5771.63,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 101,
+                "elapsedMs": 5773.07,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 102,
+                "elapsedMs": 5774.55,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 103,
+                "elapsedMs": 5776.21,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 104,
+                "elapsedMs": 5975.66,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 105,
+                "elapsedMs": 5984.29,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 106,
+                "elapsedMs": 5988.97,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 107,
+                "elapsedMs": 6075.53,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 108,
+                "elapsedMs": 6096.41,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 109,
+                "elapsedMs": 6172.02,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 110,
+                "elapsedMs": 6175.4,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 111,
+                "elapsedMs": 6183.27,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 112,
+                "elapsedMs": 6186.64,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 113,
+                "elapsedMs": 6189.49,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 114,
+                "elapsedMs": 6309.26,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 115,
+                "elapsedMs": 6317.02,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 116,
+                "elapsedMs": 6478.7,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 117,
+                "elapsedMs": 6481.22,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 118,
+                "elapsedMs": 6484.0,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 119,
+                "elapsedMs": 6566.5,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 120,
+                "elapsedMs": 6571.11,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 121,
+                "elapsedMs": 6578.03,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 122,
+                "elapsedMs": 6583.49,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 123,
+                "elapsedMs": 6588.71,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 124,
+                "elapsedMs": 6598.6,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 125,
+                "elapsedMs": 6666.89,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 126,
+                "elapsedMs": 6669.74,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 127,
+                "elapsedMs": 6672.55,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 128,
+                "elapsedMs": 6675.13,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 129,
+                "elapsedMs": 6677.67,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 130,
+                "elapsedMs": 6684.96,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 131,
+                "elapsedMs": 6690.12,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 132,
+                "elapsedMs": 6767.8,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 133,
+                "elapsedMs": 6770.8,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 134,
+                "elapsedMs": 6773.05,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 135,
+                "elapsedMs": 6775.66,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 136,
+                "elapsedMs": 6778.2,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 137,
+                "elapsedMs": 6793.13,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 138,
+                "elapsedMs": 6795.74,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 139,
+                "elapsedMs": 6867.01,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 140,
+                "elapsedMs": 6869.22,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "image",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 141,
+                "elapsedMs": 6883.45,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 142,
+                "elapsedMs": 6887.28,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 143,
+                "elapsedMs": 7091.57,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 144,
+                "elapsedMs": 7094.76,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 145,
+                "elapsedMs": 7113.91,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "stylesheet",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 146,
+                "elapsedMs": 7166.41,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 147,
+                "elapsedMs": 7175.38,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 148,
+                "elapsedMs": 7187.36,
+                "kind": "observe",
+                "data": {
+                  "representation": "accessibility-tree",
+                  "nodes": 359,
+                  "levelOneHeadings": 0
+                }
+              },
+              {
+                "seq": 149,
+                "elapsedMs": 7187.38,
+                "kind": "select",
+                "data": {
+                  "strategy": "first-level-one-heading",
+                  "selected": false,
+                  "backendNodeId": null,
+                  "answerChars": 0
+                }
+              },
+              {
+                "seq": 150,
+                "elapsedMs": 7196.07,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 151,
+                "elapsedMs": 7200.16,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 152,
+                "elapsedMs": 7269.59,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 153,
+                "elapsedMs": 7273.28,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 154,
+                "elapsedMs": 7439.62,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 155,
+                "elapsedMs": 7466.47,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 156,
+                "elapsedMs": 7470.13,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 157,
+                "elapsedMs": 7473.0,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 158,
+                "elapsedMs": 7476.77,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 159,
+                "elapsedMs": 7480.69,
+                "kind": "resource",
+                "data": {
+                  "resourceType": "script",
+                  "decision": "blocked",
+                  "sameOrigin": false
+                }
+              },
+              {
+                "seq": 160,
+                "elapsedMs": 7667.13,
+                "kind": "verify",
+                "data": {
+                  "oracle": "single-visible-html-h1",
+                  "visibleH1Count": 0,
+                  "outcome": "unscorable"
+                }
+              }
+            ],
+            "droppedEvents": {
+              "resource": 6
+            }
+          },
+          "labPerformance": {
+            "fcpMs": 1716,
+            "domReadyMs": 3008.5,
+            "scriptMs": 1304.539,
+            "taskMs": 4687.995
+          },
+          "values": {
+            "APS-01": 4666.308283000035,
+            "APS-02": 4666.308283000035,
+            "APS-03": 4666.308283000035,
+            "APS-04": 219.5121951219512,
+            "APS-05": 450.24609375,
+            "APS-06": 1.0,
+            "APS-07": null,
+            "AWS-01": 1,
+            "AWS-02": 1,
+            "AWS-03": 1,
+            "AWS-04": 0.8125,
+            "AWS-05": 1,
+            "AWS-06": 1,
+            "AWS-07": 1
+          },
+          "bodyBytesAtReady": 458082,
+          "denied": 159,
+          "checks": {
+            "markdownAlternates": 0,
+            "controlCount": 8,
+            "structuredCount": 3,
+            "stateCount": 1,
+            "recoveryCount": 3,
+            "linkCount": 3,
+            "requiredSemantics": null,
+            "hitTest": 0.625,
+            "uniqueLinks": 1,
+            "destinations": 1,
+            "navigation": null,
+            "structuredParse": 1,
+            "structuredIdentity": 1,
+            "structuredVisibleName": 1,
+            "inputLabels": null,
+            "explicitState": 1,
+            "errorGuidance": null,
+            "dialogDismiss": null
+          },
+          "buttonCount": 8
+        }
+      ]
+    },
+    "limitations": [
+      "Only same-origin GET resources are eligible",
+      "Transfer counts completed HTTP responses through readiness",
+      "Structural checks and token estimates are provisional",
+      "The report retains numeric diagnostics for public pages"
+    ]
+  },
+  "status": "completed",
+  "durationSeconds": 26.328,
+  "gatewayEvents": [
+    {
+      "elapsedSeconds": 3.516,
+      "host": "www.temu.com",
+      "resource": "robots",
+      "status": 200,
+      "media": "text/plain",
+      "decodedBytes": 8239,
+      "wireBytes": 10992,
+      "durationMs": 625.0
+    },
+    {
+      "elapsedSeconds": 4.141,
+      "host": "www.temu.com",
+      "resource": "homepage",
+      "status": 200,
+      "media": "text/html; charset=UTF-8",
+      "decodedBytes": 441673,
+      "wireBytes": 444744,
+      "durationMs": 1125.0
+    },
+    {
+      "elapsedSeconds": 10.391,
+      "host": "www.temu.com",
+      "resource": "robots",
+      "status": 200,
+      "media": "text/plain",
+      "decodedBytes": 8239,
+      "wireBytes": 10992,
+      "durationMs": 781.0
+    },
+    {
+      "elapsedSeconds": 11.172,
+      "host": "www.temu.com",
+      "resource": "homepage",
+      "status": 200,
+      "media": "text/html; charset=UTF-8",
+      "decodedBytes": 458856,
+      "wireBytes": 461875,
+      "durationMs": 1188.0
+    },
+    {
+      "elapsedSeconds": 17.719,
+      "host": "www.temu.com",
+      "resource": "robots",
+      "status": 200,
+      "media": "text/plain",
+      "decodedBytes": 8239,
+      "wireBytes": 10992,
+      "durationMs": 484.0
+    },
+    {
+      "elapsedSeconds": 18.203,
+      "host": "www.temu.com",
+      "resource": "homepage",
+      "status": 200,
+      "media": "text/html; charset=UTF-8",
+      "decodedBytes": 458082,
+      "wireBytes": 461052,
+      "durationMs": 1719.0
+    }
+  ]
+}

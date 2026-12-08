@@ -1,0 +1,31 @@
+{
+  "url": "https://www.ebay.com/",
+  "startedUtc": "2026-12-08T08:39:30.862745+00:00",
+  "workerImage": "sha256:85a2c05ad8ccb96cfe3fc1bcc17e9bca854c67a50f251cc80038c3caf9903395",
+  "status": "stopped",
+  "errorType": "Blocked",
+  "error": "The site returned HTTP 403",
+  "durationSeconds": 6.219,
+  "gatewayEvents": [
+    {
+      "elapsedSeconds": 3.782,
+      "host": "www.ebay.com",
+      "resource": "robots",
+      "status": 200,
+      "media": "text/plain",
+      "decodedBytes": 24164,
+      "wireBytes": 24774,
+      "durationMs": 1125.0
+    },
+    {
+      "elapsedSeconds": 4.922,
+      "host": "www.ebay.com",
+      "resource": "homepage",
+      "status": 403,
+      "media": "text/html",
+      "decodedBytes": 1740,
+      "wireBytes": 3445,
+      "durationMs": 453.0
+    }
+  ]
+}

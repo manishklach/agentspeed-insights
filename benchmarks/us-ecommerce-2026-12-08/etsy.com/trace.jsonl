@@ -1,0 +1,3 @@
+{"stream": "gateway", "elapsedSeconds": 5.187, "host": "www.etsy.com", "resource": "robots", "status": 200, "media": "text/plain;charset=UTF-8", "decodedBytes": 55534, "wireBytes": 57282, "durationMs": 797.0}
+{"stream": "gateway", "elapsedSeconds": 6.0, "host": "www.etsy.com", "resource": "homepage", "status": 403, "media": "text/html;charset=utf-8", "decodedBytes": 776, "wireBytes": 2021, "durationMs": 297.0}
+{"stream": "terminal", "status": "stopped", "reason": "The site returned HTTP 403", "durationSeconds": 7.047}
