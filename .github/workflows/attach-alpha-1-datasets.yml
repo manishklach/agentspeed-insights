@@ -1,0 +1,49 @@
+name: Attach AgentSpeed alpha 1 dataset bundles
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/attach-alpha-1-datasets.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: agentspeed-alpha-1-datasets
+  cancel-in-progress: false
+
+jobs:
+  attach:
+    if: github.repository == 'manishklach/agentspeed-insights' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_REPO: manishklach/agentspeed-insights
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: v0.1.0-alpha.1
+      RELEASE_TARGET: 577f235146ccc2fa38e928166eae6cc2b972edb5
+    steps:
+      - name: Rebuild reviewed bundles and upload only matching checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          destination="$(gh release view "$RELEASE_TAG" --json isDraft,targetCommitish --jq 'select(.isDraft == false) | .targetCommitish')"
+          test "$destination" = "$RELEASE_TARGET"
+          asset_dir="$RUNNER_TEMP/agentspeed-datasets"
+          source_dir="$RUNNER_TEMP/agentspeed-source"
+          mkdir -p "$asset_dir" "$source_dir"
+          gh api "repos/$GH_REPO/tarball/$RELEASE_TARGET" | tar -xzf - --strip-components=1 -C "$source_dir"
+          cd "$source_dir"
+          env -u GH_TOKEN python3 tools/package_verified_dataset.py --output "$asset_dir/agentspeed-chromium-fixture.zip"
+          env -u GH_TOKEN python3 tools/package_verified_dataset.py --study local-model --output "$asset_dir/agentspeed-local-model-traces.zip"
+          cd "$asset_dir"
+          sha256sum -c <<'CHECKSUMS'
+          780a7faae5624635fd354250304cb3e38174eee5dcc9de8e91d350d473956a09  agentspeed-chromium-fixture.zip
+          6b293e94fe85b565cb85014e4ceaf939306c1bfcab6dc4261709ebd01f885353  agentspeed-local-model-traces.zip
+          CHECKSUMS
+          for asset in agentspeed-chromium-fixture.zip agentspeed-local-model-traces.zip; do
+            if gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name' | grep -Fxq "$asset"; then
+              echo "$asset already exists; leaving it unchanged."
+            else
+              gh release upload "$RELEASE_TAG" "$asset"
+            fi
+          done
