@@ -48,3 +48,23 @@ class RunTrace:
                     actor="deterministic-ax-reader.v1", task="read-level-one-heading.v1",
                     outcome=outcome, clock="monotonic-ms-from-run-start", events=self.events,
                     droppedEvents=dict(self.dropped))
+
+def run_docs_task(page):
+    """Observe only visible fixture text. Persist the evidence used by the verifier."""
+    from fixtures import DOCS_TASK
+    sections = page.locator("main section:visible")
+    steps = []
+    observed = None
+    for index, section in enumerate(sections.all()):
+        headings = section.locator("h2:visible").all_inner_texts()
+        steps.append({"action": "read-section-heading", "sectionIndex": index, "headings": headings})
+        if headings == ["SDK v2"]:
+            commands = section.locator("code:visible").all_inner_texts()
+            steps.append({"action": "read-install-command", "sectionIndex": index, "commands": commands})
+            if len(commands) == 1:
+                observed = {"section": headings[0], "command": commands[0]}
+            break
+    passed = observed == DOCS_TASK["groundTruth"]
+    return {"pack": "docs-install-fixture.v0.1", "runner": "scripted-docs-reader.v0.1",
+            "task": DOCS_TASK, "steps": steps, "observed": observed, "passed": passed,
+            "failure": None if passed else ("not-found" if observed is None else "grounding-failed")}

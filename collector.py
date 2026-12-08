@@ -1,7 +1,7 @@
-from agent_trace import RunTrace
+from agent_trace import RunTrace, run_docs_task
 from time import monotonic
 from playwright.sync_api import sync_playwright
-from fixtures import PAGES
+from fixtures import DOCS_FIXTURES, PAGES
 from structural import CHECKS
 
 SAMPLE = """() => ({
@@ -63,6 +63,8 @@ def collect(url: str) -> dict:
                     runs.append(dict(trace=trace.finish(page,ax),first=first, ready=ready, actionable=actionable, sample=sample,
                         checks=page.evaluate(CHECKS), dom=page.content(), title=page.title(), main=page.locator("main").count(),
                         nodes=page.locator("*").count(), ax=ax))
+                    if url in DOCS_FIXTURES:
+                        runs[-1]["taskTrial"] = run_docs_task(page)
                 finally:
                     context.close()
             return dict(url=url, rawHtml=html, chromium=browser.version, runs=runs)

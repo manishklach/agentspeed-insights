@@ -185,6 +185,13 @@ function filterMetrics() {
 el("metric-group").addEventListener("change",filterMetrics);
 
 function showTraces(auditId, report, runs) {
+  const trials = runs.map(run => run.taskTrial).filter(Boolean);
+  el("docs-task").hidden = trials.length === 0;
+  if (trials.length) {
+    const passed = trials.filter(trial => trial.passed).length;
+    el("task-completion").textContent = trials[0].task.title + " · verified in " + passed + " of " + trials.length + " cold runs.";
+    el("task-evidence").textContent = JSON.stringify(trials, null, 2);
+  }
   const rows = runs.filter(run => run.trace).map(run => ({
     auditId, protocol: report.protocol, chromium: report.observation.chromium,
     ...run.trace

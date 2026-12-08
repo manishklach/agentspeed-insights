@@ -31,6 +31,8 @@ class DashboardTest(unittest.TestCase):
                     with driver.chromium.launch(chromium_sandbox=True) as browser:
                         page=browser.new_page()
                         page.goto(origin)
+                        if not public:
+                            page.locator("#url").fill("https://fixtures.invalid/docs-install")
                         page.get_by_role("button",name="Analyze page").click()
                         page.get_by_text("Analysis complete.",exact=True).wait_for(timeout=130000)
                         link=page.locator("#download").get_attribute("href")
@@ -43,6 +45,9 @@ class DashboardTest(unittest.TestCase):
                         forbidden=page.request.get(origin+link,headers={"Origin":"https://example.org"})
                         self.assertEqual(forbidden.status,403)
                         self.assertEqual(len(report.json()["observation"]["runs"]),3)
+                        if not public:
+                            self.assertIn("verified in 3 of 3", page.locator("#task-completion").inner_text())
+                            self.assertTrue(all(r["taskTrial"]["passed"] for r in report.json()["observation"]["runs"]))
                         if public:
                             data=report.json()
                             self.assertEqual(len(data["metrics"]),14)
