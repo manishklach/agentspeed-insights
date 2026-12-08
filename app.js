@@ -126,6 +126,45 @@ function renderDiagnostics(runs) {
   }
 }
 
+function grade(score) {
+  return score >= 90 ? "good" : score >= 50 ? "mixed" : "poor";
+}
+
+function scoreRing(score) {
+  const ns = "http://www.w3.org/2000/svg";
+  const ring = document.createElementNS(ns,"svg");
+  ring.setAttribute("viewBox","0 0 100 100");
+  ring.setAttribute("role","img");
+  ring.setAttribute("aria-label",score === null ? "Score unavailable" : score+" out of 100");
+  ring.setAttribute("class","ring "+(score === null ? "" : grade(score)));
+  function circle(color) {
+    const node = document.createElementNS(ns,"circle");
+    for (const [key,value] of Object.entries({cx:50,cy:50,r:43,fill:"none",stroke:color,"stroke-width":7}))
+      node.setAttribute(key,value);
+    ring.append(node);
+    return node;
+  }
+  circle("#e0e6ee");
+  if (score !== null) {
+    const arc = circle("currentColor");
+    arc.setAttribute("pathLength","100");
+    arc.setAttribute("stroke-dasharray",score+" "+(100-score));
+    arc.setAttribute("transform","rotate(-90 50 50)");
+  }
+  const number = document.createElementNS(ns,"text");
+  number.setAttribute("x","50"); number.setAttribute("y","59");
+  number.setAttribute("text-anchor","middle");
+  number.textContent = score === null ? "—" : score;
+  ring.append(number);
+  return ring;
+}
+
+function filterMetrics() {
+  for (const row of document.querySelectorAll("tbody tr"))
+    row.hidden = el("metric-group").value !== "all" && row.dataset.kind !== el("metric-group").value;
+}
+el("metric-group").addEventListener("change",filterMetrics);
+
 async function showReport(auditId) {
   const path = "/v1/audits/"+auditId;
   const report = await api(path+"/report");
@@ -162,32 +201,28 @@ async function showReport(auditId) {
   el("scores").replaceChildren();
   for (const [key,label] of [["aps","Agent PageSpeed"],["aws","Agent Webpage"]]) {
     const card = document.createElement("article");
-    const value = document.createElement("strong");
     const score = report.scores[key];
     const applicable = report.metrics.filter(metric => metric.kind === key && metric.status !== "na");
     const measured = applicable.filter(metric => Number.isFinite(metric.normalized));
     const weight = measured.reduce((sum, metric) => sum + metric.weight, 0);
-    card.append(label);
-    if (score.value !== null) {
-      value.textContent = score.value + " / 100";
-    } else if (weight && score.coverage >= 0.8 && score.reasons?.length === 1 &&
-               score.reasons[0] === "Resource collection incomplete") {
-      const observed = measured.reduce((sum, metric) => sum + metric.weight * metric.normalized, 0) / weight;
-      card.append(document.createElement("br"), "Captured page only");
-      value.textContent = Math.round(observed) + " / 100";
-    } else {
-      value.textContent = "Insufficient evidence";
+    let displayed = score.value;
+    let scope = "Full-page score";
+    if (displayed === null) {
+      scope = "Insufficient evidence";
+      if (weight && score.coverage >= 0.8 && score.reasons?.length === 1 &&
+          score.reasons[0] === "Resource collection incomplete") {
+        displayed = Math.round(measured.reduce((sum,m) => sum + m.weight*m.normalized,0)/weight);
+        scope = "Captured page only";
+      }
     }
-    card.append(value);
-    const shownScore = parseInt(value.textContent,10);
-    if (Number.isFinite(shownScore)) {
-      const gauge=document.createElement("meter");
-      gauge.min=0; gauge.max=100; gauge.low=50; gauge.high=90; gauge.optimum=100;
-      gauge.value=shownScore;
-      gauge.setAttribute("aria-label",label+" score displayed");
-      card.append(gauge);
-    }
-    card.append(Math.round(score.coverage*100)+"% of applicable metric weight scored");
+    const title = document.createElement("h3");
+    title.textContent = label;
+    const caption = document.createElement("span");
+    caption.className = "scope";
+    caption.textContent = scope;
+    const coverage = document.createElement("small");
+    coverage.textContent = Math.round(score.coverage*100)+"% metric coverage";
+    card.append(scoreRing(displayed),title,caption,coverage);
     if (score.value === null) {
       const note = document.createElement("p");
       const missing = applicable.filter(metric => metric.status === "unknown").map(metric => metric.label || metric.id);
@@ -206,8 +241,11 @@ async function showReport(auditId) {
   table.replaceChildren();
   for (const metric of report.metrics) {
     const row = table.insertRow();
+    row.dataset.kind = metric.kind;
     for (const cell of [metric.label || metric.id,metric.raw === null ? metric.status : metric.raw.toFixed(2)+" "+metric.unit,metric.normalized?.toFixed(1) ?? "—",metric.remediation ?? "—"]) row.insertCell().textContent=cell;
+    if (Number.isFinite(metric.normalized)) row.cells[2].className="grade "+grade(metric.normalized);
   }
+  filterMetrics();
   el("limitations").textContent=(report.limitations || []).join(". ");
   el("raw").textContent = JSON.stringify(report,null,2);
   el("download").href = path+"/export";

@@ -1,2 +1,32 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AgentSpeed Insights</title><link rel="stylesheet" href="/style.css"><main><header>AgentSpeed Insights</header><h1>Page readiness for AI agents</h1><p>Audit a URL to see whether an agent can reach the page, how quickly it can read the content, and which changes would make the page easier to use.</p><form><label for="url">Controlled fixture URL</label><input id="url" list="fixtures" required type="text" inputmode="url" autocapitalize="none" spellcheck="false"><datalist id="fixtures"></datalist><button>Analyze page</button></form><p id="status" role="status"></p><section id="access" hidden><h2>Page access</h2><p id="access-summary"></p></section><section id="result" hidden><h2>Website readiness</h2><p id="version"></p><div id="scores"></div><nav aria-label="Report sections"><a href="#lab">Lab performance</a><a href="#agent-checks">Agent diagnostics</a><a href="#opportunities">Opportunities</a><a href="#measurements">All metrics</a></nav><h2 id="lab">Desktop lab performance</h2><p>Local Chromium measurements through the end of capture. Browser navigation timings exclude the gateway's initial document fetch.</p><div id="lab-values" class="metric-grid"></div><h2 id="agent-checks">Agent diagnostics</h2><p>Inspect the evidence behind navigation, interaction, and data extraction checks.</p><div id="check-list"></div><h2 id="opportunities">Priority improvements</h2><ol id="priorities"></ol><h2>Content delivery</h2><dl id="agent-reading"></dl><h2 id="measurements">Measurement details</h2><p id="limitations"></p><table><thead><tr><th>Metric</th><th>Median</th><th>Score</th><th>Recommendation</th></tr></thead><tbody></tbody></table><details><summary>Browser observations and per-run measurements</summary><pre id="raw"></pre></details><a id="download">Download JSON report</a><h2>Compare with baseline</h2><select id="baseline" aria-label="Baseline audit"></select><button id="compare">Compare</button><pre id="delta"></pre></section></main><script src="/app.js"></script></html>
-
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AgentSpeed Insights</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="mast"><div class="wrap brand"><span class="mark" aria-hidden="true">≋</span>AgentSpeed <span>Insights</span></div></header>
+<div class="hero"><div class="wrap">
+  <h1>Page readiness for AI agents</h1>
+  <p>Measure how easily agents can reach, read, and use your page.</p>
+  <form><label for="url">Webpage URL</label><div class="entry"><input id="url" list="fixtures" required type="text" inputmode="url" autocapitalize="none" spellcheck="false"><datalist id="fixtures"></datalist><button>Analyze page</button></div></form>
+</div></div>
+<main class="wrap">
+  <p id="status" role="status"></p>
+  <section id="access" class="access" hidden><h2>Page access</h2><p id="access-summary"></p></section>
+  <section id="result" hidden>
+    <div class="heading"><div><h2>Website readiness</h2><p id="version"></p></div><a id="download" class="export">Download JSON report</a></div>
+    <div id="scores"></div>
+    <nav aria-label="Report sections"><a href="#lab">Lab performance</a><a href="#agent-checks">Agent diagnostics</a><a href="#opportunities">Opportunities</a><a href="#measurements">All metrics</a></nav>
+    <section class="panel"><h2 id="lab">Desktop lab performance</h2><p>Local Chromium timings across three runs. Navigation timings exclude the initial gateway fetch.</p><div id="lab-values" class="metric-grid"></div></section>
+    <div class="columns"><section class="panel"><h2 id="opportunities">Priority improvements</h2><ol id="priorities"></ol></section>
+    <section class="panel"><h2 id="agent-checks">Agent diagnostics</h2><div id="check-list"></div></section></div>
+    <section class="panel"><h2>Content delivery</h2><dl id="agent-reading"></dl></section>
+    <section class="panel"><h2 id="measurements">Measurement details</h2><p id="limitations"></p><label for="metric-group">Show metrics</label><select id="metric-group"><option value="all">All metrics</option><option value="aps">Agent PageSpeed</option><option value="aws">Agent Webpage</option></select><div class="table-wrap"><table><thead><tr><th>Metric</th><th>Median</th><th>Score</th><th>Recommendation</th></tr></thead><tbody></tbody></table></div><details><summary>Browser observations and per-run measurements</summary><pre id="raw"></pre></details></section>
+    <section class="panel"><h2>Compare with baseline</h2><select id="baseline" aria-label="Baseline audit"></select><button id="compare">Compare</button><pre id="delta"></pre></section>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body></html>
