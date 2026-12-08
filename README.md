@@ -19,6 +19,8 @@ Start with the [verified Chromium study](benchmarks/verified-chromium-2026-12-08
 - [Local-model dataset](benchmarks/verified-local-model-2026-12-08/DATASET_CARD.md)
 - [v0.1.0-alpha.1 release notes](docs/releases/v0.1.0-alpha.1.md)
 
+- [Roadmap for conformance, trace collection, and adoption](docs/STANDARD_ROADMAP.md)
+
 ## First audit in fixture mode
 
 Use Python 3.11. The commands below use PowerShell from the project root.
@@ -122,3 +124,7 @@ Declared AI share is the number of visible words under a publisher's `data-conte
 Use **Run fixture comparison** in the dashboard, or run `python verified_benchmark.py run --trace verified-attempts.jsonl` without browser dependencies. This separate scripted fixture measures correct completions within budget on two page variants and exports replayable evidence. It does not measure model performance. See the [benchmark guide](docs/VERIFIED_BENCHMARK.md) for the tasks, expected controls, and replay command.
 
 For an isolated Chromium run of the same tasks, use `python verified_browser.py run --trace chromium-fixture.jsonl`. The [benchmark guide](docs/VERIFIED_BENCHMARK.md#chromium-and-optional-model-profile) explains the optional model profile, provider usage, and how to interpret the paired APS/AWS and task measurements.
+
+## License
+
+Original software, source fixtures, and associated documentation are available under the [MIT License](LICENSE). Benchmark archives and dataset bundles have separate [data rights and publication terms](benchmarks/DATA-RIGHTS.md). [Third-party notices](THIRD_PARTY_NOTICES.md) cover the vendored Chromium profile; third-party dependencies and model weights retain their own terms.
