@@ -1,11 +1,12 @@
 """Render an eligible document with read-only resources supplied by the host broker.
 
 The renderer has no network device other than loopback. All resource bytes enter
-through stdin. The worker emits numeric diagnostics only for public inputs.
+through stdin. Public evidence uses authored product facts and aggregate observations.
 """
 import base64
 import json
 import sys
+from product_evidence import Evidence
 from task_pack import run_pack
 from agent_trace import RunTrace
 from time import monotonic
@@ -77,11 +78,13 @@ def live(url):
                     page.goto(final_url,wait_until="commit",timeout=20000)
                     if initial["html"] is None: raise ValueError("Document unavailable")
                     first=ready=action=None
+                    evidence = Evidence(final_url, start)
                     previous=None
                     total_at_ready=wire_at_ready=None
                     while monotonic()-start<20:
                         if page.locator("*").count()>100000: raise ValueError("DOM budget")
-                        sample=page.evaluate(SAMPLE)
+                        evidence.sample(page)
+                        sample = page.evaluate(SAMPLE)
                         now=(monotonic()-start)*1000
                         if action is None and page.evaluate(ACTIONABLE):
                             action=now
@@ -110,7 +113,7 @@ def live(url):
                     counters={m["name"]:m["value"] for m in cdp.send("Performance.getMetrics")["metrics"]}
                     for source,key in (("ScriptDuration","scriptMs"),("TaskDuration","taskMs")):
                         timings[key]=1000*counters[source] if source in counters else None
-                    runs.append(dict(trace=trace.finish(page,ax),labPerformance=timings,values=values,bodyBytesAtReady=total_at_ready,denied=initial["denied"],
+                    runs.append(dict(productEvidence=evidence.finish(page),trace=trace.finish(page,ax),labPerformance=timings,values=values,bodyBytesAtReady=total_at_ready,denied=initial["denied"],
                                      checks=run["checks"],buttonCount=run["checks"]["controlCount"]))
                     if index == 0 and final_url == url:
                         pack = run_pack(page, url)

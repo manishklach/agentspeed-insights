@@ -2,7 +2,7 @@ FROM mcr.microsoft.com/playwright/python:v1.58.0-noble@sha256:678457c4c323b981d8
 WORKDIR /opt/agentspeed
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-COPY task_pack.py agent_trace.py collector.py structural.py awps.py public_scoring.py rules.py live.py fixtures.py scoring.py worker.py ./
+COPY product_evidence.py task_pack.py agent_trace.py collector.py structural.py awps.py public_scoring.py rules.py live.py fixtures.py scoring.py worker.py ./
 USER pwuser
 ENTRYPOINT ["python","-B","worker.py"]
 

@@ -48,3 +48,16 @@ document.querySelector('#search').onclick = () => {
 document.querySelector('#response').textContent = document.querySelector('#query').value === 'install'
 ? 'Installation guide' : 'No results. Try install'; };
 </script>""")
+
+from product_evidence import FIXTURE as BOOK_FIXTURE, PARTIAL as PARTIAL_BOOK_FIXTURE
+
+BOOK_BODY = """<main><section class="product_main"><h1>A Light in the Attic</h1>
+<p class="price_color">£51.77</p><p class="availability">In stock (22 available)</p></section>
+<div id="product_gallery"><img width="64" height="64" alt="A Light in the Attic"
+src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjMjQ2OGFjIi8+PC9zdmc+"></div>
+<table><tr><th>UPC</th><td>a897fe39b1053632</td></tr><tr><th>Product Type</th><td>Books</td></tr></table>
+<script type="application/ld+json">{"@type":"Book","name":"A Light in the Attic"}</script>
+<p data-content-origin="ai-generated">A sample generated product description.</p>
+<p data-content-origin="human-authored">Sample editorial note.</p></main>"""
+PAGES[BOOK_FIXTURE] = page(BOOK_BODY)
+PAGES[PARTIAL_BOOK_FIXTURE] = page(BOOK_BODY.replace("22 available","2 available"))

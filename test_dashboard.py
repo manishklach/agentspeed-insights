@@ -20,10 +20,13 @@ class DashboardTest(unittest.TestCase):
     def test_core_task_pack(self):
         self.exercise(False, core=True)
 
-    def exercise(self, public, core=False):
+    def test_product_evidence_to_export(self):
+        self.exercise(False, product=True)
+
+    def exercise(self, public, core=False, product=False):
         origin = "http://127.0.0.1:8765"
         with tempfile.TemporaryDirectory() as folder:
-            for name in ("task_pack.py","server.py","agent_trace.py","fixtures.py","public_worker.py","transport.py","wire.py","broker.py","supervisor.py","isolated.py","chromium-seccomp.json","collector.py","awps.py","structural.py","scoring.py","index.html","style.css","app.js"):
+            for name in ("product_evidence.py","task_pack.py","server.py","agent_trace.py","fixtures.py","public_worker.py","transport.py","wire.py","broker.py","supervisor.py","isolated.py","chromium-seccomp.json","collector.py","awps.py","structural.py","scoring.py","index.html","style.css","app.js"):
                 copy(Path(__file__).parent/name,folder)
             server = subprocess.Popen([sys.executable,"server.py"],cwd=folder,stdout=subprocess.PIPE,text=True,
                 env={**os.environ,"AGENTSPEED_PORT":"0","AGENTSPEED_PUBLIC":str(int(public))})
@@ -34,7 +37,9 @@ class DashboardTest(unittest.TestCase):
                     with driver.chromium.launch(chromium_sandbox=True) as browser:
                         page=browser.new_page()
                         page.goto(origin)
-                        if not public:
+                        if product:
+                            page.locator("#url").fill("https://fixtures.invalid/product-detail-partial")
+                        elif not public:
                             page.locator("#url").fill("https://fixtures.invalid/task-lab" if core else "https://fixtures.invalid/docs-install")
                         page.get_by_role("button",name="Analyze page").click()
                         page.get_by_text("Analysis complete.",exact=True).wait_for(timeout=130000)
@@ -57,7 +62,23 @@ class DashboardTest(unittest.TestCase):
                             self.assertEqual(sum(pack["tokenWaterfall"].values()), sum(t["tokens"] for t in pack["tasks"]))
                             detail = page.request.get(origin+f"/v1/task-audits/{uid}/tasks/"+pack["tasks"][0]["taskId"])
                             self.assertEqual(detail.json(),pack["tasks"][0])
-                        if not public and not core:
+                        if product:
+                            delta=page.request.get(origin+f"/v1/compare?baseline={uid}&candidate={uid}&provenance=1")
+                            self.assertEqual(delta.json()["declaredAIShare"],0)
+                            self.assertIn("80/100",page.locator("#evidence-scores").inner_text())
+                            page.get_by_text("Price and currency \u00b7 Verified",exact=True).click()
+                            self.assertIn(".price_color",page.locator("#evidence-facts").inner_text())
+                            for run in report.json()["observation"]["runs"]:
+                                e = run["productEvidence"]
+                                self.assertEqual(e["understanding"],80)
+                                self.assertFalse(e["complete"])
+                                self.assertIsNotNone(e["firstProductPictureMs"])
+                                self.assertTrue(e["visualCheck"]["passed"])
+                                self.assertIsNotNone(e["firstVerifiedAltMs"])
+                                self.assertIsNotNone(e["firstStructuredNameMs"])
+                                self.assertEqual(e["provenance"]["counts"]["ai"],5)
+                                self.assertGreater(e["provenance"]["counts"]["unknown"],0)
+                        if not public and not core and not product:
                             self.assertIn("verified in 3 of 3", page.locator("#task-completion").inner_text())
                             self.assertTrue(all(r["taskTrial"]["passed"] for r in report.json()["observation"]["runs"]))
                         if public:

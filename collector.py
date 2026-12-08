@@ -1,3 +1,4 @@
+from product_evidence import Evidence
 from task_pack import run_pack
 from agent_trace import RunTrace, run_docs_task
 from time import monotonic
@@ -42,9 +43,11 @@ def collect(url: str) -> dict:
                     trace=RunTrace(index,start)
                     trace.event("navigation-start", mode="offline-fixture")
                     page.set_content(html, timeout=5000)
+                    evidence = Evidence(url, start)
                     previous = None
                     first = ready = actionable = None
                     while monotonic() - start < 5:
+                        evidence.sample(page)
                         sample = page.evaluate(SAMPLE)
                         stamp = (monotonic() - start) * 1000
                         if actionable is None and page.evaluate(ACTIONABLE):
@@ -61,7 +64,7 @@ def collect(url: str) -> dict:
                         previous = (sample, stamp) if usable else None
                         page.wait_for_timeout(250)
                     ax = context.new_cdp_session(page).send("Accessibility.getFullAXTree")["nodes"]
-                    runs.append(dict(trace=trace.finish(page,ax),first=first, ready=ready, actionable=actionable, sample=sample,
+                    runs.append(dict(productEvidence=evidence.finish(page),trace=trace.finish(page,ax),first=first, ready=ready, actionable=actionable, sample=sample,
                         checks=page.evaluate(CHECKS), dom=page.content(), title=page.title(), main=page.locator("main").count(),
                         nodes=page.locator("*").count(), ax=ax))
                     if url in DOCS_FIXTURES:

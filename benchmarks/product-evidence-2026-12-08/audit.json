@@ -1,0 +1,1255 @@
+{
+  "protocol": "brokered-dom-experimental-0.3",
+  "profile": "dom",
+  "scores": {
+    "aps": {
+      "coverage": 1.0,
+      "value": 39,
+      "reasons": []
+    },
+    "aws": {
+      "coverage": 1.0,
+      "value": 93,
+      "reasons": []
+    }
+  },
+  "metrics": [
+    {
+      "id": "APS-01",
+      "kind": "aps",
+      "weight": 15,
+      "raw": 17889.633422000003,
+      "normalized": 0,
+      "values": [
+        18453.45513500001,
+        17297.053769000002,
+        17889.633422000003
+      ],
+      "status": "measured",
+      "reason": null,
+      "good": 500,
+      "poor": 5000,
+      "unit": "ms",
+      "label": "First readable text or actionable control",
+      "remediation": "Render essential content in the initial document."
+    },
+    {
+      "id": "APS-02",
+      "kind": "aps",
+      "weight": 20,
+      "raw": 17889.633422000003,
+      "normalized": 0,
+      "values": [
+        18453.45513500001,
+        17297.053769000002,
+        17889.633422000003
+      ],
+      "status": "measured",
+      "reason": null,
+      "good": 1000,
+      "poor": 8000,
+      "unit": "ms",
+      "label": "Semantic readiness",
+      "remediation": "Reduce changes to headings and controls during initial rendering."
+    },
+    {
+      "id": "APS-03",
+      "kind": "aps",
+      "weight": 15,
+      "raw": 17889.633422000003,
+      "normalized": 0,
+      "values": [
+        18453.45513500001,
+        17297.053769000002,
+        17889.633422000003
+      ],
+      "status": "measured",
+      "reason": null,
+      "good": 1000,
+      "poor": 8000,
+      "unit": "ms",
+      "label": "Actionable readiness",
+      "remediation": "Expose a visible, named control as soon as it can be used."
+    },
+    {
+      "id": "APS-04",
+      "kind": "aps",
+      "weight": 20,
+      "raw": 284.4155844155844,
+      "normalized": 81.31641086186542,
+      "values": [
+        284.4155844155844,
+        284.4155844155844,
+        284.4155844155844
+      ],
+      "status": "measured",
+      "reason": null,
+      "good": 120,
+      "poor": 1000,
+      "unit": "tokens/100",
+      "label": "Observation token cost",
+      "remediation": "Remove repeated labels and redundant semantic wrappers."
+    },
+    {
+      "id": "APS-05",
+      "kind": "aps",
+      "weight": 10,
+      "raw": 527.927734375,
+      "normalized": 85.24387122844827,
+      "values": [
+        527.927734375,
+        527.927734375,
+        527.927734375
+      ],
+      "status": "measured",
+      "reason": null,
+      "good": 100,
+      "poor": 3000,
+      "unit": "KiB",
+      "label": "Transfer to readiness",
+      "remediation": "Reduce bytes required before the main content stabilizes."
+    },
+    {
+      "id": "APS-06",
+      "kind": "aps",
+      "weight": 10,
+      "raw": 1.0,
+      "normalized": 100,
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "status": "measured",
+      "reason": null,
+      "good": 1,
+      "poor": 0,
+      "unit": "ratio",
+      "label": "Initial content coverage",
+      "remediation": null
+    },
+    {
+      "id": "APS-07",
+      "kind": "aps",
+      "weight": 10,
+      "raw": null,
+      "normalized": null,
+      "values": [
+        null,
+        null,
+        null
+      ],
+      "status": "na",
+      "reason": "No authorized interaction in the public protocol",
+      "good": 100,
+      "poor": 2000,
+      "unit": "ms",
+      "label": "Safe interaction latency",
+      "remediation": null
+    },
+    {
+      "id": "AWS-01",
+      "kind": "aws",
+      "weight": 20,
+      "raw": 0.75,
+      "normalized": 75.0,
+      "values": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "status": "measured",
+      "reason": null,
+      "good": 1,
+      "poor": 0,
+      "unit": "ratio",
+      "label": "Semantic structure",
+      "remediation": "Review the title, main landmark and heading order."
+    },
+    {
+      "id": "AWS-02",
+      "kind": "aws",
+      "weight": 10,
+      "raw": 1,
+      "normalized": 100,
+      "values": [
+        1,
+        1,
+        1
+      ],
+      "status": "measured",
+      "reason": null,
+      "good": 1,
+      "poor": 0,
+      "unit": "ratio",
+      "label": "Discoverability",
+      "remediation": null
+    },
+    {
+      "id": "AWS-03",
+      "kind": "aws",
+      "weight": 15,
+      "raw": 1,
+      "normalized": 100,
+      "values": [
+        1,
+        1,
+        1
+      ],
+      "status": "measured",
+      "reason": null,
+      "good": 1,
+      "poor": 0,
+      "unit": "ratio",
+      "label": "Link clarity",
+      "remediation": null
+    },
+    {
+      "id": "AWS-04",
+      "kind": "aws",
+      "weight": 20,
+      "raw": 1,
+      "normalized": 100,
+      "values": [
+        1,
+        1,
+        1
+      ],
+      "status": "measured",
+      "reason": null,
+      "good": 1,
+      "poor": 0,
+      "unit": "ratio",
+      "label": "Control actionability",
+      "remediation": null
+    },
+    {
+      "id": "AWS-05",
+      "kind": "aws",
+      "weight": 10,
+      "raw": null,
+      "normalized": null,
+      "values": [
+        null,
+        null,
+        null
+      ],
+      "status": "na",
+      "reason": "No applicable elements observed",
+      "good": 1,
+      "poor": 0,
+      "unit": "ratio",
+      "label": "Structured data",
+      "remediation": null
+    },
+    {
+      "id": "AWS-06",
+      "kind": "aws",
+      "weight": 15,
+      "raw": null,
+      "normalized": null,
+      "values": [
+        null,
+        null,
+        null
+      ],
+      "status": "na",
+      "reason": "No applicable elements observed",
+      "good": 1,
+      "poor": 0,
+      "unit": "ratio",
+      "label": "State observability",
+      "remediation": null
+    },
+    {
+      "id": "AWS-07",
+      "kind": "aws",
+      "weight": 10,
+      "raw": 1,
+      "normalized": 100,
+      "values": [
+        1,
+        1,
+        1
+      ],
+      "status": "measured",
+      "reason": null,
+      "good": 1,
+      "poor": 0,
+      "unit": "ratio",
+      "label": "Ambiguity and recovery",
+      "remediation": null
+    }
+  ],
+  "observation": {
+    "chromium": "145.0.7632.6",
+    "runs": [
+      {
+        "productEvidence": {
+          "protocol": "product-evidence.v1",
+          "measuredAt": "2026-12-08T08:51:49.787738+00:00",
+          "visualCheck": null,
+          "facts": [
+            {
+              "label": "Product name",
+              "passed": true,
+              "firstSeenMs": 18440.6,
+              "citation": {
+                "selector": ".product_main h1",
+                "url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+                "verifiedText": "A Light in the Attic"
+              }
+            },
+            {
+              "label": "Price and currency",
+              "passed": true,
+              "firstSeenMs": 18440.6,
+              "citation": {
+                "selector": ".product_main .price_color",
+                "url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+                "verifiedText": "\u00a351.77"
+              }
+            },
+            {
+              "label": "Stock and quantity",
+              "passed": true,
+              "firstSeenMs": 18440.6,
+              "citation": {
+                "selector": ".product_main .availability",
+                "url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+                "verifiedText": "In stock (22 available)"
+              }
+            },
+            {
+              "label": "Product identifier",
+              "passed": true,
+              "firstSeenMs": 18440.6,
+              "citation": {
+                "selector": "tr",
+                "url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+                "verifiedText": "a897fe39b1053632",
+                "rowHeader": "UPC"
+              }
+            },
+            {
+              "label": "Product type",
+              "passed": true,
+              "firstSeenMs": 18440.6,
+              "citation": {
+                "selector": "tr",
+                "url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+                "verifiedText": "Books",
+                "rowHeader": "Product Type"
+              }
+            }
+          ],
+          "understanding": 100,
+          "complete": true,
+          "firstEvidenceMs": 18440.6,
+          "firstPictureMs": 18440.6,
+          "firstProductPictureMs": 18440.6,
+          "firstVerifiedAltMs": 18440.6,
+          "firstStructuredNameMs": null,
+          "productImageSelector": "#product_gallery img",
+          "provenance": {
+            "counts": {
+              "ai": 0,
+              "human": 0,
+              "unknown": 256
+            },
+            "complete": true,
+            "visibleWords": 256,
+            "declaredAIShare": 0.0
+          }
+        },
+        "trace": {
+          "schema": "agentspeed.run-trace.v1",
+          "traceId": "216a8add177a46a5aa95b825873bb236",
+          "runIndex": 0,
+          "actor": "deterministic-ax-reader.v1",
+          "task": "read-level-one-heading.v1",
+          "outcome": "passed",
+          "clock": "monotonic-ms-from-run-start",
+          "events": [
+            {
+              "seq": 0,
+              "elapsedMs": 0.04,
+              "kind": "navigation-start",
+              "data": {
+                "mode": "brokered"
+              }
+            },
+            {
+              "seq": 1,
+              "elapsedMs": 2471.72,
+              "kind": "document-received",
+              "data": {
+                "redirected": false,
+                "bodyBytes": 9279
+              }
+            },
+            {
+              "seq": 2,
+              "elapsedMs": 2539.49,
+              "kind": "resource",
+              "data": {
+                "resourceType": "document",
+                "decision": "allowed",
+                "bodyBytes": 9279
+              }
+            },
+            {
+              "seq": 3,
+              "elapsedMs": 4721.98,
+              "kind": "resource",
+              "data": {
+                "resourceType": "stylesheet",
+                "decision": "allowed",
+                "bodyBytes": 215100
+              }
+            },
+            {
+              "seq": 4,
+              "elapsedMs": 6292.44,
+              "kind": "resource",
+              "data": {
+                "resourceType": "stylesheet",
+                "decision": "allowed",
+                "bodyBytes": 12351
+              }
+            },
+            {
+              "seq": 5,
+              "elapsedMs": 7485.66,
+              "kind": "resource",
+              "data": {
+                "resourceType": "stylesheet",
+                "decision": "allowed",
+                "bodyBytes": 352
+              }
+            },
+            {
+              "seq": 6,
+              "elapsedMs": 8950.26,
+              "kind": "resource",
+              "data": {
+                "resourceType": "image",
+                "decision": "allowed",
+                "bodyBytes": 31047
+              }
+            },
+            {
+              "seq": 7,
+              "elapsedMs": 10312.49,
+              "kind": "resource",
+              "data": {
+                "resourceType": "script",
+                "decision": "allowed",
+                "bodyBytes": 31819
+              }
+            },
+            {
+              "seq": 8,
+              "elapsedMs": 11811.98,
+              "kind": "resource",
+              "data": {
+                "resourceType": "script",
+                "decision": "allowed",
+                "bodyBytes": 13966
+              }
+            },
+            {
+              "seq": 9,
+              "elapsedMs": 13522.21,
+              "kind": "resource",
+              "data": {
+                "resourceType": "script",
+                "decision": "allowed",
+                "bodyBytes": 55331
+              }
+            },
+            {
+              "seq": 10,
+              "elapsedMs": 14915.9,
+              "kind": "resource",
+              "data": {
+                "resourceType": "script",
+                "decision": "allowed",
+                "bodyBytes": 31995
+              }
+            },
+            {
+              "seq": 11,
+              "elapsedMs": 16521.86,
+              "kind": "resource",
+              "data": {
+                "resourceType": "font",
+                "decision": "allowed",
+                "bodyBytes": 43572
+              }
+            },
+            {
+              "seq": 12,
+              "elapsedMs": 18437.01,
+              "kind": "resource",
+              "data": {
+                "resourceType": "script",
+                "decision": "allowed",
+                "bodyBytes": 92629
+              }
+            },
+            {
+              "seq": 13,
+              "elapsedMs": 18552.1,
+              "kind": "sample",
+              "data": {
+                "textChars": 1492,
+                "headings": 3,
+                "buttons": 0,
+                "actionable": true,
+                "usable": true,
+                "stable": false
+              }
+            },
+            {
+              "seq": 14,
+              "elapsedMs": 18823.63,
+              "kind": "sample",
+              "data": {
+                "textChars": 1492,
+                "headings": 3,
+                "buttons": 0,
+                "actionable": true,
+                "usable": true,
+                "stable": true
+              }
+            },
+            {
+              "seq": 15,
+              "elapsedMs": 18952.47,
+              "kind": "observe",
+              "data": {
+                "representation": "accessibility-tree",
+                "nodes": 179,
+                "levelOneHeadings": 1
+              }
+            },
+            {
+              "seq": 16,
+              "elapsedMs": 18952.48,
+              "kind": "select",
+              "data": {
+                "strategy": "first-level-one-heading",
+                "selected": true,
+                "backendNodeId": 55,
+                "answerChars": 20
+              }
+            },
+            {
+              "seq": 17,
+              "elapsedMs": 19065.88,
+              "kind": "verify",
+              "data": {
+                "oracle": "single-visible-html-h1",
+                "visibleH1Count": 1,
+                "outcome": "passed"
+              }
+            }
+          ],
+          "droppedEvents": {}
+        },
+        "labPerformance": {
+          "fcpMs": 5564,
+          "domReadyMs": 16086.800000000017,
+          "scriptMs": 194.78599999999997,
+          "taskMs": 1246.756
+        },
+        "values": {
+          "APS-01": 18453.45513500001,
+          "APS-02": 18453.45513500001,
+          "APS-03": 18453.45513500001,
+          "APS-04": 284.4155844155844,
+          "APS-05": 527.927734375,
+          "APS-06": 1.0,
+          "APS-07": null,
+          "AWS-01": 0.75,
+          "AWS-02": 1,
+          "AWS-03": 1,
+          "AWS-04": 1,
+          "AWS-05": null,
+          "AWS-06": null,
+          "AWS-07": 1
+        },
+        "bodyBytesAtReady": 537441,
+        "denied": 0,
+        "checks": {
+          "markdownAlternates": 0,
+          "controlCount": 4,
+          "structuredCount": 0,
+          "stateCount": 0,
+          "recoveryCount": 4,
+          "linkCount": 4,
+          "requiredSemantics": null,
+          "hitTest": 1,
+          "uniqueLinks": 1,
+          "destinations": 1,
+          "navigation": null,
+          "structuredParse": null,
+          "structuredIdentity": null,
+          "structuredVisibleName": null,
+          "inputLabels": null,
+          "explicitState": null,
+          "errorGuidance": null,
+          "dialogDismiss": null
+        },
+        "buttonCount": 4
+      },
+      {
+        "productEvidence": {
+          "protocol": "product-evidence.v1",
+          "measuredAt": "2026-12-08T08:52:07.883571+00:00",
+          "visualCheck": null,
+          "facts": [
+            {
+              "label": "Product name",
+              "passed": true,
+              "firstSeenMs": 17288.2,
+              "citation": {
+                "selector": ".product_main h1",
+                "url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+                "verifiedText": "A Light in the Attic"
+              }
+            },
+            {
+              "label": "Price and currency",
+              "passed": true,
+              "firstSeenMs": 17288.2,
+              "citation": {
+                "selector": ".product_main .price_color",
+                "url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+                "verifiedText": "\u00a351.77"
+              }
+            },
+            {
+              "label": "Stock and quantity",
+              "passed": true,
+              "firstSeenMs": 17288.2,
+              "citation": {
+                "selector": ".product_main .availability",
+                "url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+                "verifiedText": "In stock (22 available)"
+              }
+            },
+            {
+              "label": "Product identifier",
+              "passed": true,
+              "firstSeenMs": 17288.2,
+              "citation": {
+                "selector": "tr",
+                "url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+                "verifiedText": "a897fe39b1053632",
+                "rowHeader": "UPC"
+              }
+            },
+            {
+              "label": "Product type",
+              "passed": true,
+              "firstSeenMs": 17288.2,
+              "citation": {
+                "selector": "tr",
+                "url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+                "verifiedText": "Books",
+                "rowHeader": "Product Type"
+              }
+            }
+          ],
+          "understanding": 100,
+          "complete": true,
+          "firstEvidenceMs": 17288.2,
+          "firstPictureMs": 17288.2,
+          "firstProductPictureMs": 17288.2,
+          "firstVerifiedAltMs": 17288.2,
+          "firstStructuredNameMs": null,
+          "productImageSelector": "#product_gallery img",
+          "provenance": {
+            "counts": {
+              "ai": 0,
+              "human": 0,
+              "unknown": 256
+            },
+            "complete": true,
+            "visibleWords": 256,
+            "declaredAIShare": 0.0
+          }
+        },
+        "trace": {
+          "schema": "agentspeed.run-trace.v1",
+          "traceId": "d9692d37791a4755ab446f9d74d0d7a0",
+          "runIndex": 1,
+          "actor": "deterministic-ax-reader.v1",
+          "task": "read-level-one-heading.v1",
+          "outcome": "passed",
+          "clock": "monotonic-ms-from-run-start",
+          "events": [
+            {
+              "seq": 0,
+              "elapsedMs": 0.04,
+              "kind": "navigation-start",
+              "data": {
+                "mode": "brokered"
+              }
+            },
+            {
+              "seq": 1,
+              "elapsedMs": 2028.34,
+              "kind": "document-received",
+              "data": {
+                "redirected": false,
+                "bodyBytes": 9279
+              }
+            },
+            {
+              "seq": 2,
+              "elapsedMs": 2076.04,
+              "kind": "resource",
+              "data": {
+                "resourceType": "document",
+                "decision": "allowed",
+                "bodyBytes": 9279
+              }
+            },
+            {
+              "seq": 3,
+              "elapsedMs": 4225.06,
+              "kind": "resource",
+              "data": {
+                "resourceType": "stylesheet",
+                "decision": "allowed",
+                "bodyBytes": 215100
+              }
+            },
+            {
+              "seq": 4,
+              "elapsedMs": 5677.59,
+              "kind": "resource",
+              "data": {
+                "resourceType": "stylesheet",
+                "decision": "allowed",
+                "bodyBytes": 12351
+              }
+            },
+            {
+              "seq": 5,
+              "elapsedMs": 6722.47,
+              "kind": "resource",
+              "data": {
+                "resourceType": "stylesheet",
+                "decision": "allowed",
+                "bodyBytes": 352
+              }
+            },
+            {
+              "seq": 6,
+              "elapsedMs": 8013.26,
+              "kind": "resource",
+              "data": {
+                "resourceType": "image",
+                "decision": "allowed",
+                "bodyBytes": 31047
+              }
+            },
+            {
+              "seq": 7,
+              "elapsedMs": 9284.36,
+              "kind": "resource",
+              "data": {
+                "resourceType": "script",
+                "decision": "allowed",
+                "bodyBytes": 31819
+              }
+            },
+            {
+              "seq": 8,
+              "elapsedMs": 10718.09,
+              "kind": "resource",
+              "data": {
+                "resourceType": "script",
+                "decision": "allowed",
+                "bodyBytes": 13966
+              }
+            },
+            {
+              "seq": 9,
+              "elapsedMs": 12408.91,
+              "kind": "resource",
+              "data": {
+                "resourceType": "script",
+                "decision": "allowed",
+                "bodyBytes": 55331
+              }
+            },
+            {
+              "seq": 10,
+              "elapsedMs": 13859.06,
+              "kind": "resource",
+              "data": {
+                "resourceType": "script",
+                "decision": "allowed",
+                "bodyBytes": 31995
+              }
+            },
+            {
+              "seq": 11,
+              "elapsedMs": 15446.85,
+              "kind": "resource",
+              "data": {
+                "resourceType": "font",
+                "decision": "allowed",
+                "bodyBytes": 43572
+              }
+            },
+            {
+              "seq": 12,
+              "elapsedMs": 17283.09,
+              "kind": "resource",
+              "data": {
+                "resourceType": "script",
+                "decision": "allowed",
+                "bodyBytes": 92629
+              }
+            },
+            {
+              "seq": 13,
+              "elapsedMs": 17392.89,
+              "kind": "sample",
+              "data": {
+                "textChars": 1492,
+                "headings": 3,
+                "buttons": 0,
+                "actionable": true,
+                "usable": true,
+                "stable": false
+              }
+            },
+            {
+              "seq": 14,
+              "elapsedMs": 17664.02,
+              "kind": "sample",
+              "data": {
+                "textChars": 1492,
+                "headings": 3,
+                "buttons": 0,
+                "actionable": true,
+                "usable": true,
+                "stable": true
+              }
+            },
+            {
+              "seq": 15,
+              "elapsedMs": 17824.34,
+              "kind": "observe",
+              "data": {
+                "representation": "accessibility-tree",
+                "nodes": 179,
+                "levelOneHeadings": 1
+              }
+            },
+            {
+              "seq": 16,
+              "elapsedMs": 17824.34,
+              "kind": "select",
+              "data": {
+                "strategy": "first-level-one-heading",
+                "selected": true,
+                "backendNodeId": 55,
+                "answerChars": 20
+              }
+            },
+            {
+              "seq": 17,
+              "elapsedMs": 17945.64,
+              "kind": "verify",
+              "data": {
+                "oracle": "single-visible-html-h1",
+                "visibleH1Count": 1,
+                "outcome": "passed"
+              }
+            }
+          ],
+          "droppedEvents": {}
+        },
+        "labPerformance": {
+          "fcpMs": 4920,
+          "domReadyMs": 15398.100000000006,
+          "scriptMs": 154.06300000000002,
+          "taskMs": 784.644
+        },
+        "values": {
+          "APS-01": 17297.053769000002,
+          "APS-02": 17297.053769000002,
+          "APS-03": 17297.053769000002,
+          "APS-04": 284.4155844155844,
+          "APS-05": 527.927734375,
+          "APS-06": 1.0,
+          "APS-07": null,
+          "AWS-01": 0.75,
+          "AWS-02": 1,
+          "AWS-03": 1,
+          "AWS-04": 1,
+          "AWS-05": null,
+          "AWS-06": null,
+          "AWS-07": 1
+        },
+        "bodyBytesAtReady": 537441,
+        "denied": 0,
+        "checks": {
+          "markdownAlternates": 0,
+          "controlCount": 4,
+          "structuredCount": 0,
+          "stateCount": 0,
+          "recoveryCount": 4,
+          "linkCount": 4,
+          "requiredSemantics": null,
+          "hitTest": 1,
+          "uniqueLinks": 1,
+          "destinations": 1,
+          "navigation": null,
+          "structuredParse": null,
+          "structuredIdentity": null,
+          "structuredVisibleName": null,
+          "inputLabels": null,
+          "explicitState": null,
+          "errorGuidance": null,
+          "dialogDismiss": null
+        },
+        "buttonCount": 4
+      },
+      {
+        "productEvidence": {
+          "protocol": "product-evidence.v1",
+          "measuredAt": "2026-12-08T08:52:26.688463+00:00",
+          "visualCheck": null,
+          "facts": [
+            {
+              "label": "Product name",
+              "passed": true,
+              "firstSeenMs": 17844.9,
+              "citation": {
+                "selector": ".product_main h1",
+                "url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+                "verifiedText": "A Light in the Attic"
+              }
+            },
+            {
+              "label": "Price and currency",
+              "passed": true,
+              "firstSeenMs": 17844.9,
+              "citation": {
+                "selector": ".product_main .price_color",
+                "url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+                "verifiedText": "\u00a351.77"
+              }
+            },
+            {
+              "label": "Stock and quantity",
+              "passed": true,
+              "firstSeenMs": 17844.9,
+              "citation": {
+                "selector": ".product_main .availability",
+                "url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+                "verifiedText": "In stock (22 available)"
+              }
+            },
+            {
+              "label": "Product identifier",
+              "passed": true,
+              "firstSeenMs": 17844.9,
+              "citation": {
+                "selector": "tr",
+                "url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+                "verifiedText": "a897fe39b1053632",
+                "rowHeader": "UPC"
+              }
+            },
+            {
+              "label": "Product type",
+              "passed": true,
+              "firstSeenMs": 17844.9,
+              "citation": {
+                "selector": "tr",
+                "url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+                "verifiedText": "Books",
+                "rowHeader": "Product Type"
+              }
+            }
+          ],
+          "understanding": 100,
+          "complete": true,
+          "firstEvidenceMs": 17844.9,
+          "firstPictureMs": 17844.9,
+          "firstProductPictureMs": 17844.9,
+          "firstVerifiedAltMs": 17844.9,
+          "firstStructuredNameMs": null,
+          "productImageSelector": "#product_gallery img",
+          "provenance": {
+            "counts": {
+              "ai": 0,
+              "human": 0,
+              "unknown": 256
+            },
+            "complete": true,
+            "visibleWords": 256,
+            "declaredAIShare": 0.0
+          }
+        },
+        "trace": {
+          "schema": "agentspeed.run-trace.v1",
+          "traceId": "53c068d596ab4efd880393e7526e9113",
+          "runIndex": 2,
+          "actor": "deterministic-ax-reader.v1",
+          "task": "read-level-one-heading.v1",
+          "outcome": "passed",
+          "clock": "monotonic-ms-from-run-start",
+          "events": [
+            {
+              "seq": 0,
+              "elapsedMs": 0.03,
+              "kind": "navigation-start",
+              "data": {
+                "mode": "brokered"
+              }
+            },
+            {
+              "seq": 1,
+              "elapsedMs": 2257.7,
+              "kind": "document-received",
+              "data": {
+                "redirected": false,
+                "bodyBytes": 9279
+              }
+            },
+            {
+              "seq": 2,
+              "elapsedMs": 2306.46,
+              "kind": "resource",
+              "data": {
+                "resourceType": "document",
+                "decision": "allowed",
+                "bodyBytes": 9279
+              }
+            },
+            {
+              "seq": 3,
+              "elapsedMs": 4880.43,
+              "kind": "resource",
+              "data": {
+                "resourceType": "stylesheet",
+                "decision": "allowed",
+                "bodyBytes": 215100
+              }
+            },
+            {
+              "seq": 4,
+              "elapsedMs": 6241.04,
+              "kind": "resource",
+              "data": {
+                "resourceType": "stylesheet",
+                "decision": "allowed",
+                "bodyBytes": 12351
+              }
+            },
+            {
+              "seq": 5,
+              "elapsedMs": 7334.82,
+              "kind": "resource",
+              "data": {
+                "resourceType": "stylesheet",
+                "decision": "allowed",
+                "bodyBytes": 352
+              }
+            },
+            {
+              "seq": 6,
+              "elapsedMs": 8681.92,
+              "kind": "resource",
+              "data": {
+                "resourceType": "image",
+                "decision": "allowed",
+                "bodyBytes": 31047
+              }
+            },
+            {
+              "seq": 7,
+              "elapsedMs": 10235.24,
+              "kind": "resource",
+              "data": {
+                "resourceType": "script",
+                "decision": "allowed",
+                "bodyBytes": 31819
+              }
+            },
+            {
+              "seq": 8,
+              "elapsedMs": 11708.75,
+              "kind": "resource",
+              "data": {
+                "resourceType": "script",
+                "decision": "allowed",
+                "bodyBytes": 13966
+              }
+            },
+            {
+              "seq": 9,
+              "elapsedMs": 13444.6,
+              "kind": "resource",
+              "data": {
+                "resourceType": "script",
+                "decision": "allowed",
+                "bodyBytes": 55331
+              }
+            },
+            {
+              "seq": 10,
+              "elapsedMs": 14789.12,
+              "kind": "resource",
+              "data": {
+                "resourceType": "script",
+                "decision": "allowed",
+                "bodyBytes": 31995
+              }
+            },
+            {
+              "seq": 11,
+              "elapsedMs": 16137.66,
+              "kind": "resource",
+              "data": {
+                "resourceType": "font",
+                "decision": "allowed",
+                "bodyBytes": 43572
+              }
+            },
+            {
+              "seq": 12,
+              "elapsedMs": 17837.92,
+              "kind": "resource",
+              "data": {
+                "resourceType": "script",
+                "decision": "allowed",
+                "bodyBytes": 92629
+              }
+            },
+            {
+              "seq": 13,
+              "elapsedMs": 18061.17,
+              "kind": "sample",
+              "data": {
+                "textChars": 1492,
+                "headings": 3,
+                "buttons": 0,
+                "actionable": true,
+                "usable": true,
+                "stable": false
+              }
+            },
+            {
+              "seq": 14,
+              "elapsedMs": 18353.67,
+              "kind": "sample",
+              "data": {
+                "textChars": 1492,
+                "headings": 3,
+                "buttons": 0,
+                "actionable": true,
+                "usable": true,
+                "stable": true
+              }
+            },
+            {
+              "seq": 15,
+              "elapsedMs": 18535.93,
+              "kind": "observe",
+              "data": {
+                "representation": "accessibility-tree",
+                "nodes": 179,
+                "levelOneHeadings": 1
+              }
+            },
+            {
+              "seq": 16,
+              "elapsedMs": 18535.93,
+              "kind": "select",
+              "data": {
+                "strategy": "first-level-one-heading",
+                "selected": true,
+                "backendNodeId": 55,
+                "answerChars": 20
+              }
+            },
+            {
+              "seq": 17,
+              "elapsedMs": 18646.57,
+              "kind": "verify",
+              "data": {
+                "oracle": "single-visible-html-h1",
+                "visibleH1Count": 1,
+                "outcome": "passed"
+              }
+            }
+          ],
+          "droppedEvents": {}
+        },
+        "labPerformance": {
+          "fcpMs": 5204,
+          "domReadyMs": 15825.399999999994,
+          "scriptMs": 214.274,
+          "taskMs": 1127.2359999999999
+        },
+        "values": {
+          "APS-01": 17889.633422000003,
+          "APS-02": 17889.633422000003,
+          "APS-03": 17889.633422000003,
+          "APS-04": 284.4155844155844,
+          "APS-05": 527.927734375,
+          "APS-06": 1.0,
+          "APS-07": null,
+          "AWS-01": 0.75,
+          "AWS-02": 1,
+          "AWS-03": 1,
+          "AWS-04": 1,
+          "AWS-05": null,
+          "AWS-06": null,
+          "AWS-07": 1
+        },
+        "bodyBytesAtReady": 537441,
+        "denied": 0,
+        "checks": {
+          "markdownAlternates": 0,
+          "controlCount": 4,
+          "structuredCount": 0,
+          "stateCount": 0,
+          "recoveryCount": 4,
+          "linkCount": 4,
+          "requiredSemantics": null,
+          "hitTest": 1,
+          "uniqueLinks": 1,
+          "destinations": 1,
+          "navigation": null,
+          "structuredParse": null,
+          "structuredIdentity": null,
+          "structuredVisibleName": null,
+          "inputLabels": null,
+          "explicitState": null,
+          "errorGuidance": null,
+          "dialogDismiss": null
+        },
+        "buttonCount": 4
+      }
+    ]
+  },
+  "limitations": [
+    "Only same-origin GET resources are eligible",
+    "Transfer counts completed HTTP responses through readiness",
+    "Structural checks and token estimates are provisional",
+    "The report retains numeric diagnostics for public pages"
+  ]
+}

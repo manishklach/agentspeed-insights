@@ -58,7 +58,7 @@ document.querySelector("form").onsubmit = async event => {
 };
 el("compare").onclick = async () => {
   try {
-    const deltas = await api("/v1/compare?baseline="+el("baseline").value+"&candidate="+active);
+    const deltas = await api("/v1/compare?baseline="+el("baseline").value+"&candidate="+active+"&provenance=1");
     const table = document.createElement("table");
     const head = table.createTHead().insertRow();
     for (const label of ["Metric","Candidate minus baseline"]) {
@@ -70,6 +70,11 @@ el("compare").onclick = async () => {
       row.insertCell().textContent=metric.label || metric.id;
       const delta=deltas[metric.id];
       row.insertCell().textContent=Number.isFinite(delta) ? delta.toFixed(2)+" "+metric.unit : "Unavailable";
+    }
+    if (Number.isFinite(deltas.declaredAIShare)) {
+      const row=body.insertRow();
+      row.insertCell().textContent="Declared AI share of visible text";
+      row.insertCell().textContent=deltas.declaredAIShare.toFixed(1) + " percentage points";
     }
     el("delta").replaceChildren(table);
   }
@@ -101,7 +106,7 @@ function showAgentReading(report) {
   if (declarations.length && declarations.every(Number.isInteger))
     add("Declared Markdown alternatives",declarations.join(" / ")+" link declarations across runs. Destination content was not fetched.");
   const seconds = n => (n/1000).toFixed(2)+" s";
-  add("Rendered page reader", "First usable content: "+measurement("APS-01", seconds)+
+  add("Rendered page reader", "First readable text or actionable control: "+measurement("APS-01", seconds)+
     ". Stable text and control signatures: "+measurement("APS-02", seconds)+".");
   add("Accessibility-tree reader", measurement("APS-04", n =>
     n.toFixed(1)+" estimated role-and-name tokens per 100 rendered content tokens. Counts use the audit word-and-punctuation tokenizer."));
@@ -184,6 +189,48 @@ function filterMetrics() {
 }
 el("metric-group").addEventListener("change",filterMetrics);
 
+function showEvidence(runs) {
+  const observations = runs.map(run => run.productEvidence).filter(Boolean);
+  el("evidence-panel").hidden = !observations.length;
+  if (!observations.length) return;
+  const picker = el("evidence-run");
+  picker.replaceChildren(...observations.map((_,i) => new Option("Run " + (i+1),i)));
+  const time = ms => ms == null ? "Unobserved" : (ms/1000).toFixed(2) + " s";
+  function display() {
+    const e = observations[Number(picker.value)];
+    const cards = el("evidence-scores"), facts = el("evidence-facts");
+    cards.replaceChildren(); facts.replaceChildren();
+    if (e.facts.length) {
+      for (const [label,value] of [["First verified evidence",time(e.firstEvidenceMs)],
+             ["Verified understanding",e.understanding + "/100"],["Product task",e.complete ? "Complete" : "Incomplete"]]) {
+        const card = document.createElement("div"), title = document.createElement("h3"), score = document.createElement("strong");
+        title.textContent = label; score.textContent = value; card.append(title,score); cards.append(card);
+      }
+      for (const f of e.facts) {
+        const detail = document.createElement("details"), heading = document.createElement("summary"), citation = document.createElement("p");
+        heading.textContent = f.label + " · " + (f.passed ? "Verified" : "Unverified");
+        citation.textContent = f.citation ? [f.citation.verifiedText, f.citation.selector, f.citation.rowHeader,
+          f.citation.url, "First observed " + time(f.firstSeenMs)].filter(Boolean).join(" · ") : "No matching evidence at the final observation.";
+        detail.append(heading,citation); facts.append(detail);
+      }
+    } else {
+      cards.textContent = "Product understanding is unassessed. This URL has no authored product answers.";
+    }
+    el("evidence-assets").textContent = "First loaded image in the viewport: " + time(e.firstPictureMs) +
+      (e.productImageSelector ? ". First product image: " + time(e.firstProductPictureMs) + " (" + e.productImageSelector + "). Verified product name from image alt text: " + time(e.firstVerifiedAltMs) + ". From structured data: " + time(e.firstStructuredNameMs) + "." : ".");
+    if (e.visualCheck) {
+      const v = e.visualCheck;
+      el("evidence-assets").textContent += " Rendered center pixel " + v.observed +
+        (v.passed ? " matched " : " differed from ") + v.expected + " at " + time(v.verifiedAtMs) + ".";
+    }
+    const p = e.provenance, c = p.counts;
+    el("evidence-provenance").textContent = (c.unknown && !c.ai && !c.human ? "Authorship unknown for all counted words. " : "") + (p.declaredAIShare == null ? "Share unavailable" : p.declaredAIShare + "% declared AI-generated") +
+      " · " + c.ai + " declared AI, " + c.human + " declared human, " + c.unknown + " unknown words. " +
+      (p.complete ? "Based on publisher markup in the captured page." : "Text traversal limit reached.");
+  }
+  picker.onchange = display; display();
+}
+
 function showTraces(auditId, report, runs) {
   const trials = runs.map(run => run.taskTrial).filter(Boolean);
   el("docs-task").hidden = trials.length === 0;
@@ -226,6 +273,7 @@ async function showReport(auditId) {
   activeMetrics = report.metrics;
   showAgentReading(report);
   const runs = report.observation?.runs || [];
+  showEvidence(runs);
   showTraces(auditId,report,runs);
   const pack = runs.find(run => run.taskAudit)?.taskAudit;
   el("task-pack").hidden = !pack;

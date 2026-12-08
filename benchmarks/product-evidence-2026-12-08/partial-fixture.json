@@ -1,0 +1,254 @@
+[
+  {
+    "protocol": "product-evidence.v1",
+    "measuredAt": "2026-12-08T08:52:48.741922+00:00",
+    "visualCheck": {
+      "reader": "center-pixel-rgb.v1",
+      "selector": "#product_gallery img",
+      "pixel": [
+        40,
+        179
+      ],
+      "observed": "#2468ac",
+      "expected": "#2468ac",
+      "passed": true,
+      "verifiedAtMs": 437.0
+    },
+    "facts": [
+      {
+        "label": "Product name",
+        "passed": true,
+        "firstSeenMs": 47.0,
+        "citation": {
+          "selector": ".product_main h1",
+          "url": "https://fixtures.invalid/product-detail-partial",
+          "verifiedText": "A Light in the Attic"
+        }
+      },
+      {
+        "label": "Price and currency",
+        "passed": true,
+        "firstSeenMs": 47.0,
+        "citation": {
+          "selector": ".product_main .price_color",
+          "url": "https://fixtures.invalid/product-detail-partial",
+          "verifiedText": "\u00a351.77"
+        }
+      },
+      {
+        "label": "Stock and quantity",
+        "passed": false,
+        "firstSeenMs": null,
+        "citation": null
+      },
+      {
+        "label": "Product identifier",
+        "passed": true,
+        "firstSeenMs": 47.0,
+        "citation": {
+          "selector": "tr",
+          "url": "https://fixtures.invalid/product-detail-partial",
+          "verifiedText": "a897fe39b1053632",
+          "rowHeader": "UPC"
+        }
+      },
+      {
+        "label": "Product type",
+        "passed": true,
+        "firstSeenMs": 47.0,
+        "citation": {
+          "selector": "tr",
+          "url": "https://fixtures.invalid/product-detail-partial",
+          "verifiedText": "Books",
+          "rowHeader": "Product Type"
+        }
+      }
+    ],
+    "understanding": 80,
+    "complete": false,
+    "firstEvidenceMs": 47.0,
+    "firstPictureMs": 47.0,
+    "firstProductPictureMs": 47.0,
+    "firstVerifiedAltMs": 47.0,
+    "firstStructuredNameMs": 47.0,
+    "productImageSelector": "#product_gallery img",
+    "provenance": {
+      "counts": {
+        "ai": 5,
+        "human": 3,
+        "unknown": 16
+      },
+      "complete": true,
+      "visibleWords": 24,
+      "declaredAIShare": 20.8
+    }
+  },
+  {
+    "protocol": "product-evidence.v1",
+    "measuredAt": "2026-12-08T08:52:49.289372+00:00",
+    "visualCheck": {
+      "reader": "center-pixel-rgb.v1",
+      "selector": "#product_gallery img",
+      "pixel": [
+        40,
+        179
+      ],
+      "observed": "#2468ac",
+      "expected": "#2468ac",
+      "passed": true,
+      "verifiedAtMs": 406.0
+    },
+    "facts": [
+      {
+        "label": "Product name",
+        "passed": true,
+        "firstSeenMs": 31.0,
+        "citation": {
+          "selector": ".product_main h1",
+          "url": "https://fixtures.invalid/product-detail-partial",
+          "verifiedText": "A Light in the Attic"
+        }
+      },
+      {
+        "label": "Price and currency",
+        "passed": true,
+        "firstSeenMs": 31.0,
+        "citation": {
+          "selector": ".product_main .price_color",
+          "url": "https://fixtures.invalid/product-detail-partial",
+          "verifiedText": "\u00a351.77"
+        }
+      },
+      {
+        "label": "Stock and quantity",
+        "passed": false,
+        "firstSeenMs": null,
+        "citation": null
+      },
+      {
+        "label": "Product identifier",
+        "passed": true,
+        "firstSeenMs": 31.0,
+        "citation": {
+          "selector": "tr",
+          "url": "https://fixtures.invalid/product-detail-partial",
+          "verifiedText": "a897fe39b1053632",
+          "rowHeader": "UPC"
+        }
+      },
+      {
+        "label": "Product type",
+        "passed": true,
+        "firstSeenMs": 31.0,
+        "citation": {
+          "selector": "tr",
+          "url": "https://fixtures.invalid/product-detail-partial",
+          "verifiedText": "Books",
+          "rowHeader": "Product Type"
+        }
+      }
+    ],
+    "understanding": 80,
+    "complete": false,
+    "firstEvidenceMs": 31.0,
+    "firstPictureMs": 31.0,
+    "firstProductPictureMs": 31.0,
+    "firstVerifiedAltMs": 31.0,
+    "firstStructuredNameMs": 31.0,
+    "productImageSelector": "#product_gallery img",
+    "provenance": {
+      "counts": {
+        "ai": 5,
+        "human": 3,
+        "unknown": 16
+      },
+      "complete": true,
+      "visibleWords": 24,
+      "declaredAIShare": 20.8
+    }
+  },
+  {
+    "protocol": "product-evidence.v1",
+    "measuredAt": "2026-12-08T08:52:49.856418+00:00",
+    "visualCheck": {
+      "reader": "center-pixel-rgb.v1",
+      "selector": "#product_gallery img",
+      "pixel": [
+        40,
+        179
+      ],
+      "observed": "#2468ac",
+      "expected": "#2468ac",
+      "passed": true,
+      "verifiedAtMs": 453.0
+    },
+    "facts": [
+      {
+        "label": "Product name",
+        "passed": true,
+        "firstSeenMs": 47.0,
+        "citation": {
+          "selector": ".product_main h1",
+          "url": "https://fixtures.invalid/product-detail-partial",
+          "verifiedText": "A Light in the Attic"
+        }
+      },
+      {
+        "label": "Price and currency",
+        "passed": true,
+        "firstSeenMs": 47.0,
+        "citation": {
+          "selector": ".product_main .price_color",
+          "url": "https://fixtures.invalid/product-detail-partial",
+          "verifiedText": "\u00a351.77"
+        }
+      },
+      {
+        "label": "Stock and quantity",
+        "passed": false,
+        "firstSeenMs": null,
+        "citation": null
+      },
+      {
+        "label": "Product identifier",
+        "passed": true,
+        "firstSeenMs": 47.0,
+        "citation": {
+          "selector": "tr",
+          "url": "https://fixtures.invalid/product-detail-partial",
+          "verifiedText": "a897fe39b1053632",
+          "rowHeader": "UPC"
+        }
+      },
+      {
+        "label": "Product type",
+        "passed": true,
+        "firstSeenMs": 47.0,
+        "citation": {
+          "selector": "tr",
+          "url": "https://fixtures.invalid/product-detail-partial",
+          "verifiedText": "Books",
+          "rowHeader": "Product Type"
+        }
+      }
+    ],
+    "understanding": 80,
+    "complete": false,
+    "firstEvidenceMs": 47.0,
+    "firstPictureMs": 47.0,
+    "firstProductPictureMs": 47.0,
+    "firstVerifiedAltMs": 47.0,
+    "firstStructuredNameMs": 47.0,
+    "productImageSelector": "#product_gallery img",
+    "provenance": {
+      "counts": {
+        "ai": 5,
+        "human": 3,
+        "unknown": 16
+      },
+      "complete": true,
+      "visibleWords": 24,
+      "declaredAIShare": 20.8
+    }
+  }
+]

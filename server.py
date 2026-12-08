@@ -1,4 +1,6 @@
 """Single-user local fixture dashboard and durable job store."""
+import hashlib
+from statistics import median
 import os
 import json
 import sqlite3
@@ -39,6 +41,7 @@ def run_job(uid, url):
             report = run(url)
         else:
             report = score(collect(url))
+        report["requestedPageKey"] = hashlib.sha256(url.encode()).hexdigest()
         state = "completed"
     except Blocked as exc:
         state="blocked"
@@ -142,7 +145,16 @@ class Handler(BaseHTTPRequestHandler):
                                            for a,b in zip(packs[0]["metrics"],packs[1]["metrics"])})
                 if reports[0]["protocol"]!=reports[1]["protocol"] or reports[0]["observation"]["chromium"]!=reports[1]["observation"]["chromium"]:
                     return self.send(409,{"error":"Incompatible observations"})
-                return self.send(200,{a["id"]:b["raw"]-a["raw"] if None not in (a["raw"],b["raw"]) else None for a,b in zip(reports[0]["metrics"],reports[1]["metrics"])})
+                deltas = {a["id"]:b["raw"]-a["raw"] if None not in (a["raw"],b["raw"]) else None for a,b in zip(reports[0]["metrics"],reports[1]["metrics"])}
+                if ids.get("provenance")==["1"] and reports[0].get("requestedPageKey") and reports[0]["requestedPageKey"] == reports[1].get("requestedPageKey"):
+                    shares = []
+                    for report in reports:
+                        observations = [r.get("productEvidence", {}) for r in report["observation"]["runs"]]
+                        if len(observations) == 3 and all(e.get("protocol") == "product-evidence.v1" and e["provenance"]["declaredAIShare"] is not None for e in observations):
+                            shares.append(median(e["provenance"]["declaredAIShare"] for e in observations))
+                    if len(shares) == 2:
+                        deltas["declaredAIShare"] = round(shares[1] - shares[0],1)
+                return self.send(200,deltas)
             parts=path.strip("/").split("/")
             if len(parts) in (3,4,5) and parts[:2] == ["v1","task-audits"]:
                 row = db.execute("SELECT state,report,url FROM audit WHERE id=?", (parts[2],)).fetchone()

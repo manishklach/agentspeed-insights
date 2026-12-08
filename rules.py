@@ -1,6 +1,6 @@
 """AWPS report labels and actionable diagnostics."""
 RULES = {
-    "APS-01": ("First usable content","Render essential content in the initial document."),
+    "APS-01": ("First readable text or actionable control","Render essential content in the initial document."),
     "APS-02": ("Semantic readiness","Reduce changes to headings and controls during initial rendering."),
     "APS-03": ("Actionable readiness","Expose a visible, named control as soon as it can be used."),
     "APS-04": ("Observation token cost","Remove repeated labels and redundant semantic wrappers."),
