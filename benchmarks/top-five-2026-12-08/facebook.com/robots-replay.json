@@ -1,0 +1,10 @@
+{
+  "method": "Separate robots-only replay using the same gateway and Python RobotFileParser",
+  "status": 200,
+  "agents": [
+    "*"
+  ],
+  "firstMatchingParsedPath": "/",
+  "ruleAllows": false,
+  "canFetchHomepage": false
+}

@@ -1,0 +1,641 @@
+{
+  "url": "https://chatgpt.com/",
+  "startedUtc": "2026-12-08T08:31:40.322826+00:00",
+  "workerImage": "sha256:7b63f7f434cd2a91dd12b89ec263018e4daffa86ef482abcd3035a2f4c22e8d5",
+  "status": "stopped",
+  "errorType": "Blocked",
+  "error": "Transfer limit exceeded",
+  "durationSeconds": 98.218,
+  "gatewayEvents": [
+    {
+      "elapsedSeconds": 3.875,
+      "host": "chatgpt.com",
+      "resource": "robots",
+      "status": 200,
+      "media": "text/plain; charset=utf-8",
+      "decodedBytes": 4616,
+      "wireBytes": 5701
+    },
+    {
+      "elapsedSeconds": 4.265,
+      "host": "chatgpt.com",
+      "resource": "homepage",
+      "status": 200,
+      "media": "text/html; charset=utf-8",
+      "decodedBytes": 781312,
+      "wireBytes": 791119
+    },
+    {
+      "elapsedSeconds": 7.203,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 476268,
+      "wireBytes": 477873
+    },
+    {
+      "elapsedSeconds": 8.421,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 471,
+      "wireBytes": 2033
+    },
+    {
+      "elapsedSeconds": 8.968,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 233635,
+      "wireBytes": 235208
+    },
+    {
+      "elapsedSeconds": 9.906,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 11492,
+      "wireBytes": 13059
+    },
+    {
+      "elapsedSeconds": 10.171,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 1790551,
+      "wireBytes": 1792297
+    },
+    {
+      "elapsedSeconds": 12.39,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 365283,
+      "wireBytes": 366881
+    },
+    {
+      "elapsedSeconds": 13.015,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 558,
+      "wireBytes": 2122
+    },
+    {
+      "elapsedSeconds": 13.234,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 216758,
+      "wireBytes": 218336
+    },
+    {
+      "elapsedSeconds": 13.593,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 477,
+      "wireBytes": 2037
+    },
+    {
+      "elapsedSeconds": 13.796,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 1506,
+      "wireBytes": 3068
+    },
+    {
+      "elapsedSeconds": 14.171,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 5461,
+      "wireBytes": 7026
+    },
+    {
+      "elapsedSeconds": 14.406,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 970430,
+      "wireBytes": 972074
+    },
+    {
+      "elapsedSeconds": 15.593,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "errorType": "ValueError"
+    },
+    {
+      "elapsedSeconds": 18.953,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 1447219,
+      "wireBytes": 1448954
+    },
+    {
+      "elapsedSeconds": 23.562,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "errorType": "ValueError"
+    },
+    {
+      "elapsedSeconds": 26.609,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 559070,
+      "wireBytes": 560704
+    },
+    {
+      "elapsedSeconds": 28.437,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 1476689,
+      "wireBytes": 1478404
+    },
+    {
+      "elapsedSeconds": 30.015,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "errorType": "ValueError"
+    },
+    {
+      "elapsedSeconds": 32.078,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 351487,
+      "wireBytes": 353092
+    },
+    {
+      "elapsedSeconds": 32.984,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 1087,
+      "wireBytes": 2653
+    },
+    {
+      "elapsedSeconds": 33.343,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 243326,
+      "wireBytes": 244918
+    },
+    {
+      "elapsedSeconds": 33.984,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "errorType": "ValueError"
+    },
+    {
+      "elapsedSeconds": 35.75,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "errorType": "ValueError"
+    },
+    {
+      "elapsedSeconds": 37.062,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 1018,
+      "wireBytes": 2584
+    },
+    {
+      "elapsedSeconds": 37.39,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 697,
+      "wireBytes": 2260
+    },
+    {
+      "elapsedSeconds": 37.609,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 269,
+      "wireBytes": 1838
+    },
+    {
+      "elapsedSeconds": 37.906,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 382,
+      "wireBytes": 1943
+    },
+    {
+      "elapsedSeconds": 38.25,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 371,
+      "wireBytes": 1934
+    },
+    {
+      "elapsedSeconds": 38.562,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 899,
+      "wireBytes": 2469
+    },
+    {
+      "elapsedSeconds": 38.875,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 1500,
+      "wireBytes": 3064
+    },
+    {
+      "elapsedSeconds": 39.125,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 1487,
+      "wireBytes": 3047
+    },
+    {
+      "elapsedSeconds": 39.359,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "text/css; charset=utf-8",
+      "decodedBytes": 1646428,
+      "wireBytes": 1648134
+    },
+    {
+      "elapsedSeconds": 41.796,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "text/css; charset=utf-8",
+      "decodedBytes": 439676,
+      "wireBytes": 441278
+    },
+    {
+      "elapsedSeconds": 42.703,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "text/css; charset=utf-8",
+      "decodedBytes": 0,
+      "wireBytes": 1562
+    },
+    {
+      "elapsedSeconds": 47.281,
+      "host": "chatgpt.com",
+      "resource": "robots",
+      "status": 200,
+      "media": "text/plain; charset=utf-8",
+      "decodedBytes": 4616,
+      "wireBytes": 5697
+    },
+    {
+      "elapsedSeconds": 47.546,
+      "host": "chatgpt.com",
+      "resource": "homepage",
+      "status": 200,
+      "media": "text/html; charset=utf-8",
+      "decodedBytes": 780160,
+      "wireBytes": 790155
+    },
+    {
+      "elapsedSeconds": 49.484,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 476268,
+      "wireBytes": 477862
+    },
+    {
+      "elapsedSeconds": 50.703,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 471,
+      "wireBytes": 2033
+    },
+    {
+      "elapsedSeconds": 50.968,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 233635,
+      "wireBytes": 235240
+    },
+    {
+      "elapsedSeconds": 51.75,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 11492,
+      "wireBytes": 13061
+    },
+    {
+      "elapsedSeconds": 52.093,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 1790551,
+      "wireBytes": 1792304
+    },
+    {
+      "elapsedSeconds": 53.671,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 365283,
+      "wireBytes": 366878
+    },
+    {
+      "elapsedSeconds": 54.203,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 558,
+      "wireBytes": 2116
+    },
+    {
+      "elapsedSeconds": 54.437,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 216758,
+      "wireBytes": 218342
+    },
+    {
+      "elapsedSeconds": 54.843,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 477,
+      "wireBytes": 2034
+    },
+    {
+      "elapsedSeconds": 55.078,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 1506,
+      "wireBytes": 3076
+    },
+    {
+      "elapsedSeconds": 55.281,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 5461,
+      "wireBytes": 7026
+    },
+    {
+      "elapsedSeconds": 55.484,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 970430,
+      "wireBytes": 972102
+    },
+    {
+      "elapsedSeconds": 57.89,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "errorType": "ValueError"
+    },
+    {
+      "elapsedSeconds": 59.125,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 1447219,
+      "wireBytes": 1448940
+    },
+    {
+      "elapsedSeconds": 60.25,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "errorType": "ValueError"
+    },
+    {
+      "elapsedSeconds": 62.375,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 559070,
+      "wireBytes": 560695
+    },
+    {
+      "elapsedSeconds": 63.109,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 1476689,
+      "wireBytes": 1478408
+    },
+    {
+      "elapsedSeconds": 64.375,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "errorType": "ValueError"
+    },
+    {
+      "elapsedSeconds": 66.687,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 351487,
+      "wireBytes": 353074
+    },
+    {
+      "elapsedSeconds": 67.812,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 1087,
+      "wireBytes": 2646
+    },
+    {
+      "elapsedSeconds": 68.343,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 243326,
+      "wireBytes": 244922
+    },
+    {
+      "elapsedSeconds": 70.0,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "errorType": "ValueError"
+    },
+    {
+      "elapsedSeconds": 72.75,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "errorType": "ValueError"
+    },
+    {
+      "elapsedSeconds": 73.984,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 1018,
+      "wireBytes": 2583
+    },
+    {
+      "elapsedSeconds": 74.828,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 697,
+      "wireBytes": 2268
+    },
+    {
+      "elapsedSeconds": 75.671,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 269,
+      "wireBytes": 1835
+    },
+    {
+      "elapsedSeconds": 76.39,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 382,
+      "wireBytes": 1951
+    },
+    {
+      "elapsedSeconds": 77.125,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 371,
+      "wireBytes": 1940
+    },
+    {
+      "elapsedSeconds": 77.984,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 899,
+      "wireBytes": 2477
+    },
+    {
+      "elapsedSeconds": 78.734,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 1500,
+      "wireBytes": 3060
+    },
+    {
+      "elapsedSeconds": 79.531,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "application/javascript",
+      "decodedBytes": 1487,
+      "wireBytes": 3049
+    },
+    {
+      "elapsedSeconds": 80.109,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "errorType": "ValueError"
+    },
+    {
+      "elapsedSeconds": 82.109,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "text/css; charset=utf-8",
+      "decodedBytes": 439676,
+      "wireBytes": 441287
+    },
+    {
+      "elapsedSeconds": 85.859,
+      "host": "chatgpt.com",
+      "resource": "subresource",
+      "status": 200,
+      "media": "text/css; charset=utf-8",
+      "decodedBytes": 0,
+      "wireBytes": 1563
+    },
+    {
+      "elapsedSeconds": 90.593,
+      "host": "chatgpt.com",
+      "resource": "robots",
+      "status": 200,
+      "media": "text/plain; charset=utf-8",
+      "decodedBytes": 4616,
+      "wireBytes": 5694
+    },
+    {
+      "elapsedSeconds": 92.031,
+      "host": "chatgpt.com",
+      "resource": "homepage",
+      "errorType": "ValueError"
+    }
+  ]
+}

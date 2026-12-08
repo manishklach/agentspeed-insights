@@ -1,0 +1,2 @@
+{"stream": "gateway", "elapsedSeconds": 4.875, "host": "www.google.com", "resource": "robots", "status": 200, "media": "text/plain", "decodedBytes": 12526, "wireBytes": 13215}
+{"stream": "terminal", "status": "stopped", "reason": "Robots restriction", "durationSeconds": 6.046}

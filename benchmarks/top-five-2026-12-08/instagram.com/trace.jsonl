@@ -1,0 +1,2 @@
+{"stream": "gateway", "elapsedSeconds": 3.453, "host": "www.instagram.com", "resource": "robots", "status": 200, "media": "text/plain; charset=utf-8", "decodedBytes": 6561, "wireBytes": 11655}
+{"stream": "terminal", "status": "stopped", "reason": "Robots restriction", "durationSeconds": 5.063}

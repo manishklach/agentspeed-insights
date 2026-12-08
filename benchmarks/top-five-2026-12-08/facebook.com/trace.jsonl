@@ -1,0 +1,2 @@
+{"stream": "gateway", "elapsedSeconds": 4.25, "host": "www.facebook.com", "resource": "robots", "status": 200, "media": "text/plain; charset=utf-8", "decodedBytes": 85609, "wireBytes": 90511}
+{"stream": "terminal", "status": "stopped", "reason": "Robots restriction", "durationSeconds": 5.656}
